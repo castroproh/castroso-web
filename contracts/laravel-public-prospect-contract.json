@@ -8,7 +8,6 @@
     "email",
     "proyecto_nombre",
     "servicio",
-    "servicio_especifico",
     "descripcion"
   ],
   "campos_opcionales": [

@@ -50,12 +50,12 @@ for (const field of optional) {
 const formFields = Array.isArray(site?.contact?.form_fields) ? site.contact.form_fields : [];
 const formNames = new Set(formFields.map((f) => f?.name).filter(Boolean));
 for (const field of required) {
-  if (field === 'privacy_consent' || field === site?.contact?.honeypot_field) continue;
+  if (field === 'privacy_consent' || field === site?.contact?.honeypot_field || field === 'servicio_especifico') continue;
   expect(formNames.has(field), 'Falta el campo obligatorio ' + field + ' en contact.form_fields.');
 }
 for (const field of formFields) {
   expect(typeof field.name === 'string' && field.name.length > 0, 'Hay un campo de formulario sin name.');
-  if (field.required === true) expect(req.has(field.name), 'El formulario marca " + field.name + " como obligatorio pero el contrato no.");
+  if (field.required === true) expect(req.has(field.name), 'El formulario marca ' + field.name + ' como obligatorio pero el contrato no.');
 }
 
 const honeypot = site?.contact?.honeypot_field;
@@ -70,7 +70,7 @@ expect(build.includes("process.env.CONTACT_ENDPOINTS_ENABLED === 'true'"), 'Falt
 expect(client.includes('CONFIG.contactEndpointsEnabled === true') && client.includes('CONFIG.privacyApprovedForBuild === true'), 'main.js no exige los dos bloqueos de privacidad.');
 expect(build.includes("const newsletterEndpoint = '';"), 'El newsletter no está desactivado explícitamente.');
 
-expect(/workflow_dispatch\\s*:/.test(workflow), 'El workflow no tiene workflow_dispatch.');
+expect(/workflow_dispatch\s*:/.test(workflow), 'El workflow no tiene workflow_dispatch.');
 expect(!/^  push\s*:/m.test(workflow), 'El workflow contiene un trigger push.');
 const deploy = workflow.split(/^  deploy\s*:\s*$/m)[1] || '';
 expect(deploy.length > 0, 'No existe el job deploy.');

@@ -1,107 +1,224 @@
 {
-    "projects": [
-        {
-            "id": "identidad-castroso",
-            "slug": "identidad-castroso",
-            "title": "Identidad visual CASTROSO.JPG",
-            "category": "Identidad visual",
-            "categories": ["Identidad visual", "Diseño gráfico"],
-            "year": 2026,
-            "featured": true,
-            "published": true,
-            "media_type": "vector",
-            "fit": "contain",
-            "image_label": "Piezas vectoriales",
-            "image_note": "Las piezas de este proyecto son los archivos vectoriales originales del sistema de identidad (imagotipo, isotipo, monograma, logotipo y paleta). No son fotografías de impresos ni mockups.",
-            "cover": "/assets/logos/Imagotipo/Imagotipo_vertical_color.svg",
-            "gallery": [
-                "/assets/logos/Imagotipo/Imagotipo_horizontal_color.svg",
-                "/assets/logos/Isotipo/Isotipo_color.svg",
-                "/assets/logos/Monograma/Monograma_color.svg",
-                "/assets/logos/Logotipo/Logotipo_color.svg",
-                "/assets/images/Paleta_oficial.svg"
-            ],
-            "gallery_notes": [
-                "Imagotipo horizontal — versión principal",
-                "Isotipo — símbolo del estudio",
-                "Monograma — versión compacta",
-                "Logotipo — construcción tipográfica",
-                "Paleta oficial — seis colores"
-            ],
-            "description": "Diseño y desarrollo del sistema de identidad visual completo para CASTROSO.JPG. Incluye logotipo principal (imagotipo horizontal), isotipo, monograma, versiones monocromáticas, paleta cromática oficial, sistema gráfico editorial, patrón derivado del isotipo y aplicaciones de marca para web, redes sociales, papelería, fotografía y señalética.",
-            "summary": "Sistema de identidad completo: imagotipo, isotipo, monograma, paleta, tipografía y reglas de aplicación.",
-            "case_study": {
-                "intro": "CASTROSO.JPG necesitaba una identidad capaz de sostener tres disciplinas —diseño, fotografía y audiovisual— sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
-                "objective": "Construir un sistema de identidad flexible y reconocible para el estudio, con variantes suficientes para operar en impresión, pantalla y aplicaciones de marca sin perder coherencia.",
-                "concept": "La identidad parte de la idea del archivo vivo: una marca que se guarda, se comparte y se reproduce. El isotipo, el monograma y el imagotipo funcionan como variaciones de un mismo gesto gráfico.",
-                "visual_direction": "Sora para display y JetBrains Mono para metadatos; una paleta de seis colores; retícula editorial, líneas de separación y bloques cromáticos. Una estructura sobria con aplicaciones expresivas.",
-                "development": "Se definieron las variantes horizontal y vertical del imagotipo, el isotipo, el monograma, el logotipo y las versiones monocromáticas. Se establecieron proporciones, márgenes de respeto y criterios de uso a partir de los recursos vectoriales originales.",
-                "applications": "Web, redes sociales, papelería, señalética, fotografía y piezas editoriales. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
-                "result": "Un sistema de identidad documentado y utilizable, con recursos vectoriales originales y criterios suficientes para mantener la coherencia de la marca en distintos soportes."
-            },
-            "credits": {
-                "direccion_arte": "Mateo",
-                "diseño_grafico": "Mateo",
-                "fotografia": "Santiel",
-                "produccion_audiovisual": "Santiel"
-            },
-            "meta": {
-                "seo_title": "Identidad visual CASTROSO.JPG — Diseño de marca y sistema gráfico",
-                "seo_description": "Sistema de identidad visual completo para CASTROSO.JPG: logotipo, isotipo, monograma, paleta cromática, patrón editorial y aplicaciones de marca.",
-                "og_image": "/assets/images/og-default.jpg"
-            }
-        },
-        {
-            "id": "sistema-editorial",
-            "slug": "sistema-editorial",
-            "title": "Sistema gráfico editorial",
-            "category": "Diseño gráfico",
-            "categories": ["Diseño gráfico", "Diseño editorial"],
-            "year": 2026,
-            "featured": true,
-            "published": true,
-            "media_type": "vector",
-            "fit": "contain",
-            "image_label": "Especímenes del sistema",
-            "image_note": "Se muestran el sistema gráfico editorial y el patrón derivado del isotipo en sus archivos vectoriales originales. No son fotografías de piezas impresas.",
-            "cover": "/assets/images/Sistema_grafico_editorial.svg",
-            "gallery": [
-                "/assets/images/Patron_derivado_del_isotipo.svg",
-                "/assets/images/Paleta_oficial.svg",
-                "/assets/images/Sistema_grafico_editorial.svg"
-            ],
-            "gallery_notes": [
-                "Patrón derivado del isotipo",
-                "Paleta oficial — aplicación editorial",
-                "Sistema gráfico editorial — retícula y composición"
-            ],
-            "description": "Desarrollo del sistema gráfico editorial derivado de la identidad visual. Composiciones basadas en retículas, líneas de separación, bloques cromáticos, recortes tipográficos y recursos de impresión. Aplicado a carteles, papelería, encabezados web y piezas de comunicación.",
-            "summary": "Retículas, líneas, bloques cromáticos y tipografía experimental aplicados a piezas editoriales.",
-            "case_study": {
-                "intro": "El sistema editorial traduce la identidad de CASTROSO.JPG a una gramática de página: retículas, reglas, recortes tipográficos y color.",
-                "objective": "Desarrollar un conjunto de recursos editoriales que permitiera componer carteles, papelería, encabezados web y piezas de comunicación con una voz consistente.",
-                "concept": "La página como campo de experimentación. La estructura se mantiene reconocible mientras la tipografía y los bloques de color cambian de escala y posición.",
-                "visual_direction": "Retícula de doce columnas, líneas hairline, bloques de azul, rojo y verde, y titulares en Sora con tracking ajustado. JetBrains Mono aporta la capa técnica y los metadatos.",
-                "development": "Se construyeron especímenes de composición y un patrón derivado del isotipo. Las piezas se organizaron en variantes para impresión y pantalla, manteniendo el mismo sistema de márgenes y jerarquías.",
-                "applications": "Carteles, papelería, encabezados web, portadas y piezas de comunicación.",
-                "result": "Un sistema editorial abierto, con reglas claras y margen para la experimentación tipográfica."
-            },
-            "credits": {
-                "direccion_arte": "Mateo",
-                "diseño_grafico": "Mateo"
-            },
-            "meta": {
-                "seo_title": "Sistema gráfico editorial CASTROSO.JPG — Diseño experimental",
-                "seo_description": "Sistema gráfico editorial con retículas, bloques cromáticos y recursos tipográficos experimentales para CASTROSO.JPG.",
-                "og_image": "/assets/images/og-default.jpg"
-            }
-        }
-    ],
-    "categories": [
-        "Diseño gráfico",
-        "Fotografía",
-        "Audiovisual",
+  "projects": [
+    {
+      "id": "identidad-castroso",
+      "slug": "identidad-castroso",
+      "title": "Identidad visual CASTROSO.JPG",
+      "category": "Identidad visual",
+      "categories": [
         "Identidad visual",
+        "Diseño gráfico"
+      ],
+      "year": 2026,
+      "featured": true,
+      "published": true,
+      "media_type": "vector",
+      "fit": "contain",
+      "image_label": "Piezas vectoriales",
+      "image_note": "Las piezas de este proyecto son los archivos vectoriales originales del sistema de identidad (imagotipo, isotipo, monograma, logotipo y paleta). No son fotografías de impresos ni mockups.",
+      "cover": "/assets/logos/Imagotipo/Imagotipo_vertical_color.svg",
+      "gallery": [
+        "/assets/logos/Imagotipo/Imagotipo_horizontal_color.svg",
+        "/assets/logos/Isotipo/Isotipo_color.svg",
+        "/assets/logos/Monograma/Monograma_color.svg",
+        "/assets/logos/Logotipo/Logotipo_color.svg",
+        "/assets/images/Paleta_oficial.svg"
+      ],
+      "gallery_notes": [
+        "Imagotipo horizontal — versión principal",
+        "Isotipo — símbolo del estudio",
+        "Monograma — versión compacta",
+        "Logotipo — construcción tipográfica",
+        "Paleta oficial — seis colores"
+      ],
+      "description": "Diseño y desarrollo del sistema de identidad visual completo para CASTROSO.JPG. Incluye logotipo principal (imagotipo horizontal), isotipo, monograma, versiones monocromáticas, paleta cromática oficial, sistema gráfico editorial, patrón derivado del isotipo y aplicaciones de marca para web, redes sociales, papelería, fotografía y señalética.",
+      "summary": "Sistema de identidad completo: imagotipo, isotipo, monograma, paleta, tipografía y reglas de aplicación.",
+      "case_study": {
+        "intro": "CASTROSO.JPG necesitaba una identidad capaz de sostener tres disciplinas —diseño, fotografía y audiovisual— sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
+        "objective": "Construir un sistema de identidad flexible y reconocible para el estudio, con variantes suficientes para operar en impresión, pantalla y aplicaciones de marca sin perder coherencia.",
+        "concept": "La identidad parte de la idea del archivo vivo: una marca que se guarda, se comparte y se reproduce. El isotipo, el monograma y el imagotipo funcionan como variaciones de un mismo gesto gráfico.",
+        "visual_direction": "Sora para display y JetBrains Mono para metadatos; una paleta de seis colores; retícula editorial, líneas de separación y bloques cromáticos. Una estructura sobria con aplicaciones expresivas.",
+        "development": "Se definieron las variantes horizontal y vertical del imagotipo, el isotipo, el monograma, el logotipo y las versiones monocromáticas. Se establecieron proporciones, márgenes de respeto y criterios de uso a partir de los recursos vectoriales originales.",
+        "applications": "Web, redes sociales, papelería, señalética, fotografía y piezas editoriales. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
+        "result": "Un sistema de identidad documentado y utilizable, con recursos vectoriales originales y criterios suficientes para mantener la coherencia de la marca en distintos soportes."
+      },
+      "credits": {
+        "direccion_arte": "Mateo",
+        "diseño_grafico": "Mateo",
+        "fotografia": "Santiel",
+        "produccion_audiovisual": "Santiel"
+      },
+      "meta": {
+        "seo_title": "Identidad visual CASTROSO.JPG — Diseño de marca y sistema gráfico",
+        "seo_description": "Sistema de identidad visual completo para CASTROSO.JPG: logotipo, isotipo, monograma, paleta cromática, patrón editorial y aplicaciones de marca.",
+        "og_image": "/assets/images/og-default.jpg"
+      }
+    },
+    {
+      "id": "sistema-editorial",
+      "slug": "sistema-editorial",
+      "title": "Sistema gráfico editorial",
+      "category": "Diseño gráfico",
+      "categories": [
+        "Diseño gráfico",
+        "Diseño editorial"
+      ],
+      "year": 2026,
+      "featured": true,
+      "published": true,
+      "media_type": "vector",
+      "fit": "contain",
+      "image_label": "Especímenes del sistema",
+      "image_note": "Se muestran el sistema gráfico editorial y el patrón derivado del isotipo en sus archivos vectoriales originales. No son fotografías de piezas impresas.",
+      "cover": "/assets/images/Sistema_grafico_editorial.svg",
+      "gallery": [
+        "/assets/images/Patron_derivado_del_isotipo.svg",
+        "/assets/images/Paleta_oficial.svg",
+        "/assets/images/Sistema_grafico_editorial.svg"
+      ],
+      "gallery_notes": [
+        "Patrón derivado del isotipo",
+        "Paleta oficial — aplicación editorial",
+        "Sistema gráfico editorial — retícula y composición"
+      ],
+      "description": "Desarrollo del sistema gráfico editorial derivado de la identidad visual. Composiciones basadas en retículas, líneas de separación, bloques cromáticos, recortes tipográficos y recursos de impresión. Aplicado a carteles, papelería, encabezados web y piezas de comunicación.",
+      "summary": "Retículas, líneas, bloques cromáticos y tipografía experimental aplicados a piezas editoriales.",
+      "case_study": {
+        "intro": "El sistema editorial traduce la identidad de CASTROSO.JPG a una gramática de página: retículas, reglas, recortes tipográficos y color.",
+        "objective": "Desarrollar un conjunto de recursos editoriales que permitiera componer carteles, papelería, encabezados web y piezas de comunicación con una voz consistente.",
+        "concept": "La página como campo de experimentación. La estructura se mantiene reconocible mientras la tipografía y los bloques de color cambian de escala y posición.",
+        "visual_direction": "Retícula de doce columnas, líneas hairline, bloques de azul, rojo y verde, y titulares en Sora con tracking ajustado. JetBrains Mono aporta la capa técnica y los metadatos.",
+        "development": "Se construyeron especímenes de composición y un patrón derivado del isotipo. Las piezas se organizaron en variantes para impresión y pantalla, manteniendo el mismo sistema de márgenes y jerarquías.",
+        "applications": "Carteles, papelería, encabezados web, portadas y piezas de comunicación.",
+        "result": "Un sistema editorial abierto, con reglas claras y margen para la experimentación tipográfica."
+      },
+      "credits": {
+        "direccion_arte": "Mateo",
+        "diseño_grafico": "Mateo"
+      },
+      "meta": {
+        "seo_title": "Sistema gráfico editorial CASTROSO.JPG — Diseño experimental",
+        "seo_description": "Sistema gráfico editorial con retículas, bloques cromáticos y recursos tipográficos experimentales para CASTROSO.JPG.",
+        "og_image": "/assets/images/og-default.jpg"
+      }
+    },
+    {
+      "id": "la-pasadita",
+      "slug": "la-pasadita",
+      "title": "La Pasadita",
+      "category": "Identidad visual",
+      "categories": [
+        "Identidad visual",
+        "Diseño gráfico",
+        "Audiovisual"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "bleed",
+      "accent": "#A0592D",
+      "layout": "mosaic",
+      "cover_media": "la-pasadita/logotipo-principal",
+      "cover_alt": "Logotipo principal de La Pasadita",
+      "description": "Proyecto de identidad visual para La Pasadita",
+      "summary": "Identidad visual para un cafetalero",
+      "cover": "/assets/images/proyectos/la-pasadita/logotipo-principal",
+      "year": 2026
+    },
+    {
+      "id": "grizzlies",
+      "slug": "grizzlies",
+      "title": "Grizzlies",
+      "category": "Identidad visual",
+      "categories": [
+        "Identidad visual",
+        "Diseño gráfico"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "bleed",
+      "accent": "#7BAFD4",
+      "layout": "mosaic",
+      "cover_media": "grizzlies/escudo-principal",
+      "cover_alt": "Escudo de Grizzlies",
+      "description": "Proyecto de identidad visual para Grizzlies",
+      "summary": "Identidad deportiva para un equipo de futbol",
+      "cover": "/assets/images/proyectos/grizzlies/logotipo-principal",
+      "year": 2026
+    },
+    {
+      "id": "los-requintazos",
+      "slug": "los-requintazos",
+      "title": "Los Requintazos",
+      "category": "Identidad visual",
+      "categories": [
+        "Identidad visual",
+        "Diseño gráfico"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "bleed",
+      "accent": "#E83124",
+      "layout": "mosaic",
+      "cover_media": "los-requintazos/logotipo-rojo-negro",
+      "cover_alt": "Logotipo de Los Requintazos",
+      "description": "Proyecto de identidad visual para Los Requintazos",
+      "summary": "Identidad visual para un evento cultural",
+      "cover": "/assets/images/proyectos/los-requintazos/logotipo-principal",
+      "year": 2026
+    },
+    {
+      "id": "la-pasadita-stories",
+      "slug": "la-pasadita-stories",
+      "title": "La Pasadita — Stories",
+      "category": "Diseño para redes",
+      "categories": [
+        "Diseño para redes",
+        "Diseño gráfico"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "contain",
+      "accent": "#E52B35",
+      "layout": "stories",
+      "cover_media": "la-pasadita-stories/story-enero-4",
+      "cover_alt": "Historias de La Pasadita",
+      "description": "Galería Stories para La Pasadita",
+      "summary": "Galería de historias 9:16",
+      "cover": "/assets/images/proyectos/la-pasadita-stories/logotipo-principal",
+      "year": 2026
+    },
+    {
+      "id": "zilo-movilidad-electrica",
+      "slug": "zilo-movilidad-electrica",
+      "title": "Zilo — Movilidad eléctrica",
+      "category": "Fotografía",
+      "categories": [
+        "Fotografía",
         "Diseño digital"
-    ]
+      ],
+      "featured": false,
+      "published": true,
+      "media_type": "raster",
+      "fit": "contain",
+      "accent": "#145BFF",
+      "layout": "cutouts",
+      "cover_media": "zilo-movilidad-electrica/aguila-pro",
+      "cover_alt": "Scooter eléctrico",
+      "description": "Galería de vehículos eléctricos",
+      "summary": "Galería de productos de movilidad eléctrica",
+      "cover": "/assets/images/proyectos/zilo-movilidad-electrica/logotipo-principal",
+      "year": 2026
+    }
+  ],
+  "categories": [
+    "Diseño gráfico",
+    "Fotografía",
+    "Audiovisual",
+    "Identidad visual",
+    "Diseño digital"
+  ]
 }
