@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">LA PASADITA — portada editorial</title>
+<desc id="desc">Portada de presentación del caso LA PASADITA para CASTROSO.JPG. No representa un mockup final del cliente.</desc>
+<rect width="1200" height="900" fill="#08090B"/>
+<g stroke="#F2F0EA" stroke-opacity=".13" stroke-width="2">
+<path d="M80 0V900"/><path d="M210 0V900"/><path d="M340 0V900"/><path d="M470 0V900"/><path d="M600 0V900"/><path d="M730 0V900"/><path d="M860 0V900"/><path d="M990 0V900"/><path d="M1120 0V900"/>
+<path d="M0 90H1200"/><path d="M0 210H1200"/><path d="M0 330H1200"/><path d="M0 450H1200"/><path d="M0 570H1200"/><path d="M0 690H1200"/><path d="M0 810H1200"/>
+</g>
+<rect x="72" y="72" width="1056" height="12" fill="#187A50"/>
+<text x="82" y="145" fill="#F2F0EA" font-family="monospace" font-size="25" letter-spacing="5">CASTROSO.JPG / ARCHIVO DE DISEÑO</text>
+<text x="78" y="360" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="144" font-weight="800" letter-spacing="-5">LA PASADITA</text>
+<rect x="82" y="420" width="510" height="5" fill="#187A50"/>
+<text x="82" y="500" fill="#187A50" font-family="monospace" font-size="31" letter-spacing="4">IDENTIDAD VISUAL</text>
+<text x="82" y="565" fill="#F2F0EA" font-family="monospace" font-size="23" letter-spacing="3">LOGOTIPO · SISTEMA GRÁFICO</text>
+<rect x="82" y="650" width="1036" height="150" fill="#121419" stroke="#777" stroke-width="2"/>
+<text x="112" y="715" fill="#F2F0EA" font-family="monospace" font-size="21" letter-spacing="3">CASO DE PORTAFOLIO</text>
+<text x="112" y="760" fill="#777" font-family="monospace" font-size="18">PORTADA EDITORIAL / NO ES MOCKUP DE APLICACIÓN</text>
+<text x="1098" y="855" fill="#F2F0EA" font-family="monospace" font-size="18" text-anchor="end">CULIACÁN / MX</text>
+</svg>

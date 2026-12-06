@@ -2,69 +2,63 @@
     "studio": {
         "name": "CASTROSO.JPG",
         "tagline": "CREA. EXPERIMENTA. COMPARTE.",
-        "description": "Estudio creativo independiente que combina diseño gráfico, fotografía, producción audiovisual y experimentación visual desde Culiacán, Sinaloa, México.",
+        "description": "CASTROSO.JPG es el proyecto creativo independiente de Mateo Castro. Desarrollo web, diseño gráfico y edición de contenido desde Culiacán, Sinaloa, con trabajo remoto para proyectos de México.",
         "location": "Culiacán, Sinaloa, México",
         "instagram": "https://www.instagram.com/castroso.jpg/",
         "email": "",
         "whatsapp": "",
         "categories": [
+            "Desarrollo web",
             "Diseño gráfico",
-            "Fotografía",
-            "Audiovisual"
+            "Edición de contenido"
         ]
     },
     "team": [
         {
             "name": "Mateo",
             "roles": [
+                "Desarrollo web",
                 "Diseño gráfico",
                 "Identidad visual",
                 "Dirección de arte",
-                "Desarrollo web",
-                "Diseño digital"
+                "Edición de contenido"
             ],
-            "description": "Diseñador gráfico y director de arte. Encargado de la identidad visual, el diseño editorial y el desarrollo digital del estudio.",
-            "photo": {
-                "base": "/assets/images/equipo/mateo",
-                "widths": [480, 720, 960, 1200],
-                "width": 1200,
-                "height": 1500,
-                "focus": "50% 32%",
-                "alt": "Mateo, del estudio CASTROSO.JPG, con lentes y chamarra de mezclilla, sosteniendo un teléfono frente a un espejo.",
-                "caption": "Retrato / Mateo"
-            }
-        },
-        {
-            "name": "Santiel",
-            "roles": [
-                "Fotografía",
-                "Grabación audiovisual"
-            ],
-            "description": "Fotógrafo y productor audiovisual. Responsable de la captura de imagen, la grabación y la postproducción visual.",
-            "photo": {
-                "base": "/assets/images/equipo/santiel",
-                "widths": [480, 720, 800],
-                "width": 800,
-                "height": 1000,
-                "focus": "50% 30%",
-                "alt": "Santiel, del estudio CASTROSO.JPG, con cabello ondulado y camiseta negra, sosteniendo un teléfono frente a un espejo.",
-                "caption": "Retrato / Santiel"
-            }
+            "description": "Mateo Castro desarrolla CASTROSO.JPG como proyecto independiente. Trabaja en desarrollo frontend, diseño gráfico, sistemas de identidad y edición de contenido digital."
         }
     ],
     "seo": {
-        "title": "CASTROSO.JPG — Estudio creativo independiente | Diseño, Fotografía, Audiovisual",
-        "description": "Estudio creativo independiente en Culiacán, Sinaloa. Diseño gráfico, dirección de arte, fotografía, producción audiovisual y diseño web. CREA. EXPERIMENTA. COMPARTE.",
-        "keywords": "estudio creativo, diseño gráfico, fotografía, producción audiovisual, Culiacán, Sinaloa, identidad visual, diseño editorial, diseño independiente",
+        "title": "CASTROSO.JPG — Desarrollo web, diseño gráfico y contenido",
+        "description": "Proyecto creativo independiente en Culiacán, Sinaloa. Desarrollo web frontend, diseño gráfico, identidad visual y edición de contenido para negocios y proyectos.",
+        "keywords": "desarrollo web Culiacán, diseño gráfico Culiacán, identidad visual, páginas web, landing pages, menús digitales, edición de Reels, CASTROSO",
         "og_image": "/assets/images/og-default.jpg",
         "twitter_card": "summary_large_image"
     },
     "navigation": [
-        { "label": "Inicio", "href": "/", "active": true },
-        { "label": "Proyectos", "href": "/proyectos/", "active": false },
-        { "label": "Servicios", "href": "/servicios/", "active": false },
-        { "label": "Estudio", "href": "/estudio/", "active": false },
-        { "label": "Contacto", "href": "/contacto/", "active": false }
+        {
+            "label": "Inicio",
+            "href": "/",
+            "active": true
+        },
+        {
+            "label": "Proyectos",
+            "href": "/proyectos/",
+            "active": false
+        },
+        {
+            "label": "Servicios",
+            "href": "/servicios/",
+            "active": false
+        },
+        {
+            "label": "Estudio",
+            "href": "/estudio/",
+            "active": false
+        },
+        {
+            "label": "Contacto",
+            "href": "/contacto/",
+            "active": false
+        }
     ],
     "colors": {
         "negro-carbon": "#08090B",
@@ -76,34 +70,52 @@
     },
     "contact": {
         "form_fields": [
-            { "name": "nombre", "label": "Nombre", "type": "text", "required": true, "placeholder": "Tu nombre" },
-            { "name": "email", "label": "Correo electrónico", "type": "email", "required": true, "placeholder": "tu@email.com" },
-            { "name": "proyecto_nombre", "label": "Nombre del negocio, banda o proyecto", "type": "text", "required": true, "placeholder": "Nombre del proyecto" },
-            { "name": "servicio", "label": "Servicio de interés", "type": "select", "required": true, "options": [
-                "Diseño gráfico",
-                "Fotografía",
-                "Audiovisual",
-                "Identidad visual",
-                "Diseño web",
-                "Otro"
-            ]},
-            { "name": "presupuesto", "label": "Presupuesto aproximado (opcional)", "type": "select", "required": false, "options": [
-                "Menos de $5,000 MXN",
-                "$5,000 - $15,000 MXN",
-                "$15,000 - $30,000 MXN",
-                "$30,000 - $50,000 MXN",
-                "Más de $50,000 MXN",
-                "No definido aún"
-            ]},
-            { "name": "descripcion", "label": "Descripción del proyecto", "type": "textarea", "required": true, "placeholder": "Cuéntanos qué necesitas, referencias, objetivos, tiempos..." },
-            { "name": "fecha_estimada", "label": "Fecha estimada (opcional)", "type": "date", "required": false },
-            { "name": "medio_contacto", "label": "Medio preferido de contacto (opcional)", "type": "select", "required": false, "options": [
-                "Correo electrónico",
-                "WhatsApp",
-                "Instagram",
-                "Llamada",
-                "Sin preferencia"
-            ]}
+            {
+                "name": "nombre",
+                "label": "Nombre",
+                "type": "text",
+                "required": true,
+                "placeholder": "Tu nombre"
+            },
+            {
+                "name": "email",
+                "label": "Correo electrónico",
+                "type": "email",
+                "required": true,
+                "placeholder": "tu@email.com"
+            },
+            {
+                "name": "proyecto_nombre",
+                "label": "Nombre del negocio, banda o proyecto",
+                "type": "text",
+                "required": true,
+                "placeholder": "Nombre del proyecto"
+            },
+            {
+                "name": "servicio",
+                "label": "Servicio de interés",
+                "type": "select",
+                "required": true,
+                "options": [
+                    "Desarrollo web",
+                    "Diseño gráfico",
+                    "Edición de contenido",
+                    "Otro"
+                ]
+            },
+            {
+                "name": "descripcion",
+                "label": "Descripción del proyecto",
+                "type": "textarea",
+                "required": true,
+                "placeholder": "Cuéntanos qué necesitas, referencias, objetivos, tiempos..."
+            },
+            {
+                "name": "fecha_estimada",
+                "label": "Fecha estimada (opcional)",
+                "type": "date",
+                "required": false
+            }
         ],
         "honeypot_field": "website_url",
         "submit_text": "Enviar solicitud",

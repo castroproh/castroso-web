@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="t d">
+<title id="t">CASTROSO.JPG — TU WEB, BIEN ARMADA.</title><desc id="d">Presencia digital clara, adaptable y fácil de consultar.</desc>
+<rect width="1080" height="1350" fill="#08090B"/>
+<g stroke="#F2F0EA" stroke-opacity=".09" stroke-width="2"><path d="M72 0V1350"/><path d="M206 0V1350"/><path d="M340 0V1350"/><path d="M474 0V1350"/><path d="M608 0V1350"/><path d="M742 0V1350"/><path d="M876 0V1350"/><path d="M1010 0V1350"/><path d="M0 90H1080"/><path d="M0 222H1080"/><path d="M0 354H1080"/><path d="M0 486H1080"/><path d="M0 618H1080"/><path d="M0 750H1080"/><path d="M0 882H1080"/><path d="M0 1014H1080"/><path d="M0 1146H1080"/><path d="M0 1278H1080"/></g>
+<rect x="72" y="68" width="936" height="10" fill="#145BFF"/>
+<text x="78" y="130" fill="#F2F0EA" font-family="monospace" font-size="24" letter-spacing="4">CASTROSO.JPG / SERVICIOS</text>
+<text x="1004" y="130" fill="#777" font-family="monospace" font-size="21" text-anchor="end">02 / 06</text>
+<text x="78" y="258" fill="#145BFF" font-family="monospace" font-size="24" letter-spacing="4">01 / DESARROLLO WEB</text>
+<text x="72" y="440" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-4">TU WEB, BIEN ARMADA.</text>
+<text x="82" y="535" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="31">Presencia digital clara, adaptable y fácil de consultar.</text>
+<g transform="translate(88 720)"><rect x="0" y="-25" width="48" height="48" fill="#145BFF"/><text x="24" y="9" fill="#08090B" font-family="monospace" font-size="23" font-weight="700" text-anchor="middle">01</text><text x="76" y="7" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="34">Landing pages y sitios informativos</text></g><g transform="translate(88 812)"><rect x="0" y="-25" width="48" height="48" fill="#145BFF"/><text x="24" y="9" fill="#08090B" font-family="monospace" font-size="23" font-weight="700" text-anchor="middle">02</text><text x="76" y="7" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="34">Portafolios y catálogos digitales</text></g><g transform="translate(88 904)"><rect x="0" y="-25" width="48" height="48" fill="#145BFF"/><text x="24" y="9" fill="#08090B" font-family="monospace" font-size="23" font-weight="700" text-anchor="middle">03</text><text x="76" y="7" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="34">Ajustes frontend y responsive</text></g>
+<rect x="72" y="1130" width="936" height="132" fill="#121419" stroke="#777" stroke-width="2"/>
+<text x="100" y="1190" fill="#145BFF" font-family="monospace" font-size="22" letter-spacing="3">HTML · CSS · JAVASCRIPT · VUE</text>
+<text x="100" y="1230" fill="#F2F0EA" font-family="monospace" font-size="18" letter-spacing="2">CULIACÁN, SINALOA / TRABAJO REMOTO</text>
+<text x="1005" y="1310" fill="#777" font-family="monospace" font-size="16" text-anchor="end">@CASTROSO.JPG</text>
+</svg>
