@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">CASTROSO.JPG — Sitio web</title>
+<desc id="desc">Esquema editorial de la arquitectura del sitio CASTROSO. No es una captura de pantalla de un navegador.</desc>
+<rect width="1200" height="900" fill="#08090B"/>
+<g stroke="#F2F0EA" opacity=".12" stroke-width="2"><path d="M80 0V900M210 0V900M340 0V900M470 0V900M600 0V900M730 0V900M860 0V900M990 0V900M1120 0V900"/><path d="M0 90H1200M0 210H1200M0 330H1200M0 450H1200M0 570H1200M0 690H1200M0 810H1200"/></g>
+<rect x="72" y="72" width="1056" height="12" fill="#E52B35"/>
+<text x="82" y="145" fill="#F2F0EA" font-family="monospace" font-size="25" letter-spacing="5">CASTROSO.JPG / ARCHIVO DE PROYECTOS</text>
+<text x="78" y="300" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="118" font-weight="800" letter-spacing="-5">CASTROSO</text>
+<text x="84" y="365" fill="#E52B35" font-family="monospace" font-size="33" letter-spacing="4">SITIO WEB / FRONTEND</text>
+<g transform="translate(82 438)">
+<rect width="1036" height="268" fill="#121419" stroke="#777" stroke-width="2"/>
+<rect x="20" y="20" width="996" height="30" fill="#E52B35"/>
+<circle cx="40" cy="35" r="5" fill="#F2F0EA"/><circle cx="62" cy="35" r="5" fill="#F2F0EA"/><circle cx="84" cy="35" r="5" fill="#F2F0EA"/>
+<rect x="28" y="76" width="580" height="46" fill="#F2F0EA"/>
+<rect x="28" y="140" width="400" height="13" fill="#777"/>
+<rect x="28" y="164" width="490" height="13" fill="#777" opacity=".7"/>
+<rect x="28" y="206" width="190" height="32" fill="#145BFF"/>
+<rect x="650" y="76" width="340" height="162" fill="#187A50" opacity=".85"/>
+<path d="M680 210L758 130L832 178L916 100L960 136" fill="none" stroke="#F2F0EA" stroke-width="7"/>
+</g>
+<text x="84" y="770" fill="#F2F0EA" font-family="monospace" font-size="22" letter-spacing="3">GENERADOR ESTÁTICO / NODE.JS / CONTENIDO JSON</text>
+<text x="84" y="815" fill="#777" font-family="monospace" font-size="18" letter-spacing="2">ESQUEMA EDITORIAL / NO ES CAPTURA DE NAVEGADOR</text>
+<text x="1098" y="855" fill="#F2F0EA" font-family="monospace" font-size="18" text-anchor="end">CULIACÁN / MX</text>
+</svg>
