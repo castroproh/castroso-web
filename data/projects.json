@@ -34,12 +34,12 @@
             "description": "Diseño y desarrollo del sistema de identidad visual de CASTROSO.JPG. Incluye imagotipo, isotipo, monograma, versiones monocromáticas, paleta cromática y reglas de aplicación.",
             "summary": "Sistema de identidad visual propio: logotipo, símbolo, monograma, paleta y criterios de aplicación.",
             "case_study": {
-                "intro": "CASTROSO.JPG necesitaba una identidad capaz de sostener tres disciplinas —diseño, fotografía y audiovisual— sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
+                "intro": "CASTROSO.JPG necesitaba una identidad capaz de reunir desarrollo web, diseño gráfico y edición de contenido sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
                 "objective": "Construir un sistema de identidad flexible y reconocible para el estudio, con variantes suficientes para operar en impresión, pantalla y aplicaciones de marca sin perder coherencia.",
                 "concept": "La identidad parte de la idea del archivo vivo: una marca que se guarda, se comparte y se reproduce. El isotipo, el monograma y el imagotipo funcionan como variaciones de un mismo gesto gráfico.",
                 "visual_direction": "Sora para display y JetBrains Mono para metadatos; una paleta de seis colores; retícula editorial, líneas de separación y bloques cromáticos. Una estructura sobria con aplicaciones expresivas.",
                 "development": "Se definieron las variantes horizontal y vertical del imagotipo, el isotipo, el monograma, el logotipo y las versiones monocromáticas. Se establecieron proporciones, márgenes de respeto y criterios de uso a partir de los recursos vectoriales originales.",
-                "applications": "Web, redes sociales, papelería, señalética, fotografía y piezas editoriales. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
+                "applications": "Web, redes sociales, papelería, piezas editoriales y contenido digital. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
                 "result": "Un sistema de identidad documentado y utilizable, con recursos vectoriales originales y criterios suficientes para mantener la coherencia de la marca en distintos soportes."
             },
             "credits": {
