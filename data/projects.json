@@ -5,7 +5,10 @@
             "slug": "identidad-castroso",
             "title": "Identidad visual CASTROSO.JPG",
             "category": "Identidad visual",
-            "categories": ["Identidad visual", "Diseño gráfico"],
+            "categories": [
+                "Identidad visual",
+                "Diseño gráfico"
+            ],
             "year": 2026,
             "featured": true,
             "published": true,
@@ -28,22 +31,20 @@
                 "Logotipo — construcción tipográfica",
                 "Paleta oficial — seis colores"
             ],
-            "description": "Diseño y desarrollo del sistema de identidad visual completo para CASTROSO.JPG. Incluye logotipo principal (imagotipo horizontal), isotipo, monograma, versiones monocromáticas, paleta cromática oficial, sistema gráfico editorial, patrón derivado del isotipo y aplicaciones de marca para web, redes sociales, papelería, fotografía y señalética.",
-            "summary": "Sistema de identidad completo: imagotipo, isotipo, monograma, paleta, tipografía y reglas de aplicación.",
+            "description": "Diseño y desarrollo del sistema de identidad visual de CASTROSO.JPG. Incluye imagotipo, isotipo, monograma, versiones monocromáticas, paleta cromática y reglas de aplicación.",
+            "summary": "Sistema de identidad visual propio: logotipo, símbolo, monograma, paleta y criterios de aplicación.",
             "case_study": {
-                "intro": "CASTROSO.JPG necesitaba una identidad capaz de sostener tres disciplinas —diseño, fotografía y audiovisual— sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
+                "intro": "CASTROSO.JPG necesitaba una identidad capaz de reunir desarrollo web, diseño gráfico y edición de contenido sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
                 "objective": "Construir un sistema de identidad flexible y reconocible para el estudio, con variantes suficientes para operar en impresión, pantalla y aplicaciones de marca sin perder coherencia.",
                 "concept": "La identidad parte de la idea del archivo vivo: una marca que se guarda, se comparte y se reproduce. El isotipo, el monograma y el imagotipo funcionan como variaciones de un mismo gesto gráfico.",
                 "visual_direction": "Sora para display y JetBrains Mono para metadatos; una paleta de seis colores; retícula editorial, líneas de separación y bloques cromáticos. Una estructura sobria con aplicaciones expresivas.",
                 "development": "Se definieron las variantes horizontal y vertical del imagotipo, el isotipo, el monograma, el logotipo y las versiones monocromáticas. Se establecieron proporciones, márgenes de respeto y criterios de uso a partir de los recursos vectoriales originales.",
-                "applications": "Web, redes sociales, papelería, señalética, fotografía y piezas editoriales. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
+                "applications": "Web, redes sociales, papelería, piezas editoriales y contenido digital. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
                 "result": "Un sistema de identidad documentado y utilizable, con recursos vectoriales originales y criterios suficientes para mantener la coherencia de la marca en distintos soportes."
             },
             "credits": {
                 "direccion_arte": "Mateo",
-                "diseño_grafico": "Mateo",
-                "fotografia": "Santiel",
-                "produccion_audiovisual": "Santiel"
+                "diseño_grafico": "Mateo"
             },
             "meta": {
                 "seo_title": "Identidad visual CASTROSO.JPG — Diseño de marca y sistema gráfico",
@@ -56,7 +57,10 @@
             "slug": "sistema-editorial",
             "title": "Sistema gráfico editorial",
             "category": "Diseño gráfico",
-            "categories": ["Diseño gráfico", "Diseño editorial"],
+            "categories": [
+                "Diseño gráfico",
+                "Diseño editorial"
+            ],
             "year": 2026,
             "featured": true,
             "published": true,
@@ -75,7 +79,7 @@
                 "Paleta oficial — aplicación editorial",
                 "Sistema gráfico editorial — retícula y composición"
             ],
-            "description": "Desarrollo del sistema gráfico editorial derivado de la identidad visual. Composiciones basadas en retículas, líneas de separación, bloques cromáticos, recortes tipográficos y recursos de impresión. Aplicado a carteles, papelería, encabezados web y piezas de comunicación.",
+            "description": "Sistema gráfico editorial derivado de la identidad de CASTROSO.JPG: retículas, líneas, bloques cromáticos, composición tipográfica y recursos de impresión.",
             "summary": "Retículas, líneas, bloques cromáticos y tipografía experimental aplicados a piezas editoriales.",
             "case_study": {
                 "intro": "El sistema editorial traduce la identidad de CASTROSO.JPG a una gramática de página: retículas, reglas, recortes tipográficos y color.",
@@ -95,13 +99,214 @@
                 "seo_description": "Sistema gráfico editorial con retículas, bloques cromáticos y recursos tipográficos experimentales para CASTROSO.JPG.",
                 "og_image": "/assets/images/og-default.jpg"
             }
+        },
+        {
+            "id": "identidad-la-pasadita",
+            "slug": "identidad-la-pasadita",
+            "title": "Identidad visual — La Pasadita",
+            "category": "Identidad visual",
+            "categories": [
+                "Identidad visual",
+                "Diseño gráfico"
+            ],
+            "year": "s/f",
+            "featured": true,
+            "published": true,
+            "media_type": "vector",
+            "fit": "contain",
+            "image_label": "Portada editorial del caso",
+            "image_note": "Portada tipográfica creada para presentar el caso en el archivo web. No es el logotipo original ni un mockup del cliente.",
+            "cover": "/assets/images/proyectos/la-pasadita-cover.svg",
+            "gallery": [],
+            "gallery_notes": [],
+            "description": "Desarrollo de identidad visual para La Pasadita, con una marca construida alrededor de un símbolo reconocible y una composición tipográfica propia.",
+            "summary": "Identidad gráfica con logotipo y símbolo para un proyecto local.",
+            "case_study": {
+                "intro": "La Pasadita requería una identidad visual reconocible y fácil de aplicar en sus puntos de contacto.",
+                "objective": "Construir una marca clara, con un símbolo identificable y una composición tipográfica que pudiera funcionar en distintos soportes.",
+                "concept": "El logotipo combina una referencia visual a una casa y una taza con el nombre del proyecto, creando un vínculo directo entre el nombre y su identidad.",
+                "visual_direction": "Una paleta cálida con un verde oscuro como tono principal y una composición de lectura directa.",
+                "development": "Se desarrolló el logotipo principal como pieza central de la identidad. Esta selección muestra únicamente el recurso gráfico identificado para el caso.",
+                "applications": "Identidad visual y comunicación de marca.",
+                "result": "Una marca con un símbolo y un logotipo reconocibles. El caso se limita a las piezas cuya atribución está documentada."
+            },
+            "credits": {
+                "direccion_arte": "Mateo",
+                "diseño_grafico": "Mateo"
+            },
+            "meta": {
+                "seo_title": "Identidad visual La Pasadita — CASTROSO.JPG",
+                "seo_description": "Caso de identidad visual para La Pasadita, con dirección de arte y diseño gráfico de Mateo.",
+                "og_image": "/assets/images/og-default.jpg"
+            }
+        },
+        {
+            "id": "identidad-grizzlies",
+            "slug": "identidad-grizzlies",
+            "title": "Identidad visual — Grizzlies",
+            "category": "Identidad visual",
+            "categories": [
+                "Identidad visual",
+                "Diseño gráfico"
+            ],
+            "year": "s/f",
+            "featured": true,
+            "published": true,
+            "media_type": "vector",
+            "fit": "contain",
+            "image_label": "Portada editorial del caso",
+            "image_note": "Portada tipográfica creada para presentar el caso en el archivo web. No es el logotipo original ni un mockup del cliente.",
+            "cover": "/assets/images/proyectos/grizzlies-cover.svg",
+            "gallery": [],
+            "gallery_notes": [],
+            "description": "Sistema de identidad visual para Grizzlies, centrado en un escudo con mascota y variantes de logotipo.",
+            "summary": "Escudo, mascota y variantes de identidad para Grizzlies.",
+            "case_study": {
+                "intro": "El proyecto Grizzlies necesitaba una identidad deportiva con una figura central reconocible y variantes para distintos usos.",
+                "objective": "Construir un escudo y un sistema de logotipos que mantuvieran su legibilidad en formatos y fondos diferentes.",
+                "concept": "La mascota del oso funciona como centro visual del escudo, acompañada por elementos gráficos vinculados al deporte.",
+                "visual_direction": "Gama de azules, contrastes claros y oscuros, contorno definido y una composición de alto contraste.",
+                "development": "Se trabajaron el escudo principal, variantes del logotipo y versiones monocromáticas para conservar consistencia.",
+                "applications": "Identidad gráfica y recursos de comunicación del proyecto.",
+                "result": "Un sistema de identidad deportiva con un escudo principal y variantes gráficas."
+            },
+            "credits": {
+                "direccion_arte": "Mateo",
+                "diseño_grafico": "Mateo"
+            },
+            "meta": {
+                "seo_title": "Identidad visual Grizzlies — CASTROSO.JPG",
+                "seo_description": "Caso de identidad visual para Grizzlies: escudo y sistema gráfico diseñados por Mateo.",
+                "og_image": "/assets/images/og-default.jpg"
+            }
+        },
+        {
+            "id": "identidad-los-requintazos",
+            "slug": "identidad-los-requintazos",
+            "title": "Identidad visual — Los Requintazos",
+            "category": "Identidad visual",
+            "categories": [
+                "Identidad visual",
+                "Diseño gráfico"
+            ],
+            "year": "s/f",
+            "featured": true,
+            "published": true,
+            "media_type": "vector",
+            "fit": "contain",
+            "image_label": "Portada editorial del caso",
+            "image_note": "Portada tipográfica creada para presentar el caso en el archivo web. No es el logotipo original ni un mockup del cliente.",
+            "cover": "/assets/images/proyectos/los-requintazos-cover.svg",
+            "gallery": [],
+            "gallery_notes": [],
+            "description": "Diseño de identidad visual para Los Requintazos, con un logotipo tipográfico y un isologo basado en una R.",
+            "summary": "Logotipo tipográfico e isologo para un proyecto musical.",
+            "case_study": {
+                "intro": "Los Requintazos requería una identidad tipográfica con una personalidad clara y vinculada a su nombre.",
+                "objective": "Resolver una marca que pudiera leerse con fuerza y contar con un símbolo complementario.",
+                "concept": "La identidad utiliza el nombre como elemento central y acompaña la composición con un isologo construido a partir de la letra R.",
+                "visual_direction": "Contraste entre rojo y negro, tipografía de carácter expresivo y composición compacta.",
+                "development": "Se diseñaron el logotipo principal y el isologo R, con variantes de color y monocromáticas.",
+                "applications": "Identidad visual y piezas de comunicación del proyecto.",
+                "result": "Un sistema gráfico compacto que combina el logotipo con un símbolo derivado de la inicial."
+            },
+            "credits": {
+                "direccion_arte": "Mateo",
+                "diseño_grafico": "Mateo"
+            },
+            "meta": {
+                "seo_title": "Identidad visual Los Requintazos — CASTROSO.JPG",
+                "seo_description": "Caso de identidad visual para Los Requintazos: logotipo tipográfico e isologo diseñados por Mateo.",
+                "og_image": "/assets/images/og-default.jpg"
+            }
+        },
+        {
+            "id": "traza-laboratorio-python",
+            "slug": "traza-laboratorio-python",
+            "title": "TRAZA — Laboratorio de Python",
+            "category": "Desarrollo web",
+            "categories": [
+                "Desarrollo web",
+                "Software educativo"
+            ],
+            "year": 2026,
+            "featured": false,
+            "published": true,
+            "media_type": "vector",
+            "fit": "contain",
+            "cover": "/assets/images/proyectos/traza-cover.svg",
+            "image_label": "Visualización editorial del producto",
+            "image_note": "Gráfico editorial creado para documentar el prototipo; no es una captura de una sesión funcional.",
+            "gallery": [],
+            "gallery_notes": [],
+            "description": "Prototipo educativo de programación que ayuda a estudiantes a comparar lo que predicen con lo que realmente ejecuta un programa.",
+            "summary": "Aplicación educativa de programación basada en el ciclo PACT.",
+            "case_study": {
+                "intro": "TRAZA es un proyecto personal de software educativo dirigido a estudiantes de bachillerato tecnológico.",
+                "objective": "Hacer visible la diferencia entre la predicción del estudiante y la ejecución real de un programa, con evidencia que permita comprender el comportamiento del código.",
+                "concept": "El ciclo PACT organiza la experiencia en cuatro momentos: Predicción, Análisis, Contraste y Transferencia.",
+                "visual_direction": "Interfaz web editorial con navegación clara, jerarquía tipográfica y visualizaciones que conectan código, variables y resultados.",
+                "development": "Desarrollo frontend con Vue 3, TypeScript y Vite. El prototipo incorpora ejecución de Python mediante Pyodide en un Web Worker, junto con pruebas unitarias y de extremo a extremo.",
+                "applications": "Lecciones guiadas, laboratorio libre, ejercicios y visualización de trazas para apoyar el aprendizaje de programación.",
+                "result": "Prototipo personal en desarrollo. Las capacidades se documentan como estado de proyecto, no como producto comercial terminado."
+            },
+            "credits": {
+                "producto": "Mateo",
+                "desarrollo_frontend": "Mateo"
+            },
+            "meta": {
+                "seo_title": "TRAZA — Laboratorio de Python | CASTROSO.JPG",
+                "seo_description": "Prototipo educativo de programación desarrollado por Mateo, basado en Predicción, Análisis, Contraste y Transferencia.",
+                "og_image": "/assets/images/og-default.jpg"
+            }
+        },
+        {
+            "id": "castroso-web",
+            "slug": "castroso-web",
+            "title": "CASTROSO.JPG — Sitio web",
+            "category": "Desarrollo web",
+            "categories": [
+                "Desarrollo web",
+                "Diseño digital"
+            ],
+            "year": 2026,
+            "featured": false,
+            "published": true,
+            "media_type": "vector",
+            "fit": "contain",
+            "cover": "/assets/images/proyectos/castroso-web-cover.svg",
+            "image_label": "Esquema visual del sitio",
+            "image_note": "Visualización editorial de la arquitectura del sitio; no es una captura de pantalla del navegador.",
+            "gallery": [],
+            "gallery_notes": [],
+            "description": "Diseño y desarrollo de un sitio estático para presentar servicios, proyectos y contenido de CASTROSO.JPG.",
+            "summary": "Sitio estático con generador Node.js, contenido estructurado y páginas responsive.",
+            "case_study": {
+                "intro": "El sitio de CASTROSO.JPG funciona como portafolio y punto de contacto para presentar el trabajo de forma clara.",
+                "objective": "Organizar proyectos y servicios en una experiencia rápida, adaptable y fácil de mantener.",
+                "concept": "Un archivo digital que reúne casos de trabajo, servicios y una identidad gráfica editorial.",
+                "visual_direction": "Sistema visual de alto contraste basado en negro carbón, papel claro y acentos azul, rojo y verde, con tipografía sans y monoespaciada.",
+                "development": "Generador estático en Node.js con contenido estructurado en JSON, páginas HTML, estilos CSS y comportamiento JavaScript. Incluye filtros de proyectos, navegación y metadatos SEO.",
+                "applications": "Inicio, archivo de proyectos, páginas de caso, servicios, estudio y contacto directo.",
+                "result": "Proyecto personal en desarrollo. La publicación se gestiona mediante GitHub Pages y requiere mantener actualizados contenidos, permisos y aviso de privacidad."
+            },
+            "credits": {
+                "diseño": "Mateo",
+                "desarrollo": "Mateo"
+            },
+            "meta": {
+                "seo_title": "Sitio web CASTROSO.JPG — Desarrollo frontend",
+                "seo_description": "Diseño y desarrollo de la web estática de CASTROSO.JPG por Mateo.",
+                "og_image": "/assets/images/og-default.jpg"
+            }
         }
     ],
     "categories": [
-        "Diseño gráfico",
-        "Fotografía",
-        "Audiovisual",
         "Identidad visual",
-        "Diseño digital"
+        "Diseño gráfico",
+        "Diseño editorial",
+        "Desarrollo web",
+        "Diseño digital",
+        "Software educativo"
     ]
 }

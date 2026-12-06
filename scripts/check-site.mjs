@@ -84,8 +84,8 @@ for (const requiredFile of ['404.html', '500.html', 'manifest.json', 'robots.txt
 }
 
 for (const project of publishedProjects) {
-    expect(project.media_type === 'vector' && project.fit === 'contain',
-        `${project.slug}: el proyecto debe declararse vectorial y usar contain.`);
+    expect(['vector', 'raster'].includes(project.media_type) && ['contain', 'bleed'].includes(project.fit),
+        `${project.slug}: media_type o fit no válido.`);
     expect(Boolean(project.image_label && project.image_note),
         `${project.slug}: faltan image_label o image_note.`);
     for (const image of [project.cover, project.meta?.og_image, ...(project.gallery || [])]) {
