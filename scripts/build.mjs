@@ -286,9 +286,9 @@ function buildFooter() {
             <nav class="footer-nav" aria-label="Disciplinas">
                 <h2 class="footer-heading">Disciplinas</h2>
                 <ul>
+                    <li><a href="${asset('/servicios/#desarrollo-web')}">Desarrollo web</a></li>
                     <li><a href="${asset('/servicios/#diseno-grafico')}">Diseño gráfico</a></li>
-                    <li><a href="${asset('/servicios/#fotografia')}">Fotografía</a></li>
-                    <li><a href="${asset('/servicios/#audiovisual')}">Audiovisual</a></li>
+                    <li><a href="${asset('/servicios/#edicion-contenido')}">Edición de contenido</a></li>
                 </ul>
             </nav>
             <div class="footer-contact">
@@ -554,7 +554,7 @@ async function build() {
             file: 'servicios/index.html',
             currentPage: '/servicios/',
             title: 'Servicios',
-            description: 'Servicios de diseño gráfico, fotografía y audiovisual de CASTROSO.JPG. Identidad visual, diseño editorial, web, reels, videoclips y más.',
+            description: 'Desarrollo web, diseño gráfico y edición de contenido de CASTROSO.JPG. Sitios informativos, identidad visual, piezas editoriales y edición de Reels.',
             url: '/servicios/',
             ogImage: siteConfig.seo.og_image,
             bodyClass: 'page-services',
@@ -565,7 +565,7 @@ async function build() {
             file: 'estudio/index.html',
             currentPage: '/estudio/',
             title: 'Estudio',
-            description: 'Conoce CASTROSO.JPG: estudio creativo independiente en Culiacán. Mateo y Santiel, su forma de trabajo, principios y proceso.',
+            description: 'Conoce CASTROSO.JPG, el proyecto creativo independiente de Mateo Castro en Culiacán: enfoque, principios y proceso de trabajo.',
             url: '/estudio/',
             ogImage: siteConfig.seo.og_image,
             bodyClass: 'page-studio',
@@ -576,7 +576,7 @@ async function build() {
             file: 'contacto/index.html',
             currentPage: '/contacto/',
             title: 'Contacto',
-            description: 'Contacta con CASTROSO.JPG para solicitar cotización o información. Diseño gráfico, fotografía, audiovisual desde Culiacán, Sinaloa.',
+            description: 'Contacta con CASTROSO.JPG para consultar sobre desarrollo web, diseño gráfico y edición de contenido desde Culiacán, Sinaloa.',
             url: '/contacto/',
             ogImage: siteConfig.seo.og_image,
             bodyClass: 'page-contact',
