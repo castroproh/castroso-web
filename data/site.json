@@ -67,59 +67,5 @@
         "rojo-intenso": "#E52B35",
         "verde-oscuro": "#187A50",
         "gris-fotocopia": "#777777"
-    },
-    "contact": {
-        "form_fields": [
-            {
-                "name": "nombre",
-                "label": "Nombre",
-                "type": "text",
-                "required": true,
-                "placeholder": "Tu nombre"
-            },
-            {
-                "name": "email",
-                "label": "Correo electrónico",
-                "type": "email",
-                "required": true,
-                "placeholder": "tu@email.com"
-            },
-            {
-                "name": "proyecto_nombre",
-                "label": "Nombre del negocio, banda o proyecto",
-                "type": "text",
-                "required": true,
-                "placeholder": "Nombre del proyecto"
-            },
-            {
-                "name": "servicio",
-                "label": "Servicio de interés",
-                "type": "select",
-                "required": true,
-                "options": [
-                    "Desarrollo web",
-                    "Diseño gráfico",
-                    "Edición de contenido",
-                    "Otro"
-                ]
-            },
-            {
-                "name": "descripcion",
-                "label": "Descripción del proyecto",
-                "type": "textarea",
-                "required": true,
-                "placeholder": "Cuéntanos qué necesitas, referencias, objetivos, tiempos..."
-            },
-            {
-                "name": "fecha_estimada",
-                "label": "Fecha estimada (opcional)",
-                "type": "date",
-                "required": false
-            }
-        ],
-        "honeypot_field": "website_url",
-        "submit_text": "Enviar solicitud",
-        "success_message": "Gracias por contactarnos. Revisaremos tu mensaje y te responderemos pronto.",
-        "error_message": "Hubo un error al enviar el formulario. Inténtalo de nuevo o escríbenos directamente a Instagram."
     }
 }
