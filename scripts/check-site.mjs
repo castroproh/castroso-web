@@ -102,6 +102,27 @@ expect(!/formspreeEndpoint|newsletterEndpoint/.test(publicConfig),
 expect(publicConfig.includes('https://www.instagram.com/castroso.jpg/'),
     'La configuración pública debe conservar el canal de contacto de Instagram.');
 
+const privacyPage = path.join(dist, 'privacidad', 'index.html');
+expect(fs.existsSync(privacyPage), 'Falta la página de privacidad.');
+if (fs.existsSync(privacyPage)) {
+    const privacyHtml = fs.readFileSync(privacyPage, 'utf8');
+    expect(privacyHtml.includes('Este sitio es un portafolio estático'),
+        'El aviso de privacidad debe describir el sitio estático sin formularios propios.');
+}
+
+const socialSlides = [
+    '01-portada.svg',
+    '02-desarrollo-web.svg',
+    '03-diseno-grafico.svg',
+    '04-edicion-contenido.svg',
+    '05-proceso.svg',
+    '06-contacto.svg'
+];
+for (const slide of socialSlides) {
+    expect(fs.existsSync(path.join(root, 'social', 'carrusel-servicios', slide)),
+        `Falta la lámina fuente de Instagram: ${slide}`);
+}
+
 for (const htmlFile of htmlFiles) {
     const html = fs.readFileSync(htmlFile, 'utf8');
     for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
