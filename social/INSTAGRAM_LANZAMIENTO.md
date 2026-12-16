@@ -129,6 +129,18 @@ No publicar capturas de una versión local como si el sitio ya estuviera disponi
 
 TRAZA es un proyecto personal de portafolio, no un servicio disponible para contratación.
 
+## Captación inicial — mensaje individual a negocios
+
+Usar este mensaje solo después de revisar la cuenta y detectar una necesidad concreta. Personalizar la observación; no enviar mensajes masivos ni copiar el mismo texto a decenas de cuentas.
+
+> Hola, ¿qué tal? Vi el perfil de [negocio] y me llamó la atención [detalle real y específico].
+>
+> Trabajo en CASTROSO.JPG con [servicio que sí encaja: diseño de menú, piezas para redes, identidad visual o página web]. Creo que podría ayudarles con [mejora concreta, expresada con respeto].
+>
+> Si están buscando resolver algo así, puedo compartirles ejemplos de mi trabajo y preparar una cotización según lo que necesiten. ¿Les interesa que les mande la información?
+
+**Seguimiento:** si no responden, hacer como máximo un seguimiento breve después de varios días y después dejar la conversación. No presionar, no criticar públicamente el negocio y no ofrecer pruebas completas gratuitas como requisito para conseguir el encargo.
+
 ## Mensaje para responder consultas
 
 > Hola, gracias por escribir a CASTROSO.JPG. Para revisar tu proyecto, cuéntame qué necesitas, para qué negocio o proyecto es, qué materiales tienes, en qué formatos lo necesitas y para cuándo.
