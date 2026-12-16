@@ -223,7 +223,7 @@
         {
             "id": "traza-laboratorio-python",
             "slug": "traza-laboratorio-python",
-            "title": "TRAZA — Laboratorio de Python",
+            "title": "TRAZA — Laboratorio de Razonamiento Algorítmico",
             "category": "Desarrollo web",
             "categories": [
                 "Desarrollo web",
@@ -255,7 +255,7 @@
                 "desarrollo_frontend": "Mateo"
             },
             "meta": {
-                "seo_title": "TRAZA — Laboratorio de Python | CASTROSO.JPG",
+                "seo_title": "TRAZA — Laboratorio de Razonamiento Algorítmico | CASTROSO.JPG",
                 "seo_description": "Prototipo educativo de programación desarrollado por Mateo, basado en Predicción, Análisis, Contraste y Transferencia.",
                 "og_image": "/assets/images/og-default.jpg"
             }
