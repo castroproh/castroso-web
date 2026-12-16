@@ -158,7 +158,7 @@ Después del arranque, alternar casos de portafolio, servicios y proceso. No pub
 
 ## Seguridad y formalización
 
-CASTROSO.JPG es un proyecto gestionado por una persona menor de 18 años. Antes de aceptar encargos, formalizar acuerdos o recibir pagos, involucrar a una persona adulta responsable para revisar las condiciones y los medios de cobro.
+Antes de aceptar encargos, formalizar acuerdos o recibir pagos, revisar las condiciones y los medios de cobro con una persona adulta de confianza.
 
 No publicar ni enviar a prospectos el domicilio particular, escuela, horarios personales, documentos de identidad, contraseñas o códigos de verificación. No pagar para conseguir clientes, no recibir ni transferir dinero por cuenta de desconocidos y no aceptar encargos que impliquen instalar software desconocido o entregar acceso a cuentas.
 
