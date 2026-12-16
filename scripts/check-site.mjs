@@ -96,6 +96,12 @@ for (const project of publishedProjects) {
         `${project.slug}: aún referencia imágenes placeholder generadas.`);
 }
 
+const publicConfig = fs.readFileSync(path.join(dist, 'assets/js/config.js'), 'utf8');
+expect(!/formspreeEndpoint|newsletterEndpoint/.test(publicConfig),
+    'La configuración pública no debe exponer endpoints de formularios o newsletter.');
+expect(publicConfig.includes('https://www.instagram.com/castroso.jpg/'),
+    'La configuración pública debe conservar el canal de contacto de Instagram.');
+
 for (const htmlFile of htmlFiles) {
     const html = fs.readFileSync(htmlFile, 'utf8');
     for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
