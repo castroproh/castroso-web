@@ -502,13 +502,10 @@ async function build() {
     const configJs = `window.CASTROSO_CONFIG = {
     basePath: "${BASE_PATH}",
     siteUrl: "${SITE_URL}",
-    formspreeEndpoint: "${process.env.FORMSPREE_ENDPOINT || ''}",
-    newsletterEndpoint: "${process.env.NEWSLETTER_ENDPOINT || ''}",
     serviceCategories: ${JSON.stringify(Object.fromEntries(servicesData.categories.flatMap(category =>
         category.services.map(service => [service.id, category.name])
     )))},
     studio: ${JSON.stringify(siteConfig.studio)},
-    contact: ${JSON.stringify(siteConfig.contact)}
 };`;
     writeFile(path.join(DIST, 'assets/js/config.js'), configJs);
 
@@ -1210,44 +1207,20 @@ function buildPrivacidadPage() {
         
         <article class="privacy-section">
             <h2>2. Datos personales que recabamos</h2>
-            <p>El formulario solicita únicamente los datos necesarios para atender consultas y cotizaciones. Mientras no se configure un endpoint, el sitio no envía esos datos. Si se activa el newsletter, también se solicitará un correo electrónico.</p>
-            <ul>
-                <li>Nombre completo</li>
-                <li>Correo electrónico</li>
-                <li>Nombre del negocio, banda o proyecto</li>
-                <li>Servicio de interés</li>
-                <li>Presupuesto aproximado (opcional)</li>
-                <li>Descripción del proyecto</li>
-                <li>Fecha estimada (opcional)</li>
-                <li>Medio preferido de contacto (opcional)</li>
-            </ul>
-            <p>No recabamos datos sensibles (origen racial o étnico, salud, información genética, creencias religiosas, opinión política, preferencia sexual, etc.).</p>
+            <p>Este sitio es un portafolio estático. Actualmente no incluye formularios de contacto, newsletter ni mecanismos propios para solicitar o almacenar datos personales. Si decides contactar a CASTROSO.JPG mediante Instagram, la información que compartas se procesa también a través de esa plataforma y conforme a sus propias condiciones y políticas.</p>
+            <p>Evita enviar información sensible, documentos personales, datos bancarios o contraseñas por mensaje.</p>
         </article>
         
         <article class="privacy-section">
-            <h2>3. Finalidades del tratamiento</h2>
-            <h3>Finalidades primarias (necesarias para la relación):</h3>
-            <ul>
-                <li>Responder a solicitudes de información y cotización</li>
-                <li>Comunicarnos para entender los requerimientos del proyecto</li>
-                <li>Enviar propuestas comerciales y presupuestos</li>
-                <li>Dar seguimiento a la relación comercial si se formaliza</li>
-            </ul>
-            <h3>Finalidades secundarias (requieren consentimiento):</h3>
-            <ul>
-                <li>Envío de newsletter o comunicaciones comerciales</li>
-                <li>Inclusión en directorio de clientes</li>
-            </ul>
+            <h2>3. Finalidades del sitio</h2>
+            <p>El sitio tiene una finalidad informativa: presentar el portafolio, describir los servicios disponibles y facilitar el acceso a un canal externo de contacto. No se utiliza un formulario propio ni un newsletter para captar datos desde esta página.</p>
+            <p>Los mensajes que una persona decida enviar voluntariamente mediante Instagram se gestionan dentro de esa plataforma y de acuerdo con las opciones y políticas aplicables.</p>
         </article>
         
         <article class="privacy-section">
-            <h2>4. Transferencias de datos</h2>
-            <p>Cuando se configure un endpoint de formularios, el proveedor que lo procese recibirá los datos enviados. Deben completarse aquí su identidad, condiciones y medidas aplicables antes de activar los envíos.</p>
-            <ul>
-                <li>Cuando sea requerido por autoridad competente con fundamento legal</li>
-                <li>Proveedores de servicios tecnológicos necesarios, conforme a sus avisos y acuerdos aplicables</li>
-            </ul>
-            <p>No se afirma que un proveedor externo esté configurado actualmente.</p>
+            <h2>4. Servicios y plataformas externas</h2>
+            <p>Los enlaces de contacto pueden dirigir a servicios de terceros, incluido Instagram. Al abrirlos, la persona usuaria sale de este sitio y queda sujeta a las condiciones, avisos de privacidad y tecnologías de la plataforma correspondiente.</p>
+            <p>Este sitio no integra actualmente un proveedor externo de formularios ni un servicio de newsletter. Cualquier integración futura requerirá revisión de sus condiciones y actualización de este aviso antes de activarse.</p>
         </article>
         
         <article class="privacy-section">
@@ -1276,30 +1249,21 @@ function buildPrivacidadPage() {
         </article>
         
         <article class="privacy-section">
-            <h2>7. Uso de cookies y tecnologías similares</h2>
-            <p>El sitio no integra actualmente herramientas propias de analítica ni una plataforma de gestión de cookies. Verifica los servicios de hosting y formularios que se configuren antes de publicar este aviso.</p>
-            <ul>
-                <li><strong>Servicios externos:</strong> Sus tecnologías y cookies deberán documentarse si se añaden o activan.</li>
-            </ul>
+            <h2>7. Cookies y tecnologías similares</h2>
+            <p>El código del sitio no integra actualmente herramientas propias de analítica, píxeles publicitarios ni formularios de terceros. El proveedor de alojamiento puede procesar datos técnicos necesarios para servir las páginas; sus condiciones deben revisarse como parte de la validación legal y de privacidad.</p>
+            <p>Las plataformas externas abiertas desde los enlaces del sitio pueden utilizar sus propias cookies y tecnologías, de acuerdo con sus políticas.</p>
         </article>
         
         <article class="privacy-section">
             <h2>8. Seguridad de la información</h2>
-            <p>Este sitio estático no almacena solicitudes en un servidor propio. La protección y el tratamiento del envío dependerán del hosting y del proveedor de formularios que se configure.</p>
-            <ul>
-                <li>El formulario aplica validación en el navegador; el proveedor deberá validar también los datos recibidos.</li>
-                <li>Incluye un campo honeypot, que no sustituye controles del proveedor.</li>
-                <li>La disponibilidad de HTTPS depende de la configuración de GitHub Pages.</li>
-            </ul>
+            <p>El sitio se publica como contenido estático y no cuenta con un sistema propio para recibir o almacenar solicitudes mediante formularios. La disponibilidad de HTTPS y el tratamiento de registros técnicos dependen del proveedor de alojamiento y de su configuración.</p>
+            <p>La comunicación iniciada en una plataforma externa, como Instagram, se rige también por las medidas y condiciones de ese proveedor.</p>
         </article>
         
         <article class="privacy-section">
             <h2>9. Conservación de datos</h2>
-            <ul>
-                <li>Datos enviados por formularios: [PENDIENTE: proveedor y plazo de conservación aplicable]</li>
-                <li>Datos asociados a una relación comercial: [PENDIENTE: definir plazos con asesoría legal]</li>
-                <li>Registros del hosting y de formularios: [PENDIENTE: confirmar políticas de cada proveedor]</li>
-            </ul>
+            <p>Este sitio no recibe actualmente solicitudes mediante formularios ni mantiene una base de datos propia de contactos. Los mensajes enviados voluntariamente a través de servicios externos quedan sujetos a las reglas de conservación y gestión de esas plataformas.</p>
+            <p>Los plazos relacionados con una eventual relación comercial deberán definirse y revisarse con asesoría adecuada antes de publicar una versión definitiva de este aviso.</p>
         </article>
         
         <article class="privacy-section">
