@@ -1,279 +1,228 @@
 {
     "categories": [
         {
+            "id": "desarrollo-web",
+            "name": "Desarrollo web",
+            "description": "Sitios claros, rápidos y adaptables para presentar un negocio, proyecto o servicio desde cualquier dispositivo.",
+            "icon": "web",
+            "services": [
+                {
+                    "id": "landing-page",
+                    "name": "Landing pages",
+                    "description": "Una página enfocada en presentar una oferta, explicar un servicio y facilitar el contacto.",
+                    "includes": [
+                        "Estructura y jerarquía de contenido",
+                        "Diseño responsive para móvil y escritorio",
+                        "Implementación frontend",
+                        "Metadatos y enlaces de contacto"
+                    ],
+                    "modalidad": "Por proyecto",
+                    "price_confirmed": false,
+                    "price_note": "Cotización según alcance y contenido",
+                    "examples": [
+                        "Sitio CASTROSO.JPG"
+                    ],
+                    "cta_text": "Consultar disponibilidad",
+                    "active": true
+                },
+                {
+                    "id": "sitio-informativo",
+                    "name": "Sitios web informativos",
+                    "description": "Sitios estáticos para negocios, profesionales y proyectos que necesitan explicar qué hacen y mostrar su trabajo.",
+                    "includes": [
+                        "Mapa de páginas y navegación",
+                        "Diseño visual y maquetación",
+                        "Desarrollo HTML, CSS y JavaScript",
+                        "Revisión responsive y enlaces"
+                    ],
+                    "modalidad": "Por proyecto",
+                    "price_confirmed": false,
+                    "price_note": "Cotización según número de páginas",
+                    "examples": [
+                        "CASTROSO.JPG"
+                    ],
+                    "cta_text": "Consultar disponibilidad",
+                    "active": true
+                },
+                {
+                    "id": "portafolio-catalogo",
+                    "name": "Portafolios y catálogos digitales",
+                    "description": "Una presentación ordenada de proyectos, productos o servicios, con navegación simple y contenido fácil de consultar.",
+                    "includes": [
+                        "Organización de categorías y contenido",
+                        "Diseño de fichas o galerías",
+                        "Maquetación y optimización de imágenes",
+                        "Publicación estática cuando el cliente aporta hosting"
+                    ],
+                    "modalidad": "Por proyecto",
+                    "price_confirmed": false,
+                    "price_note": "Cotización según volumen de contenido",
+                    "examples": [],
+                    "cta_text": "Consultar disponibilidad",
+                    "active": true
+                },
+                {
+                    "id": "mantenimiento-web",
+                    "name": "Ajustes y mantenimiento frontend",
+                    "description": "Corrección de detalles visuales, enlaces, estilos responsive y errores de interfaz en sitios existentes.",
+                    "includes": [
+                        "Revisión del problema reportado",
+                        "Corrección acotada de HTML, CSS o JavaScript",
+                        "Comprobación en resoluciones acordadas",
+                        "Resumen de cambios"
+                    ],
+                    "modalidad": "Por alcance",
+                    "price_confirmed": false,
+                    "price_note": "Se revisa el sitio antes de cotizar",
+                    "examples": [],
+                    "cta_text": "Consultar disponibilidad",
+                    "active": true
+                }
+            ]
+        },
+        {
             "id": "diseno-grafico",
             "name": "Diseño gráfico",
-            "description": "Diseño de identidades visuales, sistemas gráficos, piezas editoriales, cartelería, empaques y comunicación visual para marcas, bandas, emprendimientos y proyectos independientes.",
+            "description": "Sistemas visuales y piezas de comunicación con intención, legibilidad y personalidad.",
             "icon": "diseno",
             "services": [
                 {
                     "id": "identidad-visual",
                     "name": "Identidad visual",
-                    "description": "Creación de sistemas de marca completos: logotipo, isotipo, paleta cromática, tipografía, sistema gráfico, manual de identidad y aplicaciones base.",
+                    "description": "Diseño o actualización de una identidad gráfica para proyectos, marcas independientes y pequeños negocios.",
                     "includes": [
-                        "Imagotipo / Logotipo / Isotipo / Monograma",
-                        "Versiones color, monocromáticas y fondo oscuro/claro",
-                        "Paleta cromática oficial (6 colores)",
-                        "Tipografía principal y de apoyo",
-                        "Sistema gráfico editorial (retículas, líneas, bloques)",
-                        "Patrón derivado del isotipo",
-                        "Manual de identidad (PDF)",
-                        "Aplicaciones: papelería, redes, web, señalética"
+                        "Exploración visual y dirección gráfica",
+                        "Logotipo y variantes acordadas",
+                        "Paleta cromática y tipografías",
+                        "Archivos finales y guía breve de uso"
                     ],
-                    "modalidad": "Proyecto completo",
+                    "modalidad": "Por proyecto",
                     "price_confirmed": false,
-                    "price_note": "Cotización según alcance y entregables",
+                    "price_note": "Cotización según entregables",
                     "examples": [
-                        "Identidad visual CASTROSO.JPG"
+                        "La Pasadita",
+                        "Grizzlies",
+                        "Los Requintazos"
                     ],
-                    "cta_text": "Solicitar cotización",
+                    "cta_text": "Consultar disponibilidad",
+                    "active": true
+                },
+                {
+                    "id": "menus-promocionales",
+                    "name": "Menús y piezas promocionales",
+                    "description": "Menús, flyers, carteles y piezas para comunicar productos, servicios, promociones o eventos.",
+                    "includes": [
+                        "Jerarquía de información",
+                        "Diseño para impresión o pantalla",
+                        "Adaptaciones de tamaño acordadas",
+                        "Entrega en PDF y formatos de imagen"
+                    ],
+                    "modalidad": "Por pieza o paquete",
+                    "price_confirmed": false,
+                    "price_note": "Cotización según cantidad y formatos",
+                    "examples": [],
+                    "cta_text": "Consultar disponibilidad",
+                    "active": true
+                },
+                {
+                    "id": "contenido-redes",
+                    "name": "Diseño para redes sociales",
+                    "description": "Publicaciones, historias, portadas y recursos gráficos que mantienen consistencia entre canales.",
+                    "includes": [
+                        "Diseño de piezas estáticas",
+                        "Adaptación a formatos de plataforma",
+                        "Sistema visual para series o campañas",
+                        "Archivos listos para publicar"
+                    ],
+                    "modalidad": "Por pieza o paquete",
+                    "price_confirmed": false,
+                    "price_note": "Cotización según cantidad y complejidad",
+                    "examples": [
+                        "Sistema gráfico CASTROSO.JPG"
+                    ],
+                    "cta_text": "Consultar disponibilidad",
                     "active": true
                 },
                 {
                     "id": "diseno-editorial",
                     "name": "Diseño editorial",
-                    "description": "Maquetación y diseño de publicaciones: zines, catálogos, portafolios, libros de artista, fanzines, revistas independientes y piezas impresas experimentales.",
+                    "description": "Maquetación de zines, dossiers, portafolios y documentos con una estructura visual consistente.",
                     "includes": [
-                        "Concepto y estructura editorial",
-                        "Retículas y sistemas de página",
-                        "Tratamiento tipográfico expresivo",
-                        "Preparación para impresión (offset, risografía, digital)",
-                        "Archivos finales listos para producción"
+                        "Estructura y retícula",
+                        "Jerarquía tipográfica",
+                        "Diseño de páginas y portadas",
+                        "PDF preparado para pantalla o impresión"
                     ],
-                    "modalidad": "Por publicación / pieza",
+                    "modalidad": "Por publicación",
                     "price_confirmed": false,
-                    "price_note": "Según páginas, complejidad y tirada",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                },
-                {
-                    "id": "carteleria-afiches",
-                    "name": "Cartelería y afiches",
-                    "description": "Diseño de carteles para eventos, conciertos, exposiciones, festivales y campañas visuales. Enfoque experimental, tipografía como imagen y composición de alto impacto.",
-                    "includes": [
-                        "Concepto visual y composición",
-                        "Tipografía experimental / lettering",
-                        "Formatos: A3, A2, B2, 50x70cm, personalizado",
-                        "Versiones para impresión y digital (RRSS)",
-                        "Archivos listos para producción"
-                    ],
-                    "modalidad": "Por pieza",
-                    "price_confirmed": false,
-                    "price_note": "Según formato, complejidad y plazos",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                },
-                {
-                    "id": "diseno-digital-web",
-                    "name": "Diseño web y digital",
-                    "description": "Diseño de interfaces web, landing pages, portafolios digitales y experiencias interactivas. Enfoque en rendimiento, accesibilidad y expresión visual.",
-                    "includes": [
-                        "Arquitectura de información y wireframes",
-                        "Diseño UI completo (desktop, tablet, mobile)",
-                        "Sistema de diseño y componentes",
-                        "Prototipo interactivo (Figma)",
-                        "Entrega de assets optimizados para desarrollo",
-                        "Desarrollo opcional (HTML/CSS/JS, PHP, WordPress, Astro)"
-                    ],
-                    "modalidad": "Proyecto completo / Por página",
-                    "price_confirmed": false,
-                    "price_note": "Según alcance, páginas y funcionalidades",
+                    "price_note": "Cotización según páginas y contenido",
                     "examples": [
-                        "Sitio web CASTROSO.JPG"
+                        "Sistema gráfico editorial"
                     ],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                },
-                {
-                    "id": "menus-digitales",
-                    "name": "Menús digitales y carta interactiva",
-                    "description": "Diseño e implementación de menús digitales para restaurantes, bares y cafeterías. Acceso por QR, actualización remota, múltiples idiomas y diseño acorde a la identidad del local.",
-                    "includes": [
-                        "Diseño UI adaptado a la marca",
-                        "Categorías, descripciones, alérgenos, precios",
-                        "Panel de administración sencillo",
-                        "Código QR para mesas / entrada",
-                        "Hosting y dominio incluidos (1 año)",
-                        "Soporte y actualizaciones"
-                    ],
-                    "modalidad": "Paquete anual",
-                    "price_confirmed": false,
-                    "price_note": "Según número de locales y complejidad",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
+                    "cta_text": "Consultar disponibilidad",
                     "active": true
                 }
             ]
         },
         {
-            "id": "fotografia",
-            "name": "Fotografía",
-            "description": "Fotografía de retrato, producto, arquitectura, eventos, documental y experimentación analógica/digital. Enfoque en narrativa visual, luz y composición.",
-            "icon": "fotografia",
-            "services": [
-                {
-                    "id": "retrato-autor",
-                    "name": "Retrato y fotografía de autor",
-                    "description": "Sesiones de retrato para artistas, músicos, creativos, emprendedores y perfiles profesionales. Enfoque en personalidad, narrativa y estética cuidada.",
-                    "includes": [
-                        "Preproducción: concepto, moodboard, locación",
-                        "Sesión fotográfica (1-3 horas según paquete)",
-                        "Selección y edición profesional (color / B&W)",
-                        "Entrega digital en alta resolución (WebP/JPG)",
-                        "Licencia de uso personal / comercial según acuerdo"
-                    ],
-                    "modalidad": "Por sesión / paquete",
-                    "price_confirmed": false,
-                    "price_note": "Según duración, locación, entregables y uso",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                },
-                {
-                    "id": "fotografia-producto",
-                    "name": "Fotografía de producto y still life",
-                    "description": "Fotografía para catálogos, e-commerce, redes sociales, packaging y publicidad. Iluminación controlada, fondo neutro o contextualizado, edición consistente.",
-                    "includes": [
-                        "Estudio o locación",
-                        "Iluminación profesional (flash / continua)",
-                        "Fondo blanco, negro, color o textura",
-                        "Retoque y edición de color",
-                        "Entrega en formatos web y print",
-                        "Opcional: 360°, video corto, GIF"
-                    ],
-                    "modalidad": "Por pieza / por jornada",
-                    "price_confirmed": false,
-                    "price_note": "Según cantidad, complejidad y postproducción",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                },
-                {
-                    "id": "fotografia-arquitectura",
-                    "name": "Fotografía de arquitectura e interiores",
-                    "description": "Documentación fotográfica de espacios arquitectónicos, interiores, instalaciones y diseño de interiores. Perspectiva controlada, luz natural y artificial.",
-                    "includes": [
-                        "Recorrido previo y planificación de tomas",
-                        "Equipo: gran angular, tilt-shift, trípode",
-                        "HDR / bracketing para rango dinámico",
-                        "Corrección de perspectiva y distorsión",
-                        "Edición de color fiel al espacio",
-                        "Entrega en alta resolución"
-                    ],
-                    "modalidad": "Por jornada / proyecto",
-                    "price_confirmed": false,
-                    "price_note": "Según metros cuadrados, complejidad y entregables",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                },
-                {
-                    "id": "cobertura-eventos",
-                    "name": "Cobertura de eventos y conciertos",
-                    "description": "Fotografía documental de eventos en vivo: conciertos, festivales, exposiciones, presentaciones, ferias y eventos corporativos. Captura de atmósfera, público, detalle y acción.",
-                    "includes": [
-                        "Cobertura completa del evento",
-                        "Equipo para baja luz / escenario",
-                        "Entrega rápida (24-48h) + selección final",
-                        "Edición consistente en lote",
-                        "Galería online para descarga",
-                        "Derechos de uso según acuerdo"
-                    ],
-                    "modalidad": "Por evento / jornada",
-                    "price_confirmed": false,
-                    "price_note": "Según duración, ubicación y entregables",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                }
-            ]
-        },
-        {
-            "id": "audiovisual",
-            "name": "Audiovisual",
-            "description": "Producción de video, edición, postproducción, motion graphics y contenido para redes sociales. Desde reels y clips hasta piezas documentales y videoclips.",
-            "icon": "audiovisual",
+            "id": "edicion-contenido",
+            "name": "Edición de contenido",
+            "description": "Edición de material proporcionado por el cliente para comunicar ideas con ritmo y claridad.",
+            "icon": "video",
             "services": [
                 {
                     "id": "edicion-reels",
-                    "name": "Edición de Reels / Shorts / TikToks",
-                    "description": "Edición vertical para redes sociales: cuts rápidos, subtítulos dinámicos, transiciones, música, efectos de sonido, color grading y formatos optimizados por plataforma.",
+                    "name": "Edición de Reels y Shorts",
+                    "description": "Edición de videos verticales para Instagram, TikTok y YouTube Shorts a partir de material recibido.",
                     "includes": [
-                        "Edición vertical 9:16 (1080x1920)",
-                        "Subtítulos automáticos + corrección manual",
-                        "Música / SFX con licencia",
-                        "Color grading consistente",
-                        "Exportación optimizada (Instagram, TikTok, YouTube)",
-                        "Versiones con/sin marca de agua"
+                        "Selección y montaje de clips",
+                        "Cortes, ritmo y limpieza básica de audio",
+                        "Subtítulos revisados",
+                        "Exportación vertical 9:16"
                     ],
-                    "modalidad": "Por pieza / paquete mensual",
+                    "modalidad": "Por video o paquete",
                     "price_confirmed": false,
-                    "price_note": "Según duración, complejidad y frecuencia",
+                    "price_note": "Cotización según duración y material",
                     "examples": [],
-                    "cta_text": "Solicitar cotización",
+                    "cta_text": "Consultar disponibilidad",
                     "active": true
                 },
                 {
                     "id": "edicion-video",
                     "name": "Edición de video",
-                    "description": "Postproducción de piezas horizontales: videoclips, documentales, corporativos, aftermovies, cápsulas, tutoriales y contenido largo. Montaje narrativo, sonido, color y motion graphics.",
+                    "description": "Montaje de videos breves, explicativos, entrevistas o contenido para canales digitales, usando material del cliente.",
                     "includes": [
-                        "Montaje narrativo / rítmico",
-                        "Diseño de sonido y mezcla básica",
-                        "Color grading (Rec.709 / Log)",
-                        "Motion graphics / tipografía en movimiento",
-                        "Subtítulos / cerrados (SRT)",
-                        "Entrega en múltiples codecs (H.264, H.265, ProRes)"
+                        "Orden y selección del material",
+                        "Montaje y ajustes básicos de audio",
+                        "Textos y títulos sencillos",
+                        "Exportación en formato acordado"
                     ],
-                    "modalidad": "Por proyecto / por minuto final",
+                    "modalidad": "Por proyecto",
                     "price_confirmed": false,
-                    "price_note": "Según duración, complejidad, material bruto y plazos",
+                    "price_note": "Cotización según duración y complejidad",
                     "examples": [],
-                    "cta_text": "Solicitar cotización",
+                    "cta_text": "Consultar disponibilidad",
                     "active": true
                 },
                 {
-                    "id": "grabacion-audiovisual",
-                    "name": "Grabación y producción en set",
-                    "description": "Producción completa en locación o estudio: dirección de fotografía, cámara, iluminación, sonido directo, grip y coordinación. Para videoclips, spots, documentales, entrevistas y branded content.",
+                    "id": "miniaturas-portadas",
+                    "name": "Miniaturas y portadas",
+                    "description": "Diseño de miniaturas, portadas y elementos gráficos para videos y publicaciones.",
                     "includes": [
-                        "Preproducción: guion técnico, storyboard, plan de rodaje",
-                        "Equipo: cámara 4K/6K, lentes cine, iluminación LED/HMI, audio profesional",
-                        "Crew: DP, operador de cámara, gaffer, sonidista, asistentes",
-                        "Dirección de arte y utilería (opcional)",
-                        "Dailies / respaldo diario",
-                        "Entrega de material bruto organizado + proxy"
+                        "Concepto visual",
+                        "Composición tipográfica y gráfica",
+                        "Adaptación a dimensiones de plataforma",
+                        "Archivo final optimizado"
                     ],
-                    "modalidad": "Por jornada / proyecto",
+                    "modalidad": "Por pieza",
                     "price_confirmed": false,
-                    "price_note": "Según días de rodaje, crew, equipo y locaciones",
+                    "price_note": "Cotización según formatos y variantes",
                     "examples": [],
-                    "cta_text": "Solicitar cotización",
-                    "active": true
-                },
-                {
-                    "id": "videoclips",
-                    "name": "Videoclips musicales",
-                    "description": "Concepto, preproducción, rodaje y postproducción de videoclips para artistas independientes, bandas y sellos. Narrativa visual, performance, danza, experimental o documental.",
-                    "includes": [
-                        "Desarrollo de concepto y tratamiento",
-                        "Preproducción completa (casting, locaciones, permisos, arte)",
-                        "Rodaje (1-3 jornadas típicas)",
-                        "Edición, VFX básicos, color grading",
-                        "Entrega master + versiones para plataformas",
-                        "Opcional: teaser, BTS, assets para RRSS"
-                    ],
-                    "modalidad": "Proyecto completo",
-                    "price_confirmed": false,
-                    "price_note": "Según concepto, días de rodaje, crew y postproducción",
-                    "examples": [],
-                    "cta_text": "Solicitar cotización",
+                    "cta_text": "Consultar disponibilidad",
                     "active": true
                 }
             ]
         }
     ],
-    "note": "Los precios mostrados son referenciales. Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Contacta para una cotización formal."
+    "note": "Cada proyecto se revisa y cotiza según su alcance, materiales, formatos y fecha de entrega. No se publican tarifas fijas. La edición audiovisual se realiza a partir del material que proporciona el cliente; la grabación en locación no está incluida."
 }

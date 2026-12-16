@@ -1,10 +1,10 @@
 # CASTROSO.JPG
 
-Sitio estático del estudio creativo CASTROSO.JPG. Un generador Node.js crea las páginas HTML desde datos JSON y copia los recursos de `public/`; GitHub Pages publica el directorio `dist/`.
+Sitio estático del proyecto creativo independiente CASTROSO.JPG. Un generador Node.js crea páginas HTML desde datos JSON y copia los recursos de `public/`; GitHub Pages publica el directorio `dist/`.
 
 ## Requisitos
 
-- Node.js 22 o superior (el workflow de publicación usa Node 22).
+- Node.js 22 o superior.
 - npm.
 
 ## Instalación, build y preview
@@ -12,70 +12,69 @@ Sitio estático del estudio creativo CASTROSO.JPG. Un generador Node.js crea las
 ```sh
 npm ci
 BASE_PATH= SITE_URL=http://localhost:3000 npm run build
+npm run check
 npm run preview
 ```
 
-Abre `http://localhost:3000/`. Para revisar enlaces y recursos del build local:
-
-```sh
-BASE_PATH= SITE_URL=http://localhost:3000 npm run check
-```
-
-Para GitHub Pages como sitio de proyecto, usa:
+Abre `http://localhost:3000/`. Para GitHub Pages como sitio de proyecto:
 
 ```sh
 npm run build:prod
 npm run check
 ```
 
-Ese build configura `BASE_PATH=/castroso-web/` y `SITE_URL=https://castroproh.github.io`. `BASE_PATH` es el prefijo del repositorio en las rutas de páginas, assets, canonical, sitemap y robots; `SITE_URL` es el origen público. Ambos pueden ajustarse como variables de entorno para otros despliegues. `npm run dev` compila y sirve el sitio local; `npm run preview` sirve el `dist/` ya generado.
+El build de producción configura `BASE_PATH=/castroso-web/` y `SITE_URL=https://castroproh.github.io`. `npm run dev` compila y sirve el sitio local; `npm run preview` sirve el `dist/` ya generado.
 
 ## Arquitectura
 
 ```text
 data/
-  site.json                 Datos del estudio, navegación y contacto
-  projects.json             Proyectos, metadatos y rutas de medios
-  services.json             Categorías y servicios
+  site.json                 Datos del proyecto, navegación y SEO
+  projects.json             Siete proyectos publicados y sus metadatos
+  services.json             Catálogo de once servicios activos
 scripts/
   build.mjs                 Generador del sitio estático
-  check-site.mjs             Comprueba salida, rutas y recursos
-  generate-favicons.mjs      Genera iconos de marca
-  generate-og.mjs            Genera el Open Graph general
-  generate-project-images.mjs Generador antiguo de placeholders, desactivado
+  check-site.mjs            Comprueba salida, rutas y recursos
+  export-instagram-carousel.mjs  Exporta el carrusel a JPEG
 public/
   assets/css/main.css
   assets/js/main.js
-  assets/fonts/              Sora y JetBrains Mono (WOFF2 y licencias)
+  assets/fonts/              Sora y JetBrains Mono
   assets/icons/
   assets/images/
   assets/logos/
+social/
+  carrusel-servicios/        Seis piezas fuente SVG 4:5
+  INSTAGRAM_LANZAMIENTO.md   Bio, destacadas, captions y plan de salida
+  exports/                   Exportaciones locales, excluidas de Git
 .github/workflows/deploy.yml Build y publicación de GitHub Pages
 dist/                        Salida generada, ignorada por Git
 ```
 
-El build genera ocho páginas generales (`/`, proyectos, servicios, estudio, contacto, privacidad, `404.html` y `500.html`) más una página de detalle por cada proyecto publicado. Los dos proyectos actuales, `identidad-castroso` y `sistema-editorial`, están publicados como trabajos vectoriales y utilizan recursos SVG existentes; no son fotografías. No se deben regenerar ni publicar los antiguos JPG de placeholder. `scripts/generate-project-images.mjs` solo se ejecuta de forma explícita con `FORCE_PLACEHOLDERS=1` para pruebas temporales.
+## Proyectos y servicios
 
-Los JSON son la fuente de contenido. En `projects.json`, `published` controla si se genera una ficha; `media_type`, `fit`, `image_label` e `image_note` describen sus medios. Conserva los nombres de archivos y rutas existentes, y no agregues datos comerciales o imágenes no confirmados.
+El portafolio incluye siete proyectos: identidad CASTROSO.JPG, sistema gráfico editorial, La Pasadita, Grizzlies, Los Requintazos, TRAZA y el sitio CASTROSO.JPG. Los medios y notas de cada ficha describen qué es una pieza original y qué es una portada editorial; no se deben presentar portadas como fotografías o mockups reales.
 
-## Formularios y datos por completar
+El catálogo se organiza en tres líneas: desarrollo web, diseño gráfico y edición de contenido. Los importes se cotizan según el alcance; no se publican precios fijos, testimonios ni métricas que no estén aprobados y respaldados.
 
-El formulario de contacto valida campos en el navegador, pero no transmite datos mientras `FORMSPREE_ENDPOINT` esté vacío; informa claramente que el envío no está activo. El newsletter también requiere `NEWSLETTER_ENDPOINT`. No agregues endpoints ficticios ni simules envíos exitosos.
+## Contacto y privacidad
 
-Antes de habilitar envíos o completar la publicación comercial, consulta [PENDIENTES_PUBLICACION.md](PENDIENTES_PUBLICACION.md). El aviso de privacidad contiene campos pendientes de información real y revisión legal; no debe considerarse aprobado para uso comercial.
+El sitio utiliza contacto directo mediante Instagram: [@castroso.jpg](https://www.instagram.com/castroso.jpg/). No incorpora actualmente formularios de contacto, newsletter, endpoints de captación ni analítica propia. La configuración pública del sitio no debe contener endpoints ni credenciales de esos servicios.
+
+El aviso de privacidad conserva campos pendientes relativos a la identidad y domicilio del responsable, medios de contacto y revisión legal. No considerar el lanzamiento comercial completo ni fusionar el PR a `main` hasta completar esa revisión con información real. No inventar domicilios, correos, responsables, precios ni condiciones comerciales.
+
+## Exportar el carrusel de Instagram
+
+```sh
+npm run social:export
+```
+
+Genera seis JPEG de 1080 × 1350 px en `social/exports/instagram/`. Revisa visualmente los archivos antes de subirlos. La exportación no publica nada en Instagram.
+
+Consulta [social/INSTAGRAM_LANZAMIENTO.md](social/INSTAGRAM_LANZAMIENTO.md) para la bio sugerida, textos, destacadas, plan de contenidos y respuestas a consultas.
 
 ## GitHub Pages y dominio propio
 
-`.github/workflows/deploy.yml` ejecuta `npm ci`, `npm run build` en Node 22 y despliega `dist/` con GitHub Pages al actualizar `main` o iniciar manualmente el workflow.
+El workflow ejecuta `npm ci`, `npm run build` y `npm run check`. En pull requests a `main` solo valida; el deploy ocurre al actualizar `main` o iniciar el workflow manualmente.
 
-Los endpoints de Formspree se configuran como **Actions Secrets**:
-- `FORMSPREE_ENDPOINT` (contacto; requerido para recibir solicitudes).
-- `NEWSLETTER_ENDPOINT` (newsletter; opcional).
-
-No se requiere un deploy manual paralelo.
-
-El dominio propio es opcional. El workflow admite la **Actions repository variable** `CUSTOM_DOMAIN`:
-- Si está vacía o no existe, conserva la URL actual `https://castroproh.github.io/castroso-web/`.
-- Si contiene `castroso.jpg`, compila con `BASE_PATH` vacío, `SITE_URL=https://castroso.jpg` y genera `dist/CNAME`.
-
-Configura `CUSTOM_DOMAIN` únicamente después de registrar el dominio, preparar los DNS y agregar `castroso.jpg` en Settings → Pages. Sigue [GUIA_DOMINIO_CASTROSO_JPG.md](GUIA_DOMINIO_CASTROSO_JPG.md). No guardes endpoints, contraseñas ni tokens en archivos versionados.
+El dominio `castroso.jpg` es opcional. No configures DNS ni una variable `CUSTOM_DOMAIN` hasta registrar el dominio, preparar DNS y configurar GitHub Pages. Sigue [GUIA_DOMINIO_CASTROSO_JPG.md](GUIA_DOMINIO_CASTROSO_JPG.md). No guardes contraseñas, tokens ni datos personales en archivos versionados.

@@ -84,8 +84,8 @@ for (const requiredFile of ['404.html', '500.html', 'manifest.json', 'robots.txt
 }
 
 for (const project of publishedProjects) {
-    expect(project.media_type === 'vector' && project.fit === 'contain',
-        `${project.slug}: el proyecto debe declararse vectorial y usar contain.`);
+    expect(['vector', 'raster'].includes(project.media_type) && ['contain', 'bleed'].includes(project.fit),
+        `${project.slug}: media_type o fit no válido.`);
     expect(Boolean(project.image_label && project.image_note),
         `${project.slug}: faltan image_label o image_note.`);
     for (const image of [project.cover, project.meta?.og_image, ...(project.gallery || [])]) {
@@ -94,6 +94,33 @@ for (const project of publishedProjects) {
     }
     expect(!`${project.cover} ${(project.gallery || []).join(' ')}`.includes('/projects/'),
         `${project.slug}: aún referencia imágenes placeholder generadas.`);
+}
+
+const publicConfig = fs.readFileSync(path.join(dist, 'assets/js/config.js'), 'utf8');
+expect(!/formspreeEndpoint|newsletterEndpoint/.test(publicConfig),
+    'La configuración pública no debe exponer endpoints de formularios o newsletter.');
+expect(publicConfig.includes('https://www.instagram.com/castroso.jpg/'),
+    'La configuración pública debe conservar el canal de contacto de Instagram.');
+
+const privacyPage = path.join(dist, 'privacidad', 'index.html');
+expect(fs.existsSync(privacyPage), 'Falta la página de privacidad.');
+if (fs.existsSync(privacyPage)) {
+    const privacyHtml = fs.readFileSync(privacyPage, 'utf8');
+    expect(privacyHtml.includes('Este sitio es un portafolio estático'),
+        'El aviso de privacidad debe describir el sitio estático sin formularios propios.');
+}
+
+const socialSlides = [
+    '01-portada.svg',
+    '02-desarrollo-web.svg',
+    '03-diseno-grafico.svg',
+    '04-edicion-contenido.svg',
+    '05-proceso.svg',
+    '06-contacto.svg'
+];
+for (const slide of socialSlides) {
+    expect(fs.existsSync(path.join(root, 'social', 'carrusel-servicios', slide)),
+        `Falta la lámina fuente de Instagram: ${slide}`);
 }
 
 for (const htmlFile of htmlFiles) {

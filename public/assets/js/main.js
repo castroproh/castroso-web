@@ -800,6 +800,29 @@
     };
 
     // ==========================================================================
+    // Service carousels (native scrolling + scroll snap)
+    // ==========================================================================
+    const initServiceCarousels = () => {
+        $('[data-service-carousel]').forEach((carousel) => {
+            const track = $('.service-carousel-track', carousel);
+            if (!track) return;
+            const scroll = (direction) => {
+                const slide = $('.service-carousel-card', track);
+                const amount = slide ? slide.getBoundingClientRect().width + 18 : track.clientWidth * 0.8;
+                track.scrollBy({ left: direction * amount, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            };
+            const previous = $('[data-service-prev]', carousel);
+            const next = $('[data-service-next]', carousel);
+            if (previous) previous.addEventListener('click', () => scroll(-1));
+            if (next) next.addEventListener('click', () => scroll(1));
+            track.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight') { event.preventDefault(); scroll(1); }
+                if (event.key === 'ArrowLeft') { event.preventDefault(); scroll(-1); }
+            });
+        });
+    };
+
+    // ==========================================================================
     // Initialize All
     // ==========================================================================
 
@@ -819,6 +842,7 @@
         initGalleryLightbox();
         initSmoothScroll();
         initLazyLoading();
+        initServiceCarousels();
 
         document.body.classList.add('js-loaded');
     };
