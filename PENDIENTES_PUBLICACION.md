@@ -27,7 +27,7 @@ No completar estos datos con información inventada ni publicar domicilio partic
 - Precios, alcances, entregables y límites de revisiones.
 - Fechas de entrega y disponibilidad real.
 - Forma de aprobación y entrega de archivos.
-- Condiciones de pago y formalización adecuadas para una persona menor de 18 años, con participación de una persona adulta responsable.
+- Condiciones de pago y formalización revisadas con una persona adulta de confianza.
 
 No publicar testimonios, métricas de ROI, resultados comerciales ni paquetes mensuales sin evidencia y aprobación.
 
