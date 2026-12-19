@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "description": "Contrato público de captación de prospectos para CASTROSO.JPG - validado contra Laravel real",
+  "ruta_laravel": "/public/prospects",
+  "metodo": "POST",
+  "campos_obligatorios": [
+    "nombre",
+    "email",
+    "proyecto_nombre",
+    "servicio",
+    "descripcion"
+  ],
+  "campos_opcionales": [
+    "presupuesto",
+    "fecha_estimada",
+    "medio_contacto",
+    "telefono",
+    "website_url"
+  ],
+  "validaciones": {
+    "nombre": {
+      "tipo": "string",
+      "requerido": true,
+      "max": 150,
+      "patron_email": false
+    },
+    "email": {
+      "tipo": "string",
+      "requerido": true,
+      "max": 150,
+      "patron_email": true
+    },
+    "proyecto_nombre": {
+      "tipo": "string",
+      "requerido": true,
+      "max": 150
+    },
+    "servicio": {
+      "tipo": "string",
+      "requerido": true,
+      "max": 120
+    },
+    "servicio_especifico": {
+      "tipo": "string",
+      "requerido": false,
+      "max": 150
+    },
+    "descripcion": {
+      "tipo": "string",
+      "requerido": true,
+      "max": 2000
+    },
+    "presupuesto": {
+      "tipo": "string",
+      "requerido": false,
+      "max": 100
+    },
+    "fecha_estimada": {
+      "tipo": "date",
+      "requerido": false,
+      "after_or_equal": "today"
+    },
+    "medio_contacto": {
+      "tipo": "string",
+      "requerido": false,
+      "max": 40
+    },
+    "telefono": {
+      "tipo": "string",
+      "requerido": false,
+      "regex": "^\\+?[0-9 ]{10,15}$"
+    },
+    "website_url": {
+      "tipo": "string",
+      "requerido": false,
+      "max": 200
+    }
+  },
+  "seguridad": {
+    "privacy_consent": {
+      "tipo": "checkbox",
+      "aceptado": true,
+      "descripcion": "Must be accepted field"
+    },
+    "honeypot_esperado": "",
+    "rate_limit": "throttle:public-leads"
+  },
+  "origen": "Laravel real en /Users/castrohernandez/Downloads/Castroso.jpg_web-main",
+  "notas": "Generado a partir de la inspección del código Laravel real. No contiene información privada ni secretos."
+}

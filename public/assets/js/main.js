@@ -1,10 +1,13 @@
 /**
  * CASTROSO.JPG — Main JavaScript
- * Interacciones: navegación responsive, filtros, animaciones, formularios
+ * Interacciones: navegación responsive, filtros, animaciones y galería
  */
 
 (() => {
     'use strict';
+
+    // Marca el documento como "JS activo" para animaciones de entrada seguras
+    document.documentElement.classList.add('js');
 
     // ==========================================================================
     // Configuración desde config.js
@@ -13,10 +16,7 @@
     const CONFIG = window.CASTROSO_CONFIG || {
         basePath: '',
         siteUrl: '',
-        formspreeEndpoint: '',
-        newsletterEndpoint: '',
-        studio: {},
-        contact: {}
+        studio: {}
     };
 
     // ==========================================================================
@@ -67,6 +67,7 @@
 
         const handleKeydown = (e) => {
             const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
             if (e.key === 'Escape' && isOpen) {
                 closeMenu();
                 toggle.focus();
@@ -103,6 +104,7 @@
             link.addEventListener('click', closeMenu);
         });
 
+        // Close on click outside the navigation
         document.addEventListener('click', (e) => {
             if (toggle.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target)) {
                 closeMenu();
@@ -306,275 +308,29 @@
     // ==========================================================================
 
     const initScrollAnimations = () => {
-        if (prefersReducedMotion()) {
-            $$('.animate-entrance').forEach(el => el.style.opacity = '1');
+        const targets = $$('.animate-entrance');
+
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+            targets.forEach(el => el.classList.add('is-visible'));
             return;
         }
 
         const observerOptions = {
             root: null,
-            rootMargin: '0px 0px -10% 0px',
-            threshold: 0.1
+            rootMargin: '0px 0px -8% 0px',
+            threshold: 0.08
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
+                    entry.target.classList.add('is-visible');
                     observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
 
-        $$('.animate-entrance').forEach(el => observer.observe(el));
-    };
-
-    // ==========================================================================
-    // Form Handling (Formspree)
-    // ==========================================================================
-
-    const initContactPrefill = () => {
-        const serviceSelect = $('#servicio');
-        const requestedService = new URLSearchParams(window.location.search).get('servicio');
-        if (!serviceSelect || !requestedService) return;
-
-        const normalize = value => value.normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/^-|-$/g, '');
-        const category = CONFIG.serviceCategories?.[requestedService];
-        const options = Array.from(serviceSelect.options);
-        const option = options.find(item => normalize(item.value) === normalize(requestedService))
-            || options.find(item => category && normalize(item.value) === normalize(category));
-
-        if (option) serviceSelect.value = option.value;
-    };
-
-    const initContactForm = () => {
-        const form = $('#contact-form');
-        if (!form) return;
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const statusContainer = form.querySelector('.form-status');
-        const honeypotField = form.querySelector(`[name="${CONFIG.contact?.honeypot_field || 'website_url'}"]`);
-        const successMessage = CONFIG.contact?.success_message || 'Gracias por contactarnos. Revisaremos tu mensaje y te responderemos pronto.';
-        const errorMessage = CONFIG.contact?.error_message || 'Hubo un error al enviar el formulario. Inténtalo de nuevo o escríbenos directamente a Instagram.';
-
-        // Remove honeypot from accessibility tree
-        if (honeypotField) {
-            honeypotField.setAttribute('tabindex', '-1');
-            honeypotField.setAttribute('autocomplete', 'off');
-            honeypotField.style.display = 'none';
-            honeypotField.setAttribute('aria-hidden', 'true');
-        }
-
-        const showMessage = (type, text) => {
-            if (!statusContainer) return;
-            
-            statusContainer.className = `form-status form-status--${type}`;
-            statusContainer.textContent = text;
-            statusContainer.hidden = false;
-            
-            statusContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        };
-
-        const hideMessage = () => {
-            if (statusContainer) {
-                statusContainer.hidden = true;
-            }
-        };
-
-        const setLoading = (loading) => {
-            if (submitBtn) {
-                submitBtn.disabled = loading;
-                submitBtn.setAttribute('aria-busy', loading);
-                submitBtn.innerHTML = loading 
-                    ? '<svg class="spinner" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 100" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="1s" from="0 12 12" to="360 12 12" repeatCount="indefinite"/></circle></svg> Enviando...'
-                    : CONFIG.contact?.submit_text || 'Enviar solicitud';
-            }
-        };
-
-        const validateField = (field) => {
-            const errorId = `${field.name}-error`;
-            let errorEl = form.querySelector(`#${errorId}`);
-            
-            if (!field.checkValidity()) {
-                field.setAttribute('aria-invalid', 'true');
-                
-                if (!errorEl) {
-                    errorEl = document.createElement('p');
-                    errorEl.id = errorId;
-                    errorEl.className = 'form-error';
-                    field.parentNode.appendChild(errorEl);
-                }
-                
-                errorEl.textContent = field.validationMessage;
-                field.setAttribute('aria-describedby', errorId);
-                return false;
-            } else {
-                field.setAttribute('aria-invalid', 'false');
-                field.removeAttribute('aria-describedby');
-                if (errorEl) {
-                    errorEl.remove();
-                }
-                return true;
-            }
-        };
-
-        // Real-time validation
-        $$('input, textarea, select', form).forEach(field => {
-            field.addEventListener('blur', () => validateField(field));
-            field.addEventListener('input', () => {
-                if (field.getAttribute('aria-invalid') === 'true') {
-                    validateField(field);
-                }
-            });
-        });
-
-        // Form submit
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            hideMessage();
-
-            // Check honeypot
-            if (honeypotField && honeypotField.value) {
-                showMessage('error', 'Spam detectado.');
-                return;
-            }
-
-            // Validate all fields
-            let isValid = true;
-            $$('input[required], textarea[required], select[required]', form).forEach(field => {
-                if (!validateField(field)) {
-                    isValid = false;
-                }
-            });
-
-            if (!isValid) {
-                const firstInvalid = form.querySelector('[aria-invalid="true"]');
-                if (firstInvalid) firstInvalid.focus();
-                return;
-            }
-
-            const endpoint = CONFIG.formspreeEndpoint;
-            if (!endpoint) {
-                showMessage('warning', 'El formulario no está activo todavía. Puedes contactarnos por Instagram mientras configuramos el envío.');
-                return;
-            }
-
-            setLoading(true);
-
-            try {
-                const formData = new FormData(form);
-                
-                // Remove honeypot from submission
-                if (CONFIG.contact?.honeypot_field) {
-                    formData.delete(CONFIG.contact.honeypot_field);
-                }
-
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                const result = await response.json();
-
-                if (response.ok && result.ok) {
-                    showMessage('success', successMessage);
-                    form.reset();
-                    
-                    // Reset validation states
-                    $$('[aria-invalid]', form).forEach(field => {
-                        field.removeAttribute('aria-invalid');
-                        const errorId = `${field.name}-error`;
-                        const errorEl = form.querySelector(`#${errorId}`);
-                        if (errorEl) errorEl.remove();
-                    });
-                } else {
-                    showMessage('error', result.error || errorMessage);
-                    
-                    // Show field errors if provided
-                    if (result.errors) {
-                        Object.entries(result.errors).forEach(([fieldName, message]) => {
-                            const field = form.querySelector(`[name="${fieldName}"]`);
-                            if (field) {
-                                field.setAttribute('aria-invalid', 'true');
-                                let errorEl = form.querySelector(`#${fieldName}-error`);
-                                if (!errorEl) {
-                                    errorEl = document.createElement('p');
-                                    errorEl.id = `${fieldName}-error`;
-                                    errorEl.className = 'form-error';
-                                    field.parentNode.appendChild(errorEl);
-                                }
-                                errorEl.textContent = message;
-                                field.setAttribute('aria-describedby', `${fieldName}-error`);
-                            }
-                        });
-                    }
-                }
-            } catch (error) {
-                console.error('Form submission error:', error);
-                
-                if (!CONFIG.formspreeEndpoint) {
-                    showMessage('warning', 'El formulario no está activo todavía. Puedes contactarnos por Instagram mientras configuramos el envío.');
-                } else {
-                    showMessage('error', 'Error de conexión. Inténtalo de nuevo o escríbenos directamente por Instagram.');
-                }
-            } finally {
-                setLoading(false);
-            }
-        });
-    };
-
-    // ==========================================================================
-    // Newsletter Form
-    // ==========================================================================
-
-    const initNewsletterForm = () => {
-        const form = $('.newsletter-form[data-formspree]');
-        if (!form) return;
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const emailInput = form.querySelector('input[type="email"]');
-        const endpoint = CONFIG.newsletterEndpoint;
-
-        if (!endpoint) {
-            // Disable if no endpoint
-            form.innerHTML = '<p class="form-disclaimer">Suscríbete a nuestro newsletter próximamente. Síguenos en <a href="' + CONFIG.studio?.instagram + '" target="_blank" rel="noopener">Instagram</a> mientras tanto.</p>';
-            return;
-        }
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const email = emailInput?.value?.trim();
-            if (!email || !email.includes('@')) return;
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Suscribiendo...';
-
-            try {
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({ email })
-                });
-
-                if (response.ok) {
-                    form.innerHTML = '<p class="form-success">¡Gracias por suscribirte! Te mantendremos al día.</p>';
-                } else {
-                    throw new Error('Subscription failed');
-                }
-            } catch {
-                alert('Error al suscribir. Inténtalo de nuevo más tarde.');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Suscribirse';
-            }
-        });
+        targets.forEach(el => observer.observe(el));
     };
 
     // ==========================================================================
@@ -582,13 +338,14 @@
     // ==========================================================================
 
     const initGalleryLightbox = () => {
-        const galleryImages = $$('[data-lightbox] img, .project-cover img, .gallery-item img');
+        // Solo la galería: el cover ya se muestra en el encabezado del proyecto.
+        const galleryImages = $$('[data-lightbox] img, .gallery-item img');
         if (galleryImages.length === 0) return;
 
         let lightbox = null;
         let currentIndex = 0;
         const images = Array.from(galleryImages).map(img => ({
-            src: img.src,
+            src: img.closest('a')?.href || img.dataset.full || img.src,
             alt: img.alt || ''
         }));
 
@@ -621,62 +378,6 @@
                 <div class="lightbox-counter"></div>
             `;
             document.body.appendChild(lightbox);
-
-            const style = document.createElement('style');
-            style.textContent = `
-                .lightbox {
-                    position: fixed;
-                    inset: 0;
-                    z-index: 1000;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    background: rgba(8, 9, 11, 0.98);
-                    backdrop-filter: blur(10px);
-                    opacity: 0;
-                    visibility: hidden;
-                    transition: opacity 0.3s ease, visibility 0.3s ease;
-                }
-                .lightbox:not([hidden]) {
-                    opacity: 1;
-                    visibility: visible;
-                }
-                .lightbox-overlay { position: absolute; inset: 0; }
-                .lightbox-close,
-                .lightbox-prev,
-                .lightbox-next {
-                    position: absolute;
-                    width: 48px;
-                    height: 48px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    background: rgba(242, 240, 234, 0.05);
-                    border: 1px solid rgba(242, 240, 234, 0.1);
-                    border-radius: 50%;
-                    color: #F2F0EA;
-                    cursor: pointer;
-                    transition: all 0.2s ease;
-                    z-index: 10;
-                }
-                .lightbox-close { top: 24px; right: 24px; }
-                .lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
-                .lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
-                .lightbox-close:hover { background: rgba(229, 43, 53, 0.2); border-color: #E52B35; color: #E52B35; }
-                .lightbox-prev:hover,
-                .lightbox-next:hover { background: rgba(20, 91, 255, 0.2); border-color: #145BFF; color: #145BFF; }
-                .lightbox-content { max-width: 90vw; max-height: 85vh; }
-                .lightbox-image { max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
-                .lightbox-caption { text-align: center; margin-top: 16px; color: #777777; font-size: 0.875rem; }
-                .lightbox-counter { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #777777; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
-                @media (max-width: 768px) {
-                    .lightbox-prev { left: 12px; width: 44px; height: 44px; }
-                    .lightbox-next { right: 12px; width: 44px; height: 44px; }
-                    .lightbox-close { top: 12px; right: 12px; width: 40px; height: 40px; }
-                }
-                @media (prefers-reduced-motion: reduce) { .lightbox { transition: none; } }
-            `;
-            document.head.appendChild(style);
 
             lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
                 el.addEventListener('click', closeLightbox);
@@ -739,7 +440,17 @@
 
         galleryImages.forEach((img, index) => {
             img.style.cursor = 'zoom-in';
-            img.addEventListener('click', () => openLightbox(index));
+            const link = img.closest('a');
+            if (link) {
+                // Los enlaces de galería apuntan al recurso completo:
+                // se abre el lightbox en lugar de navegar fuera de la página.
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openLightbox(index);
+                });
+            } else {
+                img.addEventListener('click', () => openLightbox(index));
+            }
         });
     };
 
@@ -748,29 +459,57 @@
     // ==========================================================================
 
     const initSmoothScroll = () => {
-        document.addEventListener('click', (e) => {
-            const link = e.target.closest('a[href^="#"]');
-            if (!link) return;
-            
-            const href = link.getAttribute('href');
-            if (href === '#') return;
-            
-            const target = document.querySelector(href);
-            if (!target) return;
-            
-            e.preventDefault();
-            
-            const headerOffset = 80;
-            const elementPosition = target.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.scrollY - headerOffset;
-            
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-            });
-            
-            target.setAttribute('tabindex', '-1');
+        // El foco se mueve al destino solo después de saltar. Se añade
+        // tabindex="-1" únicamente cuando el destino no es focusable y se
+        // retira al salir, para no dejar el DOM sembrado de tabindex.
+        const focusTarget = (target) => {
+            if (!target || typeof target.focus !== 'function') return;
+            const nativelyFocusable = target.matches(
+                'a[href], button, input, select, textarea, summary, [contenteditable="true"]'
+            );
+            const hadTabindex = target.hasAttribute('tabindex');
+            if (!nativelyFocusable && !hadTabindex) {
+                target.setAttribute('tabindex', '-1');
+                target.addEventListener('blur', () => {
+                    if (!hadTabindex) target.removeAttribute('tabindex');
+                }, { once: true });
+            }
             target.focus({ preventScroll: true });
+        };
+
+        document.addEventListener('click', (e) => {
+            // Respeta clics modificados y enlaces que ya gestiona otro script.
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+
+            const href = link.getAttribute('href');
+            if (!href || href === '#' || !href.startsWith('#')) return;
+
+            let target;
+            try {
+                target = document.getElementById(decodeURIComponent(href.slice(1)));
+            } catch {
+                return;
+            }
+            if (!target) return;
+
+            e.preventDefault();
+
+            // scrollIntoView respeta scroll-margin-top, que compensa el
+            // encabezado sticky sin repetir alturas mágicas en JavaScript.
+            target.scrollIntoView({
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                block: 'start'
+            });
+
+            // Actualiza la URL sin provocar un segundo salto nativo.
+            if (window.history?.pushState) {
+                window.history.pushState(null, '', href);
+            }
+
+            focusTarget(target);
         });
     };
 
@@ -814,9 +553,6 @@
         initHeaderScroll();
         initProjectFilters();
         initScrollAnimations();
-        initContactPrefill();
-        initContactForm();
-        initNewsletterForm();
         initGalleryLightbox();
         initSmoothScroll();
         initLazyLoading();

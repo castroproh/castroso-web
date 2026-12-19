@@ -1,107 +1,944 @@
 {
-    "projects": [
+  "projects": [
+    {
+      "id": "la-pasadita",
+      "slug": "la-pasadita",
+      "title": "La Pasadita",
+      "category": "Identidad visual",
+      "categories": [
+        "Identidad visual",
+        "Diseño gráfico",
+        "Audiovisual"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "contain",
+      "accent": "#A0592D",
+      "layout": "mosaic",
+      "cover_media": "la-pasadita/logotipo-principal",
+      "cover_alt": "Logotipo principal de La Pasadita",
+      "description": "Sistema de identidad visual para La Pasadita, proyecto de café con servicio en mostrador y entrega a domicilio. La marca parte de una casa-taza, se ordena en una paleta verde, crema y café, y se extiende a manual, señalética, empaques, redes y animación.",
+      "summary": "Identidad cálida para una cafetería: casa-taza, paleta verde y aplicaciones de mostrador.",
+      "cover": "/assets/images/proyectos/la-pasadita/logotipo-principal-1600.avif",
+      "year": 2025,
+      "image_label": "Identidad y aplicaciones",
+      "image_note": "El proyecto reúne el logotipo, sus variantes, páginas del manual de identidad y aplicaciones fotografiadas en fachada, papelería, vasos, mandil y stickers. No se presentan resultados de negocio ni métricas inventadas.",
+      "cover_base": "/assets/images/proyectos/la-pasadita/logotipo-principal",
+      "cover_widths": [
+        480,
+        960,
+        1600
+      ],
+      "cover_width": 1600,
+      "cover_height": 1606,
+      "cover_fit": "contain",
+      "context": "La Pasadita es un proyecto de café que comunica a través del mostrador, la entrega a domicilio y sus historias de Instagram. La identidad debía funcionar en un letrero de calle, un vaso de café y una pantalla vertical.",
+      "deliverables": [
+        "Logotipo principal, icono y versiones invertidas y monocromáticas",
+        "Paleta cromática y sistema tipográfico",
+        "Manual de identidad con concepto, perfil de marca, tipografía, versiones y usos incorrectos",
+        "Letrero, papelería, bolsas, vasos, mandil y sticker",
+        "Animación del logotipo y sistema de historias para redes"
+      ],
+      "case_study": {
+        "intro": "La Pasadita necesitaba una identidad capaz de sostener el trato cercano de una cafetería sin perder orden en sus aplicaciones. El punto de partida fue la taza y la casa: dos formas cotidianas que se unen en un símbolo sencillo.",
+        "objective": "Construir una marca cercana y reconocible, con variantes para fondo claro y oscuro, un sistema tipográfico y aplicaciones para la operación diaria del negocio.",
+        "concept": "La casa-taza: el vapor dibuja el techo y la taza se convierte en refugio. El logotipo se acompaña de la frase «Un café... y seguimos», que da tono a toda la comunicación.",
+        "visual_direction": "Verde profundo, crema y café tostado; tipografía serif de carácter y un trazo ilustrado. La identidad se aplica sin perder legibilidad en señales, empaques y formatos verticales.",
+        "development": "Se definieron logotipo, icono, versiones monocromáticas e invertidas, paleta, tipografía y un manual de identidad. Las aplicaciones se probaron en letrero luminoso, papelería, vasos, mandil, bolsas y stickers.",
+        "applications": "Fachada, señalética, papelería, vasos y empaques, mandil, stickers, redes sociales y animación del logotipo.",
+        "result": "Un sistema coherente y cálido, listo para operar en mostrador, entrega a domicilio y comunicación digital."
+      },
+      "credits": {
+        "proyecto": "La Pasadita",
+        "estudio": "CASTROSO.JPG"
+      },
+      "gallery": [
         {
-            "id": "identidad-castroso",
-            "slug": "identidad-castroso",
-            "title": "Identidad visual CASTROSO.JPG",
-            "category": "Identidad visual",
-            "categories": ["Identidad visual", "Diseño gráfico"],
-            "year": 2026,
-            "featured": true,
-            "published": true,
-            "media_type": "vector",
-            "fit": "contain",
-            "image_label": "Piezas vectoriales",
-            "image_note": "Las piezas de este proyecto son los archivos vectoriales originales del sistema de identidad (imagotipo, isotipo, monograma, logotipo y paleta). No son fotografías de impresos ni mockups.",
-            "cover": "/assets/logos/Imagotipo/Imagotipo_vertical_color.svg",
-            "gallery": [
-                "/assets/logos/Imagotipo/Imagotipo_horizontal_color.svg",
-                "/assets/logos/Isotipo/Isotipo_color.svg",
-                "/assets/logos/Monograma/Monograma_color.svg",
-                "/assets/logos/Logotipo/Logotipo_color.svg",
-                "/assets/images/Paleta_oficial.svg"
-            ],
-            "gallery_notes": [
-                "Imagotipo horizontal — versión principal",
-                "Isotipo — símbolo del estudio",
-                "Monograma — versión compacta",
-                "Logotipo — construcción tipográfica",
-                "Paleta oficial — seis colores"
-            ],
-            "description": "Diseño y desarrollo del sistema de identidad visual completo para CASTROSO.JPG. Incluye logotipo principal (imagotipo horizontal), isotipo, monograma, versiones monocromáticas, paleta cromática oficial, sistema gráfico editorial, patrón derivado del isotipo y aplicaciones de marca para web, redes sociales, papelería, fotografía y señalética.",
-            "summary": "Sistema de identidad completo: imagotipo, isotipo, monograma, paleta, tipografía y reglas de aplicación.",
-            "case_study": {
-                "intro": "CASTROSO.JPG necesitaba una identidad capaz de sostener tres disciplinas —diseño, fotografía y audiovisual— sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
-                "objective": "Construir un sistema de identidad flexible y reconocible para el estudio, con variantes suficientes para operar en impresión, pantalla y aplicaciones de marca sin perder coherencia.",
-                "concept": "La identidad parte de la idea del archivo vivo: una marca que se guarda, se comparte y se reproduce. El isotipo, el monograma y el imagotipo funcionan como variaciones de un mismo gesto gráfico.",
-                "visual_direction": "Sora para display y JetBrains Mono para metadatos; una paleta de seis colores; retícula editorial, líneas de separación y bloques cromáticos. Una estructura sobria con aplicaciones expresivas.",
-                "development": "Se definieron las variantes horizontal y vertical del imagotipo, el isotipo, el monograma, el logotipo y las versiones monocromáticas. Se establecieron proporciones, márgenes de respeto y criterios de uso a partir de los recursos vectoriales originales.",
-                "applications": "Web, redes sociales, papelería, señalética, fotografía y piezas editoriales. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
-                "result": "Un sistema de identidad documentado y utilizable, con recursos vectoriales originales y criterios suficientes para mantener la coherencia de la marca en distintos soportes."
-            },
-            "credits": {
-                "direccion_arte": "Mateo",
-                "diseño_grafico": "Mateo",
-                "fotografia": "Santiel",
-                "produccion_audiovisual": "Santiel"
-            },
-            "meta": {
-                "seo_title": "Identidad visual CASTROSO.JPG — Diseño de marca y sistema gráfico",
-                "seo_description": "Sistema de identidad visual completo para CASTROSO.JPG: logotipo, isotipo, monograma, paleta cromática, patrón editorial y aplicaciones de marca.",
-                "og_image": "/assets/images/og-default.jpg"
-            }
+          "base": "/assets/images/proyectos/la-pasadita/icono",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1605,
+          "alt": "Icono de La Pasadita: casa y taza integradas.",
+          "fit": "contain"
         },
         {
-            "id": "sistema-editorial",
-            "slug": "sistema-editorial",
-            "title": "Sistema gráfico editorial",
-            "category": "Diseño gráfico",
-            "categories": ["Diseño gráfico", "Diseño editorial"],
-            "year": 2026,
-            "featured": true,
-            "published": true,
-            "media_type": "vector",
-            "fit": "contain",
-            "image_label": "Especímenes del sistema",
-            "image_note": "Se muestran el sistema gráfico editorial y el patrón derivado del isotipo en sus archivos vectoriales originales. No son fotografías de piezas impresas.",
-            "cover": "/assets/images/Sistema_grafico_editorial.svg",
-            "gallery": [
-                "/assets/images/Patron_derivado_del_isotipo.svg",
-                "/assets/images/Paleta_oficial.svg",
-                "/assets/images/Sistema_grafico_editorial.svg"
-            ],
-            "gallery_notes": [
-                "Patrón derivado del isotipo",
-                "Paleta oficial — aplicación editorial",
-                "Sistema gráfico editorial — retícula y composición"
-            ],
-            "description": "Desarrollo del sistema gráfico editorial derivado de la identidad visual. Composiciones basadas en retículas, líneas de separación, bloques cromáticos, recortes tipográficos y recursos de impresión. Aplicado a carteles, papelería, encabezados web y piezas de comunicación.",
-            "summary": "Retículas, líneas, bloques cromáticos y tipografía experimental aplicados a piezas editoriales.",
-            "case_study": {
-                "intro": "El sistema editorial traduce la identidad de CASTROSO.JPG a una gramática de página: retículas, reglas, recortes tipográficos y color.",
-                "objective": "Desarrollar un conjunto de recursos editoriales que permitiera componer carteles, papelería, encabezados web y piezas de comunicación con una voz consistente.",
-                "concept": "La página como campo de experimentación. La estructura se mantiene reconocible mientras la tipografía y los bloques de color cambian de escala y posición.",
-                "visual_direction": "Retícula de doce columnas, líneas hairline, bloques de azul, rojo y verde, y titulares en Sora con tracking ajustado. JetBrains Mono aporta la capa técnica y los metadatos.",
-                "development": "Se construyeron especímenes de composición y un patrón derivado del isotipo. Las piezas se organizaron en variantes para impresión y pantalla, manteniendo el mismo sistema de márgenes y jerarquías.",
-                "applications": "Carteles, papelería, encabezados web, portadas y piezas de comunicación.",
-                "result": "Un sistema editorial abierto, con reglas claras y margen para la experimentación tipográfica."
-            },
-            "credits": {
-                "direccion_arte": "Mateo",
-                "diseño_grafico": "Mateo"
-            },
-            "meta": {
-                "seo_title": "Sistema gráfico editorial CASTROSO.JPG — Diseño experimental",
-                "seo_description": "Sistema gráfico editorial con retículas, bloques cromáticos y recursos tipográficos experimentales para CASTROSO.JPG.",
-                "og_image": "/assets/images/og-default.jpg"
-            }
+          "base": "/assets/images/proyectos/la-pasadita/logotipo-invertido",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1606,
+          "alt": "Logotipo invertido para fondos verdes.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/logotipo-monocromatico",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1606,
+          "alt": "Versión monocromática del logotipo.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/manual-concepto",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 900,
+          "alt": "Manual de identidad: concepto del logotipo.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/manual-paleta",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 900,
+          "alt": "Manual de identidad: paleta de color.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/manual-tipografia",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 900,
+          "alt": "Manual de identidad: sistema tipográfico.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/manual-versiones",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 900,
+          "alt": "Manual de identidad: versiones del logotipo.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/mockup-letrero-nocturno",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1067,
+          "alt": "Letrero luminoso de La Pasadita en fachada nocturna.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/mockup-papeleria-y-senaletica",
+          "widths": [
+            480,
+            960,
+            1024
+          ],
+          "width": 1024,
+          "height": 1024,
+          "alt": "Papelería, bolsas y señalética de La Pasadita.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/mockup-vasos-y-mandil",
+          "widths": [
+            480,
+            960,
+            1024
+          ],
+          "width": 1024,
+          "height": 1024,
+          "alt": "Vasos, mandil y empaque de La Pasadita.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita/sticker-principal",
+          "widths": [
+            480,
+            960,
+            1280
+          ],
+          "width": 1280,
+          "height": 1280,
+          "alt": "Sticker circular de la marca.",
+          "fit": "contain"
         }
-    ],
-    "categories": [
-        "Diseño gráfico",
-        "Fotografía",
-        "Audiovisual",
+      ],
+      "video": {
+        "src": "/assets/video/la-pasadita-logo-animacion.mp4",
+        "poster": "/assets/images/proyectos/la-pasadita/animacion-poster-1600.avif",
+        "width": 1000,
+        "height": 1000,
+        "label": "Animación del logotipo de La Pasadita"
+      },
+      "meta": {
+        "seo_title": "La Pasadita — Identidad visual y aplicaciones",
+        "seo_description": "Identidad visual para La Pasadita: logotipo casa-taza, paleta verde, manual de marca, señalética, empaques, stickers y animación.",
+        "og_image": "/assets/images/proyectos/la-pasadita/logotipo-principal-og.jpg"
+      }
+    },
+    {
+      "id": "grizzlies",
+      "slug": "grizzlies",
+      "title": "Grizzlies",
+      "category": "Identidad visual",
+      "categories": [
         "Identidad visual",
+        "Diseño gráfico"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "contain",
+      "accent": "#7BAFD4",
+      "layout": "mosaic",
+      "cover_media": "grizzlies/escudo-principal",
+      "cover_alt": "Escudo de Grizzlies",
+      "description": "Identidad visual para Grizzlies, proyecto de futbol americano. El sistema parte de una mascota frontal y un balón, y se extiende a wordmark, stickers, tablero de marca y aplicaciones en uniforme.",
+      "summary": "Identidad deportiva: oso, balón y wordmark para un equipo de futbol americano.",
+      "cover": "/assets/images/proyectos/grizzlies/escudo-principal-1600.avif",
+      "year": 2025,
+      "image_label": "Sistema de identidad deportiva",
+      "image_note": "Escudo, mascota, wordmark, versiones monocromáticas, stickers, tablero de marca y aplicación en uniformes. Las imágenes son piezas gráficas y mockups del sistema, no fotografías de un partido.",
+      "cover_base": "/assets/images/proyectos/grizzlies/escudo-principal",
+      "cover_widths": [
+        480,
+        960,
+        1600
+      ],
+      "cover_width": 1600,
+      "cover_height": 1600,
+      "cover_fit": "contain",
+      "context": "Grizzlies necesitaba una marca con presencia inmediata en casco, jersey, perfil social y material promocional. El escudo debía leerse bien tanto en una pantalla pequeña como en un uniforme.",
+      "deliverables": [
+        "Escudo principal con mascota y balón",
+        "Logotipo con balón y wordmark GRIZZLIES",
+        "Versiones monocromáticas, invertidas y stickers",
+        "Tablero de marca con paleta y reglas de uso",
+        "Aplicación en uniformes y foto de perfil"
+      ],
+      "case_study": {
+        "intro": "Grizzlies es una identidad deportiva construida alrededor de una mascota frontal. El oso y el balón funcionan como un solo bloque, con una silueta que resiste recortes y formatos pequeños.",
+        "objective": "Crear un escudo con presencia y legibilidad en formatos pequeños y grandes, con variantes monocromáticas y un wordmark que funcione solo.",
+        "concept": "Un oso frontal, mirada directa y balón como ancla. La geometría del escudo permite recortes, stickers y aplicaciones textiles.",
+        "visual_direction": "Azules fríos, blanco y acero; iluminación deportiva, contornos marcados y una tipografía inclinada para el wordmark.",
+        "development": "Se construyeron escudo principal, logotipo con balón, wordmark, versiones en escala de grises y stickers; se documentó el sistema en un tablero de marca y se probó en uniformes.",
+        "applications": "Escudo, wordmark, stickers, perfil social, tablero de marca y uniformes.",
+        "result": "Un sistema deportivo reconocible, con recursos suficientes para operar en pantalla, textil y material promocional."
+      },
+      "credits": {
+        "proyecto": "Grizzlies",
+        "estudio": "CASTROSO.JPG"
+      },
+      "gallery": [
+        {
+          "base": "/assets/images/proyectos/grizzlies/logotipo-principal",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 2187,
+          "alt": "Logotipo principal de Grizzlies con mascota y balón.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/grizzlies/wordmark",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 800,
+          "alt": "Wordmark GRIZZLIES.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/grizzlies/version-sticker-v1",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Versión sticker del escudo en azul.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/grizzlies/version-sticker-v3",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Versión sticker del escudo en blanco y azul.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/grizzlies/tablero-de-marca",
+          "widths": [
+            480,
+            960,
+            1241
+          ],
+          "width": 1241,
+          "height": 1755,
+          "alt": "Tablero de marca: escudo, versiones y paleta.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/grizzlies/mockup-uniformes",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Aplicación del escudo en uniformes y casco.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/grizzlies/escudo-escala-de-grises",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Escudo en escala de grises.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/grizzlies/foto-de-perfil-icono",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Icono de perfil derivado del escudo.",
+          "fit": "contain"
+        }
+      ],
+      "meta": {
+        "seo_title": "Grizzlies — Identidad deportiva",
+        "seo_description": "Identidad visual para Grizzlies: escudo, mascota, wordmark, stickers, tablero de marca y aplicación en uniformes.",
+        "og_image": "/assets/images/proyectos/grizzlies/escudo-principal-og.jpg"
+      }
+    },
+    {
+      "id": "los-requintazos",
+      "slug": "los-requintazos",
+      "title": "Los Requintazos",
+      "category": "Identidad visual",
+      "categories": [
+        "Identidad visual",
+        "Diseño gráfico"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "contain",
+      "accent": "#E83124",
+      "layout": "mosaic",
+      "cover_media": "los-requintazos/logotipo-rojo-negro",
+      "cover_alt": "Logotipo de Los Requintazos",
+      "description": "Identidad para Los Requintazos, proyecto musical y de evento cultural. La letra R se convierte en guitarra y el logotipo se adapta a fondos rojos, negros y claros.",
+      "summary": "Identidad musical: la R se vuelve guitarra y el cartel se vuelve escenario.",
+      "cover": "/assets/images/proyectos/los-requintazos/logotipo-rojo-negro-1600.avif",
+      "year": 2025,
+      "image_label": "Identidad musical",
+      "image_note": "Logotipo, isologo, versiones cromáticas y tablero de marca. La guitarra se integra en la letra R y en el trazo del wordmark.",
+      "cover_base": "/assets/images/proyectos/los-requintazos/logotipo-rojo-negro",
+      "cover_widths": [
+        480,
+        960,
+        1600
+      ],
+      "cover_width": 1600,
+      "cover_height": 1600,
+      "cover_fit": "contain",
+      "context": "Los Requintazos necesitaban una marca con energía de escenario, legible en carteles y redes, y con variantes para impresión en una tinta.",
+      "deliverables": [
+        "Logotipo principal y wordmark",
+        "Isologo R con guitarra",
+        "Versiones invertidas, monocromáticas y en contraste",
+        "Paleta de color y tablero de marca",
+        "Aplicaciones para carteles y redes"
+      ],
+      "case_study": {
+        "intro": "Los Requintazos es una identidad para un proyecto musical y de evento cultural. La letra R se convierte en el cuerpo de una guitarra y el sonido se vuelve trazo.",
+        "objective": "Lograr una marca con energía de escenario, legible en carteles y redes, y con variantes para impresión en una tinta.",
+        "concept": "La R como cuerpo de guitarra; el sonido se vuelve trazo. El logotipo juega con la palabra y el instrumento sin depender del color.",
+        "visual_direction": "Rojo intenso, negro y blanco; tipografía condensada con contraste y una línea de guitarra que atraviesa la composición.",
+        "development": "Se definieron logotipo principal, isologo, versiones invertidas y monocromáticas, y un tablero con la paleta y reglas de uso.",
+        "applications": "Carteles, redes sociales, merch y comunicación del evento.",
+        "result": "Una identidad flexible que mantiene el carácter musical en cualquier soporte."
+      },
+      "credits": {
+        "proyecto": "Los Requintazos",
+        "estudio": "CASTROSO.JPG"
+      },
+      "gallery": [
+        {
+          "base": "/assets/images/proyectos/los-requintazos/isologo-r-rojo-negro",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Isologo R con guitarra en rojo y negro.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/los-requintazos/logotipo-blanco-negro",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Logotipo en blanco y negro.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/los-requintazos/logotipo-invertido-rojo",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Logotipo invertido en rojo.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/los-requintazos/logotipo-negro-claro",
+          "widths": [
+            480,
+            960,
+            1600
+          ],
+          "width": 1600,
+          "height": 1600,
+          "alt": "Logotipo negro sobre fondo claro.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/los-requintazos/tablero-de-marca",
+          "widths": [
+            480,
+            960,
+            1440
+          ],
+          "width": 1440,
+          "height": 2431,
+          "alt": "Tablero de marca: versiones, paleta y aplicaciones.",
+          "fit": "contain"
+        }
+      ],
+      "meta": {
+        "seo_title": "Los Requintazos — Identidad musical",
+        "seo_description": "Identidad visual para Los Requintazos: logotipo, isologo con guitarra, versiones cromáticas y tablero de marca.",
+        "og_image": "/assets/images/proyectos/los-requintazos/logotipo-rojo-negro-og.jpg"
+      }
+    },
+    {
+      "id": "zilo-movilidad-electrica",
+      "slug": "zilo-movilidad-electrica",
+      "title": "Zilo — Movilidad eléctrica",
+      "category": "Fotografía",
+      "categories": [
+        "Fotografía",
         "Diseño digital"
-    ]
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "contain",
+      "accent": "#145BFF",
+      "layout": "cutouts",
+      "cover_media": "zilo-movilidad-electrica/aguila-pro",
+      "cover_alt": "Scooter eléctrico",
+      "description": "Selección de recortes de producto para Zilo, línea de movilidad eléctrica. Scooters, bicicletas, motos y vehículos de carga se presentan sobre negro para destacar silueta, color y detalles.",
+      "summary": "Catálogo visual de movilidad eléctrica: nueve recortes de producto sobre negro.",
+      "cover": "/assets/images/proyectos/zilo-movilidad-electrica/aguila-pro-920.avif",
+      "year": 2025,
+      "image_label": "Recortes de producto",
+      "image_note": "Nueve recortes de vehículos eléctricos sobre fondo negro, preparados para catálogo y web. Se mantiene la silueta y el color original de cada producto.",
+      "cover_base": "/assets/images/proyectos/zilo-movilidad-electrica/aguila-pro",
+      "cover_widths": [
+        480,
+        920
+      ],
+      "cover_width": 920,
+      "cover_height": 1126,
+      "cover_fit": "contain",
+      "context": "Zilo comercializa vehículos de movilidad eléctrica de distintas formas y escalas. El catálogo necesitaba una presentación uniforme que permitiera comparar productos sin distracciones.",
+      "deliverables": [
+        "Nueve recortes de producto sobre fondo negro",
+        "Versiones optimizadas para web en AVIF y WebP",
+        "Selección para catálogo, e-commerce y redes"
+      ],
+      "case_study": {
+        "intro": "Zilo reúne scooters, bicicletas, motos y vehículos de carga eléctricos. La diferencia de escala entre productos hacía difícil construir un catálogo visual coherente.",
+        "objective": "Construir un catálogo visual uniforme para productos de distintas formas y escalas.",
+        "concept": "El producto como objeto protagonista: fondo negro, recorte limpio y escala consistente.",
+        "visual_direction": "Fotografía de producto con iluminación controlada, fondo negro y encuadre centrado; el color de cada vehículo se convierte en el acento.",
+        "development": "Se seleccionaron y ajustaron nueve recortes para web y catálogo, manteniendo proporciones y calidad en distintos tamaños.",
+        "applications": "Catálogo digital, e-commerce, redes y material de venta.",
+        "result": "Una familia visual coherente que permite comparar productos sin distracciones."
+      },
+      "credits": {
+        "proyecto": "Zilo — Movilidad eléctrica",
+        "estudio": "CASTROSO.JPG"
+      },
+      "gallery": [
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/rayo-pro",
+          "widths": [
+            480,
+            960,
+            963
+          ],
+          "width": 963,
+          "height": 1043,
+          "alt": "Recorte de producto: scooter eléctrico Rayo Pro.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/tauro",
+          "widths": [
+            480,
+            960,
+            1046
+          ],
+          "width": 1046,
+          "height": 1069,
+          "alt": "Recorte de producto: bicicleta eléctrica Tauro.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/cielo",
+          "widths": [
+            480,
+            960,
+            1014
+          ],
+          "width": 1014,
+          "height": 916,
+          "alt": "Recorte de producto: bicicleta eléctrica Cielo.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/cargo",
+          "widths": [
+            480,
+            960,
+            1013
+          ],
+          "width": 1013,
+          "height": 977,
+          "alt": "Recorte de producto: vehículo eléctrico de carga Cargo.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/evotank",
+          "widths": [
+            480,
+            960,
+            1037
+          ],
+          "width": 1037,
+          "height": 832,
+          "alt": "Recorte de producto: vehículo eléctrico Evotank.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/family-q-plus",
+          "widths": [
+            480,
+            960,
+            1016
+          ],
+          "width": 1016,
+          "height": 897,
+          "alt": "Recorte de producto: vehículo familiar Family Q Plus.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/golf-plus",
+          "widths": [
+            480,
+            960
+          ],
+          "width": 960,
+          "height": 982,
+          "alt": "Recorte de producto: vehículo Golf Plus.",
+          "fit": "contain"
+        },
+        {
+          "base": "/assets/images/proyectos/zilo-movilidad-electrica/evokid",
+          "widths": [
+            480,
+            748
+          ],
+          "width": 748,
+          "height": 1301,
+          "alt": "Recorte de producto: patinete eléctrico Evokid.",
+          "fit": "contain"
+        }
+      ],
+      "meta": {
+        "seo_title": "Zilo — Movilidad eléctrica",
+        "seo_description": "Recortes de producto para Zilo: scooters, bicicletas, motos y vehículos de carga eléctricos sobre fondo negro.",
+        "og_image": "/assets/images/proyectos/zilo-movilidad-electrica/aguila-pro-og.jpg"
+      }
+    },
+    {
+      "id": "la-pasadita-stories",
+      "slug": "la-pasadita-stories",
+      "title": "La Pasadita — Stories",
+      "category": "Diseño para redes",
+      "categories": [
+        "Diseño para redes",
+        "Diseño gráfico"
+      ],
+      "featured": true,
+      "published": true,
+      "media_type": "raster",
+      "fit": "bleed",
+      "accent": "#E52B35",
+      "layout": "stories",
+      "cover_media": "la-pasadita-stories/story-enero-4",
+      "cover_alt": "Historias de La Pasadita",
+      "description": "Serie de historias verticales para La Pasadita. Un sistema editorial para redes que combina ilustración, fotografía de producto, promociones y avisos de servicio, siempre dentro de la identidad de la marca.",
+      "summary": "Doce historias 9:16: ilustración, producto y avisos con la voz de La Pasadita.",
+      "cover": "/assets/images/proyectos/la-pasadita-stories/story-enero-4-1080.avif",
+      "year": 2026,
+      "image_label": "Historias 9:16",
+      "image_note": "Doce piezas verticales de 1080 × 1920 para Instagram Stories. Mezclan ilustración, fotografía de producto, promociones y avisos operativos dentro de la identidad de La Pasadita.",
+      "cover_base": "/assets/images/proyectos/la-pasadita-stories/story-enero-4",
+      "cover_widths": [
+        480,
+        960,
+        1080
+      ],
+      "cover_width": 1080,
+      "cover_height": 1920,
+      "cover_fit": "bleed",
+      "context": "La Pasadita comunica promociones, productos y horarios en Instagram Stories. La marca necesitaba un sistema repetible que mantuviera el tono cálido incluso en piezas operativas.",
+      "deliverables": [
+        "Doce piezas verticales de 1080 × 1920 px",
+        "Ilustraciones y frases de marca",
+        "Fotografía de producto con tratamiento consistente",
+        "Promociones y avisos de servicio"
+      ],
+      "case_study": {
+        "intro": "La Pasadita ya tenía una identidad reconocible; el reto era trasladarla al formato vertical sin convertir cada historia en una pieza aislada. La serie construye un sistema de comunicación para el día a día.",
+        "objective": "Mantener una voz consistente en el formato 9:16 y resolver comunicación operativa sin perder el tono cálido de la marca.",
+        "concept": "La cotidianidad del café: frases breves, ilustraciones y producto. Cada pieza tiene un solo mensaje y una jerarquía clara.",
+        "visual_direction": "Fondos verde profundo o crema, ilustración en línea, fotografía de producto y tipografía serif con acentos rojos.",
+        "development": "Se produjeron doce piezas de 1080 × 1920 para campañas, productos y avisos. El sistema permite alternar ilustración y fotografía sin romper la unidad.",
+        "applications": "Instagram Stories, promociones, lanzamientos y avisos de horario.",
+        "result": "Un conjunto de piezas listo para publicar, con reglas simples para futuras historias."
+      },
+      "credits": {
+        "proyecto": "La Pasadita — Stories",
+        "estudio": "CASTROSO.JPG"
+      },
+      "gallery": [
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-enero-5",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia de producto: frappé con crema y la frase Para los días que piden algo fresco.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-enero-6",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia de producto: bebida cremosa con la frase Suave, cremoso y sin prisas.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-enero-1",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia ilustrada: manos calientes, mente tranquila.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-enero-2",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia ilustrada: hecho con calma, como debe de ser.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-diciembre-1",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia ilustrada: el café también se huele con el alma.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-diciembre-2",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia ilustrada: la vida es incierta, come el postre primero.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-diciembre-3",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia ilustrada: si vamos a caer, que sea en la tentación.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-diciembre-7",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia ilustrada: el café sabe mejor cuando se comparte.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-didi-food",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia de servicio: ya estamos en DiDi Food.",
+          "fit": "bleed"
+        },
+        {
+          "base": "/assets/images/proyectos/la-pasadita-stories/story-nuevo-horario",
+          "widths": [
+            480,
+            960,
+            1080
+          ],
+          "width": 1080,
+          "height": 1920,
+          "alt": "Historia de servicio: nuevo horario de atención.",
+          "fit": "bleed"
+        }
+      ],
+      "meta": {
+        "seo_title": "La Pasadita — Stories 9:16",
+        "seo_description": "Serie de doce historias verticales para La Pasadita: ilustración, producto, promociones y avisos de servicio.",
+        "og_image": "/assets/images/proyectos/la-pasadita-stories/story-enero-4-og.jpg"
+      },
+      "year_label": "2025—2026"
+    },
+    {
+      "id": "identidad-castroso",
+      "slug": "identidad-castroso",
+      "title": "Identidad visual CASTROSO.JPG",
+      "category": "Identidad visual",
+      "categories": [
+        "Identidad visual",
+        "Diseño gráfico"
+      ],
+      "year": 2026,
+      "featured": false,
+      "published": true,
+      "media_type": "vector",
+      "fit": "contain",
+      "image_label": "Piezas vectoriales",
+      "image_note": "Las piezas de este proyecto son los archivos vectoriales originales del sistema de identidad (imagotipo, isotipo, monograma, logotipo y paleta). No son fotografías de impresos ni mockups.",
+      "cover": "/assets/logos/Imagotipo/Imagotipo_vertical_color.svg",
+      "gallery": [
+        "/assets/logos/Imagotipo/Imagotipo_horizontal_color.svg",
+        "/assets/logos/Isotipo/Isotipo_color.svg",
+        "/assets/logos/Monograma/Monograma_color.svg",
+        "/assets/logos/Logotipo/Logotipo_color.svg",
+        "/assets/images/Paleta_oficial.svg"
+      ],
+      "gallery_notes": [
+        "Imagotipo horizontal — versión principal",
+        "Isotipo — símbolo del estudio",
+        "Monograma — versión compacta",
+        "Logotipo — construcción tipográfica",
+        "Paleta oficial — seis colores"
+      ],
+      "description": "Diseño y desarrollo del sistema de identidad visual completo para CASTROSO.JPG. Incluye logotipo principal (imagotipo horizontal), isotipo, monograma, versiones monocromáticas, paleta cromática oficial, sistema gráfico editorial, patrón derivado del isotipo y aplicaciones de marca para web, redes sociales, papelería, fotografía y señalética.",
+      "summary": "Sistema de identidad completo: imagotipo, isotipo, monograma, paleta, tipografía y reglas de aplicación.",
+      "case_study": {
+        "intro": "CASTROSO.JPG necesitaba una identidad capaz de sostener varias disciplinas —desarrollo web, diseño gráfico y contenido digital— sin perder unidad. El concepto parte del propio nombre: un archivo .JPG como declaración de intención.",
+        "objective": "Construir un sistema de identidad flexible y reconocible para el estudio, con variantes suficientes para operar en impresión, pantalla y aplicaciones de marca sin perder coherencia.",
+        "concept": "La identidad parte de la idea del archivo vivo: una marca que se guarda, se comparte y se reproduce. El isotipo, el monograma y el imagotipo funcionan como variaciones de un mismo gesto gráfico.",
+        "visual_direction": "Sora para display y JetBrains Mono para metadatos; una paleta de seis colores; retícula editorial, líneas de separación y bloques cromáticos. Una estructura sobria con aplicaciones expresivas.",
+        "development": "Se definieron las variantes horizontal y vertical del imagotipo, el isotipo, el monograma, el logotipo y las versiones monocromáticas. Se establecieron proporciones, márgenes de respeto y criterios de uso a partir de los recursos vectoriales originales.",
+        "applications": "Web, redes sociales, papelería, señalética, fotografía y piezas editoriales. Las aplicaciones se apoyan en la paleta oficial y en el patrón derivado del isotipo.",
+        "result": "Un sistema de identidad documentado y utilizable, con recursos vectoriales originales y criterios suficientes para mantener la coherencia de la marca en distintos soportes."
+      },
+      "credits": {
+        "direccion_arte": "Mateo",
+        "diseño_grafico": "Mateo",
+        "fotografia": "Santiel",
+        "produccion_audiovisual": "Santiel"
+      },
+      "meta": {
+        "seo_title": "Identidad visual CASTROSO.JPG — Diseño de marca y sistema gráfico",
+        "seo_description": "Sistema de identidad visual completo para CASTROSO.JPG: logotipo, isotipo, monograma, paleta cromática, patrón editorial y aplicaciones de marca.",
+        "og_image": "/assets/images/og-default.jpg"
+      },
+      "cover_width": 1500,
+      "cover_height": 1320,
+      "context": "La identidad del propio estudio debía sostener varias disciplinas —desarrollo web, diseño gráfico y contenido digital— sin perder unidad. El archivo .JPG funciona como declaración de intención y como sistema gráfico.",
+      "deliverables": [
+        "Imagotipo horizontal y vertical, isotipo, monograma y logotipo",
+        "Versiones monocromáticas y para fondo oscuro",
+        "Paleta cromática de seis colores",
+        "Sistema gráfico editorial y patrón derivado del isotipo",
+        "Criterios de uso y aplicaciones de marca"
+      ]
+    },
+    {
+      "id": "sistema-editorial",
+      "slug": "sistema-editorial",
+      "title": "Sistema gráfico editorial",
+      "category": "Diseño gráfico",
+      "categories": [
+        "Diseño gráfico",
+        "Diseño editorial"
+      ],
+      "year": 2026,
+      "featured": false,
+      "published": true,
+      "media_type": "vector",
+      "fit": "contain",
+      "image_label": "Especímenes del sistema",
+      "image_note": "Se muestran el sistema gráfico editorial y el patrón derivado del isotipo en sus archivos vectoriales originales. No son fotografías de piezas impresas.",
+      "cover": "/assets/images/Sistema_grafico_editorial.svg",
+      "gallery": [
+        "/assets/images/Patron_derivado_del_isotipo.svg",
+        "/assets/images/Paleta_oficial.svg",
+        "/assets/images/Sistema_grafico_editorial.svg"
+      ],
+      "gallery_notes": [
+        "Patrón derivado del isotipo",
+        "Paleta oficial — aplicación editorial",
+        "Sistema gráfico editorial — retícula y composición"
+      ],
+      "description": "Desarrollo del sistema gráfico editorial derivado de la identidad visual. Composiciones basadas en retículas, líneas de separación, bloques cromáticos, recortes tipográficos y recursos de impresión. Aplicado a carteles, papelería, encabezados web y piezas de comunicación.",
+      "summary": "Retículas, líneas, bloques cromáticos y tipografía experimental aplicados a piezas editoriales.",
+      "case_study": {
+        "intro": "El sistema editorial traduce la identidad de CASTROSO.JPG a una gramática de página: retículas, reglas, recortes tipográficos y color.",
+        "objective": "Desarrollar un conjunto de recursos editoriales que permitiera componer carteles, papelería, encabezados web y piezas de comunicación con una voz consistente.",
+        "concept": "La página como campo de experimentación. La estructura se mantiene reconocible mientras la tipografía y los bloques de color cambian de escala y posición.",
+        "visual_direction": "Retícula de doce columnas, líneas hairline, bloques de azul, rojo y verde, y titulares en Sora con tracking ajustado. JetBrains Mono aporta la capa técnica y los metadatos.",
+        "development": "Se construyeron especímenes de composición y un patrón derivado del isotipo. Las piezas se organizaron en variantes para impresión y pantalla, manteniendo el mismo sistema de márgenes y jerarquías.",
+        "applications": "Carteles, papelería, encabezados web, portadas y piezas de comunicación.",
+        "result": "Un sistema editorial abierto, con reglas claras y margen para la experimentación tipográfica."
+      },
+      "credits": {
+        "direccion_arte": "Mateo",
+        "diseño_grafico": "Mateo"
+      },
+      "meta": {
+        "seo_title": "Sistema gráfico editorial CASTROSO.JPG — Diseño experimental",
+        "seo_description": "Sistema gráfico editorial con retículas, bloques cromáticos y recursos tipográficos experimentales para CASTROSO.JPG.",
+        "og_image": "/assets/images/og-default.jpg"
+      },
+      "cover_width": 1600,
+      "cover_height": 900,
+      "context": "El sistema editorial traduce la identidad del estudio a una gramática de página: retículas, reglas, recortes tipográficos y color. Se aplica a carteles, papelería, encabezados web y piezas de comunicación.",
+      "deliverables": [
+        "Retícula editorial y reglas de composición",
+        "Especímenes de tipografía y color",
+        "Patrón derivado del isotipo",
+        "Aplicaciones para impresión y pantalla"
+      ]
+    }
+  ],
+  "categories": [
+    "Diseño gráfico",
+    "Fotografía",
+    "Audiovisual",
+    "Identidad visual",
+    "Diseño digital"
+  ]
 }
