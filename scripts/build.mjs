@@ -1072,7 +1072,7 @@ async function build() {
 
 function buildHomePage() {
     const featured = publishedProjects.filter(project => project.featured).slice(0, 4);
-    const mateo = teamMember('Mateo');
+    const heroProjects = featured.slice(0, 2);
     const members = siteConfig.team || [];
     const categories = servicesData.categories.map(category => ({
         ...category,
@@ -1092,12 +1092,11 @@ function buildHomePage() {
             </div>
             <h1 id="hero-title" class="hero-title">
                 <span class="hero-line">Código claro.</span>
-                <span class="hero-line">Diseño con</span>
-                <span class="hero-line hero-line--accent">intención<span class="hero-dot">.</span></span>
+                <span class="hero-line hero-line--accent">Diseño con intención<span class="hero-dot">.</span></span>
             </h1>
-            <p class="hero-lead">Soy Mateo. Construyo páginas y herramientas web con HTML, CSS, JavaScript, Vue 3 y TypeScript, y las acompaño con diseño gráfico, contenido digital y soluciones para negocios. Trabajo desde Culiacán, Sinaloa.</p>
+            <p class="hero-lead">Soy Mateo. Diseño y desarrollo sitios web, identidades visuales y piezas digitales para negocios y proyectos independientes. Trabajo desde Culiacán, Sinaloa.</p>
             <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="${asset('/contacto/')}">Hablemos de un proyecto <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary btn-lg" href="${asset('/contacto/')}">Cuéntame tu proyecto <span aria-hidden="true">→</span></a>
                 <a class="link-arrow" href="${asset('/proyectos/')}">Ver portafolio <span aria-hidden="true">↗</span></a>
             </div>
             <ul class="hero-disciplines" aria-label="Áreas de trabajo">
@@ -1106,16 +1105,37 @@ function buildHomePage() {
                 <li><span>03</span> Contenido y soluciones digitales</li>
             </ul>
         </div>
-        <div class="hero-portraits">
-            <div class="hero-portrait hero-portrait--primary">
-                <span class="hero-portrait-name">${e(mateo.name || 'Mateo')}</span>
-                <span class="hero-portrait-roles">${e((mateo.roles || []).slice(0, 3).join(' / '))}</span>
+        <div class="hero-showcase" aria-label="Proyectos destacados del portafolio">
+            <div class="hero-showcase-head">
+                <span>Trabajo seleccionado</span>
+                <span>${pad(heroProjects.length)} / ${pad(publishedProjects.length)}</span>
             </div>
-            <div class="hero-portrait hero-portrait--secondary">
-                <span class="hero-portrait-name">Código + diseño</span>
-                <span class="hero-portrait-roles">Frontend / identidad / contenido</span>
+            <div class="hero-showcase-grid">
+                ${heroProjects.map((project, index) => `
+                <a class="hero-work hero-work--${index === 0 ? 'main' : 'offset'}"
+                   style="--project-accent:${e(project.accent || '#145BFF')}"
+                   href="${asset('/proyectos/' + project.slug + '/')}"
+                   aria-label="Ver proyecto ${e(project.title)}">
+                    <div class="hero-work-media">
+                        <img
+                            src="${asset(project.cover)}"
+                            width="${project.cover_width || 1600}"
+                            height="${project.cover_height || 1200}"
+                            alt="${e(project.cover_alt || project.title)}"
+                            loading="${index === 0 ? 'eager' : 'lazy'}"
+                            decoding="async">
+                    </div>
+                    <div class="hero-work-caption">
+                        <span class="hero-work-category">${e(project.category || 'Proyecto')}</span>
+                        <strong>${e(project.title)}</strong>
+                    </div>
+                    <span class="hero-work-arrow" aria-hidden="true">↗</span>
+                </a>`).join('')}
             </div>
-            <span class="hero-stamp" aria-hidden="true">CASTROSO.JPG<br>PORTAFOLIO / 2026</span>
+            <div class="hero-showcase-foot">
+                <span>CASTROSO.JPG / CULIACÁN, SIN.</span>
+                <a href="${asset('/proyectos/')}">Ver portafolio <span aria-hidden="true">↗</span></a>
+            </div>
         </div>
     </div>
     <div class="container hero-foot">
