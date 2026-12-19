@@ -47,6 +47,23 @@
           "examples": [],
           "cta_text": "Solicitar cotización",
           "active": true
+        },
+        {
+          "id": "mantenimiento-web",
+          "name": "Mantenimiento web",
+          "description": "Corrección de detalles visuales, enlaces, estilos responsive y errores de interfaz en sitios existentes.",
+          "includes": [
+            "Revisión del problema reportado",
+            "Corrección acotada de HTML, CSS o JavaScript",
+            "Comprobación en resoluciones acordadas",
+            "Resumen de cambios"
+          ],
+          "modalidad": "Por alcance",
+          "price_confirmed": false,
+          "price_note": "Se revisa el sitio antes de cotizar",
+          "examples": [],
+          "cta_text": "Solicitar cotización",
+          "active": true
         }
       ]
     },
