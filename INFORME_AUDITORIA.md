@@ -3,6 +3,8 @@
 **Fecha:** 17 de noviembre de 2026
 **Alcance:** revisión del generador, recursos del sitio, interacciones principales, enlaces locales y build estático. Este informe registra solo comprobaciones realizadas en esta revisión; no certifica una auditoría WCAG ni un despliegue en GitHub Pages.
 
+> **Nota de actualización (26/11/2026).** Documento histórico del 17/11. El build actual verificado es de 15 HTML, 7 proyectos y 397 archivos; consulta `docs/ecosistema/README.md` para el estado vigente.
+
 ## Hallazgos corregidos
 
 - El menú tenía controlador HTML/JavaScript, pero la hoja de estilos no definía el header, el botón ni el estado de navegación móvil. Se incorporaron estilos para escritorio y menú móvil hasta 860 px, estado accesible del botón, cierre con Escape, clic exterior, foco en el primer enlace, cierre al navegar y restauración del scroll.

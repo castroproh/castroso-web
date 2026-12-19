@@ -159,20 +159,20 @@ if (runtimeConfig) {
         'La configuración pública contiene nombres de credenciales.');
 }
 
-// 7. Formulario de contacto: sin action externo y con consentimiento visible.
+// 7. Contacto: sin formularios; la conversación ocurre en Instagram.
 const contactHtml = fs.readFileSync(path.join(dist, 'contacto/index.html'), 'utf8');
-expect(/id=["']contact-form["']/.test(contactHtml), 'contacto/index.html: falta el formulario.');
-expect(/name=["']privacy_consent["']/.test(contactHtml), 'contacto/index.html: falta el consentimiento de privacidad.');
-expect(/instagram\.com\/castroso\.jpg/i.test(contactHtml), 'contacto/index.html: falta el contacto provisional de Instagram.');
-expect(!/<form[^>]+id=["']contact-form["'][^>]+action=["']https?:/i.test(contactHtml),
-    'contacto/index.html: el formulario apunta a un endpoint externo.');
+expect(!/<form\b/i.test(contactHtml), 'contacto/index.html: no debe contener formularios.');
+expect(!/name=["']privacy_consent["']|name=["']website_url["']/.test(contactHtml),
+    'contacto/index.html: no debe contener campos de captación.');
+expect(/instagram\.com\/castroso\.jpg/i.test(contactHtml), 'contacto/index.html: falta el contacto por Instagram.');
 
-// 8. Aviso legal pendiente: advertencia explícita (el workflow bloquea el deploy).
+// 8. Privacidad: aviso veraz de sitio estático, sin marcadores pendientes.
 const privacyHtml = fs.readFileSync(path.join(dist, 'privacidad/index.html'), 'utf8');
 const pendingMarkers = (privacyHtml.match(/\[PENDIENTE/g) || []).length;
-if (pendingMarkers > 0) {
-    warnings.push(`El aviso de privacidad conserva ${pendingMarkers} marcadores [PENDIENTE]; el deploy debe permanecer bloqueado.`);
-}
+expect(pendingMarkers === 0, `El aviso de privacidad conserva ${pendingMarkers} marcadores [PENDIENTE].`);
+expect(/no recopila datos personales/i.test(privacyHtml),
+    'privacidad/index.html: no declara que el sitio no recopila datos.');
+expect(!/<form\b/i.test(privacyHtml), 'privacidad/index.html: no debe contener formularios.');
 
 // 9. Tamaño y composición del artefacto.
 const totalBytes = files.reduce((total, file) => total + fs.statSync(file).size, 0);

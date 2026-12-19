@@ -1,6 +1,6 @@
 /**
  * CASTROSO.JPG — Main JavaScript
- * Interacciones: navegación responsive, filtros, animaciones, formularios
+ * Interacciones: navegación responsive, filtros, animaciones y galería
  */
 
 (() => {
@@ -16,10 +16,7 @@
     const CONFIG = window.CASTROSO_CONFIG || {
         basePath: '',
         siteUrl: '',
-        formspreeEndpoint: '',
-        newsletterEndpoint: '',
-        studio: {},
-        contact: {}
+        studio: {}
     };
 
     // ==========================================================================
@@ -337,316 +334,6 @@
     };
 
     // ==========================================================================
-    // Contact Form — Prefill desde ?servicio=
-    // ==========================================================================
-
-    const initContactPrefill = () => {
-        const form = $('#contact-form');
-        if (!form) return;
-
-        const params = new URLSearchParams(window.location.search);
-        const wanted = params.get('servicio');
-        const servicioEspecifico = params.get('servicio_especifico');
-
-        const select = form.querySelector('select[name="servicio"]');
-        if (!select) return;
-
-        // Conserva el servicio exacto elegido desde el catálogo para que
-        // la solicitud no pierda detalle al mapearlo a su disciplina.
-        const selectedServiceId = CONFIG.serviceCategories?.[wanted] ? wanted : '';
-        const serviceIdField = form.querySelector('input[name="servicio_id"]');
-        if (serviceIdField && selectedServiceId) {
-            serviceIdField.value = selectedServiceId;
-        }
-
-        const norm = (value) => String(value)
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase()
-            .trim();
-
-        const match = Array.from(select.options).find(option =>
-            norm(option.value) === norm(wanted) || norm(option.textContent) === norm(wanted)
-        );
-
-        // Respaldo: si llega un id de servicio, mapea a su categoría
-        // (serviceCategories lo aporta config.js cuando el build lo incluye).
-        let target = match?.value;
-        if (!target && CONFIG.serviceCategories) {
-            const category = CONFIG.serviceCategories[wanted];
-            const byCategory = Array.from(select.options).find(option =>
-                category && norm(option.value) === norm(category)
-            );
-            if (byCategory) target = byCategory.value;
-        }
-
-        if (target) {
-            select.value = target;
-            select.setAttribute('aria-invalid', 'false');
-        }
-
-        // Pre-cotizar: menciona el servicio específico en la descripción si está vacía
-        if (servicioEspecifico) {
-            const descripcion = form.querySelector('textarea[name="descripcion"]');
-            if (descripcion && !descripcion.value.trim()) {
-                descripcion.value = `Servicio de interés: ${servicioEspecifico}\n\n`;
-                descripcion.setAttribute('aria-invalid', 'false');
-            }
-        }
-    };
-
-    // ==========================================================================
-    // Form Handling (Formspree)
-    // ==========================================================================
-
-    const initContactForm = () => {
-        const form = $('#contact-form');
-        if (!form) return;
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const statusContainer = form.querySelector('.form-status');
-        const honeypotField = form.querySelector(`[name="${CONFIG.contact?.honeypot_field || 'website_url'}"]`);
-        const successMessage = CONFIG.contact?.success_message || 'Gracias por contactarnos. Revisaremos tu mensaje y te responderemos pronto.';
-        const errorMessage = CONFIG.contact?.error_message || 'Hubo un error al enviar el formulario. Inténtalo de nuevo o escríbenos directamente a Instagram.';
-
-        // Remove honeypot from accessibility tree
-        if (honeypotField) {
-            honeypotField.setAttribute('tabindex', '-1');
-            honeypotField.setAttribute('autocomplete', 'off');
-            honeypotField.style.display = 'none';
-            honeypotField.setAttribute('aria-hidden', 'true');
-        }
-
-        const showMessage = (type, text) => {
-            if (!statusContainer) return;
-            
-            statusContainer.className = `form-status form-status--${type}`;
-            statusContainer.textContent = text;
-            statusContainer.hidden = false;
-            
-            statusContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        };
-
-        const hideMessage = () => {
-            if (statusContainer) {
-                statusContainer.hidden = true;
-            }
-        };
-
-        const setLoading = (loading) => {
-            if (submitBtn) {
-                submitBtn.disabled = loading;
-                submitBtn.setAttribute('aria-busy', loading);
-                submitBtn.innerHTML = loading 
-                    ? '<svg class="spinner" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 100" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="1s" from="0 12 12" to="360 12 12" repeatCount="indefinite"/></circle></svg> Enviando...'
-                    : CONFIG.contact?.submit_text || 'Enviar solicitud';
-            }
-        };
-
-        const validateField = (field) => {
-            const errorId = `${field.name}-error`;
-            let errorEl = form.querySelector(`#${errorId}`);
-            
-            if (!field.checkValidity()) {
-                field.setAttribute('aria-invalid', 'true');
-                
-                if (!errorEl) {
-                    errorEl = document.createElement('p');
-                    errorEl.id = errorId;
-                    errorEl.className = 'form-error';
-                    field.parentNode.appendChild(errorEl);
-                }
-                
-                errorEl.textContent = field.validationMessage;
-                field.setAttribute('aria-describedby', errorId);
-                return false;
-            } else {
-                field.setAttribute('aria-invalid', 'false');
-                field.removeAttribute('aria-describedby');
-                if (errorEl) {
-                    errorEl.remove();
-                }
-                return true;
-            }
-        };
-
-        // Real-time validation
-        $$('input, textarea, select', form).forEach(field => {
-            field.addEventListener('blur', () => validateField(field));
-            field.addEventListener('input', () => {
-                if (field.getAttribute('aria-invalid') === 'true') {
-                    validateField(field);
-                }
-            });
-        });
-
-        // Form submit
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            hideMessage();
-
-            // Check honeypot
-            if (honeypotField && honeypotField.value) {
-                showMessage('error', 'Spam detectado.');
-                return;
-            }
-
-            // Validate all fields
-            let isValid = true;
-            $$('input[required], textarea[required], select[required]', form).forEach(field => {
-                if (!validateField(field)) {
-                    isValid = false;
-                }
-            });
-
-            if (!isValid) {
-                const firstInvalid = form.querySelector('[aria-invalid="true"]');
-                if (firstInvalid) firstInvalid.focus();
-                return;
-            }
-
-            // Sin endpoint real no se envía nada: se informa que no está disponible
-            const endpointsEnabled = CONFIG.contactEndpointsEnabled === true && CONFIG.privacyApprovedForBuild === true;
-            const endpoint = endpointsEnabled ? (CONFIG.mainLeadsEndpoint || CONFIG.formspreeEndpoint) : '';
-            if (!endpoint) {
-                showMessage('warning', 'El envío de mensajes no está disponible temporalmente. Escríbenos por Instagram mientras lo habilitamos.');
-                return;
-            }
-
-            setLoading(true);
-            const requestController = new AbortController();
-            const requestTimeout = window.setTimeout(() => requestController.abort(), 15000);
-
-            try {
-                const formData = new FormData(form);
-
-                // The public endpoint accepts the same fields as the site's contact form.
-                if (CONFIG.mainLeadsEndpoint) {
-                    formData.set('privacy_consent', formData.get('privacy_consent') || '');
-                    formData.set('telefono', '');
-                }
-
-                // Remove honeypot from submission
-                if (CONFIG.contact?.honeypot_field) {
-                    formData.delete(CONFIG.contact.honeypot_field);
-                }
-
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    body: formData,
-                    mode: 'cors',
-                    credentials: 'omit',
-                    redirect: 'error',
-                    signal: requestController.signal,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                const contentType = response.headers.get('content-type') || '';
-                const result = contentType.includes('application/json')
-                    ? await response.json()
-                    : {};
-
-                if (response.ok && (result.ok || result.received === true)) {
-                    showMessage('success', successMessage);
-                    form.reset();
-                    
-                    // Reset validation states
-                    $$('[aria-invalid]', form).forEach(field => {
-                        field.removeAttribute('aria-invalid');
-                        const errorId = `${field.name}-error`;
-                        const errorEl = form.querySelector(`#${errorId}`);
-                        if (errorEl) errorEl.remove();
-                    });
-                } else {
-                    showMessage('error', result.error || result.message || errorMessage);
-                    
-                    // Show field errors if provided
-                    if (result.errors) {
-                        Object.entries(result.errors).forEach(([fieldName, message]) => {
-                            const field = form.querySelector(`[name="${fieldName}"]`);
-                            if (field) {
-                                field.setAttribute('aria-invalid', 'true');
-                                let errorEl = form.querySelector(`#${fieldName}-error`);
-                                if (!errorEl) {
-                                    errorEl = document.createElement('p');
-                                    errorEl.id = `${fieldName}-error`;
-                                    errorEl.className = 'form-error';
-                                    field.parentNode.appendChild(errorEl);
-                                }
-                                errorEl.textContent = message;
-                                field.setAttribute('aria-describedby', `${fieldName}-error`);
-                            }
-                        });
-                    }
-                }
-            } catch (error) {
-                console.error('Form submission error:', error);
-                
-                showMessage('error', 'No pudimos confirmar la recepción de tu solicitud. Inténtalo de nuevo más tarde o contáctanos por Instagram.');
-            } finally {
-                window.clearTimeout(requestTimeout);
-                setLoading(false);
-            }
-        });
-    };
-
-    // ==========================================================================
-    // Newsletter Form
-    // ==========================================================================
-
-    const initNewsletterForm = () => {
-        const form = $('.newsletter-form[data-formspree]');
-        if (!form) return;
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const emailInput = form.querySelector('input[type="email"]');
-        const endpoint = CONFIG.newsletterEnabled === true && CONFIG.privacyApprovedForBuild === true
-            ? CONFIG.newsletterEndpoint
-            : '';
-
-        if (!endpoint) {
-            // No hay integración real: se informa y no se simula suscripción
-            const ig = CONFIG.studio?.instagram;
-            form.innerHTML = '<p class="form-disclaimer">La suscripción al newsletter todavía no está habilitada. ' +
-                (ig
-                    ? 'Síguenos en <a href="' + ig + '" target="_blank" rel="noopener noreferrer">Instagram</a> mientras tanto.'
-                    : 'Vuelve pronto.') +
-                '</p>';
-            return;
-        }
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const email = emailInput?.value?.trim();
-            if (!email || !email.includes('@')) return;
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Suscribiendo...';
-
-            try {
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({ email })
-                });
-
-                if (response.ok) {
-                    form.innerHTML = '<p class="form-success">¡Gracias por suscribirte! Te mantendremos al día.</p>';
-                } else {
-                    throw new Error('Subscription failed');
-                }
-            } catch {
-                alert('Error al suscribir. Inténtalo de nuevo más tarde.');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Suscribirse';
-            }
-        });
-    };
-
-    // ==========================================================================
     // Gallery Lightbox
     // ==========================================================================
 
@@ -658,7 +345,7 @@
         let lightbox = null;
         let currentIndex = 0;
         const images = Array.from(galleryImages).map(img => ({
-            src: img.src,
+            src: img.closest('a')?.href || img.dataset.full || img.src,
             alt: img.alt || ''
         }));
 
@@ -772,29 +459,57 @@
     // ==========================================================================
 
     const initSmoothScroll = () => {
-        document.addEventListener('click', (e) => {
-            const link = e.target.closest('a[href^="#"]');
-            if (!link) return;
-            
-            const href = link.getAttribute('href');
-            if (href === '#') return;
-            
-            const target = document.querySelector(href);
-            if (!target) return;
-            
-            e.preventDefault();
-            
-            const headerOffset = 80;
-            const elementPosition = target.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.scrollY - headerOffset;
-            
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-            });
-            
-            target.setAttribute('tabindex', '-1');
+        // El foco se mueve al destino solo después de saltar. Se añade
+        // tabindex="-1" únicamente cuando el destino no es focusable y se
+        // retira al salir, para no dejar el DOM sembrado de tabindex.
+        const focusTarget = (target) => {
+            if (!target || typeof target.focus !== 'function') return;
+            const nativelyFocusable = target.matches(
+                'a[href], button, input, select, textarea, summary, [contenteditable="true"]'
+            );
+            const hadTabindex = target.hasAttribute('tabindex');
+            if (!nativelyFocusable && !hadTabindex) {
+                target.setAttribute('tabindex', '-1');
+                target.addEventListener('blur', () => {
+                    if (!hadTabindex) target.removeAttribute('tabindex');
+                }, { once: true });
+            }
             target.focus({ preventScroll: true });
+        };
+
+        document.addEventListener('click', (e) => {
+            // Respeta clics modificados y enlaces que ya gestiona otro script.
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+
+            const href = link.getAttribute('href');
+            if (!href || href === '#' || !href.startsWith('#')) return;
+
+            let target;
+            try {
+                target = document.getElementById(decodeURIComponent(href.slice(1)));
+            } catch {
+                return;
+            }
+            if (!target) return;
+
+            e.preventDefault();
+
+            // scrollIntoView respeta scroll-margin-top, que compensa el
+            // encabezado sticky sin repetir alturas mágicas en JavaScript.
+            target.scrollIntoView({
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                block: 'start'
+            });
+
+            // Actualiza la URL sin provocar un segundo salto nativo.
+            if (window.history?.pushState) {
+                window.history.pushState(null, '', href);
+            }
+
+            focusTarget(target);
         });
     };
 
@@ -838,9 +553,6 @@
         initHeaderScroll();
         initProjectFilters();
         initScrollAnimations();
-        initContactPrefill();
-        initContactForm();
-        initNewsletterForm();
         initGalleryLightbox();
         initSmoothScroll();
         initLazyLoading();

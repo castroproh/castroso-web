@@ -3453,17 +3453,237 @@ textarea.form-input { resize: vertical; min-height: 140px; }
 }
 
 /* --------------------------------------------------------------------------
-   Impresión básica
+   21. Portafolio real — raster/vector, bleed/contain, galerías y video
    -------------------------------------------------------------------------- */
 
-@media print {
-    .site-header,
-    .topbar,
-    .ticker,
-    .footer-marquee,
-    .newsletter-form,
-    .lightbox,
-    .skip-link { display: none !important; }
+/* Tarjetas: la obra ocupa la zona de imagen; contain respira, bleed recorta. */
+.project-card-media picture { display: contents; }
 
-    body { background: #fff; color: #000; }
+.project-card--raster .project-card-media {
+    aspect-ratio: 1 / 1;
+}
+
+.project-card--raster.project-card--contain .project-card-media {
+    padding: clamp(0.8rem, 1.8vw, 1.4rem);
+}
+
+.project-card--raster.project-card--bleed .project-card-media {
+    padding: 0;
+}
+
+.project-card--raster .project-card-media img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+}
+
+.project-card--raster.project-card--bleed .project-card-media img {
+    object-fit: cover;
+}
+
+.project-card--raster .project-card-index,
+.project-card--raster .project-card-tag {
+    z-index: 1;
+}
+
+/* Portada del detalle: contain respeta la pieza; bleed la lleva al borde. */
+.project-cover-picture { display: contents; }
+
+.project-cover--contain {
+    padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.project-cover--bleed {
+    padding: 0;
+}
+
+.project-cover--contain .project-cover-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.project-cover--bleed .project-cover-image {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+}
+
+.project-cover--portrait {
+    aspect-ratio: 9 / 16;
+    max-width: min(100%, 440px);
+    max-height: 820px;
+    margin-inline: auto;
+    border-inline: 1px solid var(--line);
+}
+
+.project-cover--vector .project-cover-image {
+    image-rendering: auto;
+}
+
+/* Galería: retícula según el tipo de piezas. */
+.project-gallery {
+    align-items: start;
+}
+
+.project-gallery--mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-gallery--cutouts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-gallery--stories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gallery-item--span-full {
+    grid-column: 1 / -1;
+}
+
+.gallery-link picture { display: contents; }
+
+.gallery-item--portrait .gallery-link { aspect-ratio: 9 / 16; }
+.gallery-item--landscape .gallery-link { aspect-ratio: 16 / 10; }
+.gallery-item--square .gallery-link { aspect-ratio: 1 / 1; }
+.gallery-item--standard .gallery-link { aspect-ratio: 4 / 3; }
+
+.gallery-item--contain .gallery-link {
+    padding: clamp(1rem, 2.5vw, 2.2rem);
+}
+
+.gallery-item--contain .gallery-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.gallery-item--bleed .gallery-link {
+    padding: 0;
+    background: var(--ink-2);
+}
+
+.gallery-item--bleed .gallery-image {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+}
+
+/* Video del proyecto. */
+.case-video {
+    margin: 0 0 clamp(1.6rem, 3vw, 2.6rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--ink-2);
+    overflow: hidden;
+    text-align: center;
+}
+
+.case-video video {
+    display: block;
+    width: min(100%, 720px);
+    height: auto;
+    max-height: 70vh;
+    margin-inline: auto;
+    background: #000;
+}
+
+.case-video figcaption {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--text-dim);
+}
+
+/* Entregables del caso. */
+.case-deliverables {
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+}
+
+.deliverables-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.8rem 2rem;
+    margin-top: 1.2rem;
+    list-style: none;
+}
+
+.deliverables-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-soft);
+}
+
+.deliverables-list li::before {
+    content: "↳";
+    position: absolute;
+    left: 0;
+    color: var(--accent, var(--azul));
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+@media (max-width: 1100px) {
+    .project-gallery--stories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-gallery--cutouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .project-gallery--mosaic,
+    .project-gallery--cutouts,
+    .project-gallery--stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-item--span-full { grid-column: 1 / -1; }
+    .project-cover--portrait { max-width: min(100%, 360px); }
+}
+
+@media (max-width: 560px) {
+    .project-gallery--mosaic,
+    .project-gallery--cutouts { grid-template-columns: 1fr; }
+    .project-gallery--stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-item--landscape { grid-column: 1 / -1; }
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints solicitados: 360, 390, 430 y 1440 px
+   Ajustes mínimos de composición, sin cambios de diseño estructural.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 430px) {
+    .site-title { font-size: calc(1.5rem + 0.5vw); }
+    .project-title { font-size: calc(1.2rem + 0.5vw); }
+    .service-item-head h3 { font-size: 1rem; }
+    .gallery-item--span-half { grid-column: auto; }
+}
+
+@media (max-width: 390px) {
+    .skip-link { bottom: 1rem; }
+    .project-category { font-size: 0.85rem; }
+    .service-code { font-size: 0.75rem; }
+}
+
+@media (max-width: 360px) {
+    .site-title { font-size: calc(1.3rem + 0.3vw); }
+    .project-title { font-size: calc(1.1rem + 0.3vw); }
+    h2 { font-size: 1.2rem; }
+    h3 { font-size: 1rem; }
+}
+
+@media (min-width: 1440px) {
+    .container { max-width: 1380px; }
+    .site-stats { font-size: 0.9rem; }
+    .project-gallery--mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .service-item { padding: 1.5rem; }
 }

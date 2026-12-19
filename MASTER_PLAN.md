@@ -1,8 +1,10 @@
 # MASTER PLAN — CASTROSO.JPG
 
 **Sitio:** CASTROSO.JPG — Estudio creativo independiente
-**Rama:** `diseno/evolucion-editorial-2026`
+**Rama:** `integracion/portafolio-castroso-2026-11-23`
 **Estado:** Sitio técnicamente completo y verificado. Bloqueado para publicación comercial por falta de datos reales del estudio.
+
+> **Nota de actualización (26/11/2026).** Este plan conserva cifras históricas (10 HTML, 2 proyectos). El estado verificado actual es 15 HTML, 7 proyectos, 397 archivos y 14.2 MB; la portada muestra 4 destacados y la galería suma 50 piezas. La publicación sigue bloqueada por privacidad y autorizaciones. Ver `docs/ecosistema/README.md`.
 
 ---
 
@@ -12,19 +14,19 @@
 
 | Área | Detalle | Verificación |
 |------|---------|--------------|
-| Generador | `scripts/build.mjs` genera 10 HTML (8 generales + 2 proyectos) | `npm run build` ✅ |
+| Generador | `scripts/build.mjs` genera 15 HTML (8 generales + 7 proyectos) | `npm run build` ✅ |
 | QA | `scripts/check-site.mjs` valida rutas, sitemap, robots, referencias locales | `npm run check` ✅ (454 referencias válidas) |
 | Sintaxis | Todos los `.mjs` y `.js` pasan `node --check` | ✅ |
 | Navegación | Menú responsive: JS completo (toggle, Escape, foco, trap Tab, cierre al navegar, resize >768px). CSS para `.nav-toggle`, `.nav-list`, `.nav-list--open` presente en `main.css` (media query max-width: 860px, animación hamburguesa con `aria-expanded="true"`). Verificado en Chromium 375px y 768px. | Verificado en auditoría |
-| Proyectos | 2 proyectos publicados como vectores, sin placeholders | `data/projects.json` ✅ |
-| Servicios | 3 disciplinas, 17 servicios con descripciones completas | `data/services.json` ✅ |
-| Formularios | Contacto + newsletter con validación, honeypot, estado honesto sin endpoint | `main.js` ✅ |
+| Proyectos | 7 proyectos publicados, sin placeholders | `data/projects.json` ✅ |
+| Servicios | 4 disciplinas, 13 servicios con descripciones completas | `data/services.json` ✅ |
+| Formularios | Sitio 100 % estático sin formularios ni newsletter. Contacto solo vía Instagram. | `build.mjs`, `check-integration-contract.mjs` ✅ |
 | SEO | Canonical, OG, JSON-LD, sitemap, robots, manifest | `build.mjs` ✅ |
 | Despliegue | GitHub Actions → GitHub Pages (Node 22, `npm ci`, `npm run build`) | `.github/workflows/deploy.yml` ✅ |
-| Retratos | Procesados en avif/webp/jpg, sin metadatos | `public/assets/images/equipo/` ✅ |
+| Retratos | Retirados del sitio y del build por decisión del propietario (F01/F02). No hay retratos en `public/assets/images/equipo/`. | `data/site.json` (sin photo) ✅ |
 | Favicons | PNG 16/32/48/192/512 + SVG + apple-touch | `public/assets/icons/` ✅ |
 | CSS | ~3.300 líneas, auditado clase por clase contra HTML generado | `public/assets/css/main.css` ✅ |
-| JS | ~820 líneas, interacciones completas | `public/assets/js/main.js` ✅ |
+| JS | 564 líneas, interacciones completas | `public/assets/js/main.js` ✅ |
 
 ### ¿Qué falta (bloqueos P1 — requieren datos reales del estudio)
 
@@ -43,7 +45,7 @@
 
 ### Estado git (actualizado tras P0-T1)
 
-- Rama: `diseno/evolucion-editorial-2026`
+- Rama: `integracion/portafolio-castroso-2026-11-23`
 - Sincronizada con `origin/diseno/evolucion-editorial-2026`
 - Último commit: `4b0075e` (fix: Node LTS en GitHub Actions)
 - Cambios no comiteados: ninguno (working tree limpio)

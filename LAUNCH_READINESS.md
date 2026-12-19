@@ -7,6 +7,8 @@
 **Estado:** build ✅, check ✅, contrato de integración ✅, exportación estática para Pages ✅, QA real con Chromium completada ✅. **Publicación NO realizada.** Producción bloqueada por privacidad, contacto, dominio y autorizaciones humanas.  
 **Publicación:** no realizada. No se activó GitHub Pages, no se hizo push/merge y no se configuró ningún endpoint.
 
+> **Nota de actualización (26/11/2026).** Las cifras de este documento son la revisión histórica del 23/11. El build verificado actual es de **15 HTML, 12 URLs, 7 proyectos, 50 piezas de galería, 58 medios, 397 archivos y 14.2 MB**. Se mantienen los 10 marcadores `[PENDIENTE]` y la publicación sigue bloqueada. Estado actual: `docs/ecosistema/README.md`.
+
 ---
 
 ## 1. Estado real del artefacto
