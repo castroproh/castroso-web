@@ -580,3 +580,350 @@
     color: var(--paper);
     opacity: 1;
 }
+
+
+/* ==========================================================================
+   CASTROSO.JPG — Ajuste de portada / hero editorial
+   Reequilibra jerarquía, escala y prueba visual con proyectos reales.
+   ========================================================================== */
+
+.hero--home {
+    min-height: clamp(650px, calc(100svh - var(--header-h) - var(--topbar-h)), 820px);
+    padding-block: clamp(2.6rem, 4.8vw, 4.2rem) 0;
+}
+
+.hero--home .hero-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: clamp(2rem, 4vw, 4.25rem);
+    align-items: center;
+}
+
+.hero--home .hero-copy {
+    min-width: 0;
+    max-width: 680px;
+}
+
+.hero--home .hero-kicker {
+    margin-bottom: clamp(1rem, 1.8vw, 1.6rem);
+}
+
+.hero--home .hero-title {
+    max-width: none;
+    margin-bottom: clamp(1.1rem, 2vw, 1.65rem);
+    font-size: clamp(3.35rem, 5.25vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+}
+
+.hero--home .hero-line--accent {
+    margin-top: 0.06em;
+    font-size: 0.78em;
+    line-height: 1.04;
+    white-space: nowrap;
+}
+
+.hero--home .hero-lead {
+    max-width: 34em;
+    margin-bottom: clamp(1.35rem, 2.4vw, 2rem);
+    font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+    line-height: 1.7;
+}
+
+.hero--home .hero-actions {
+    gap: 0.85rem 1.15rem;
+    margin-bottom: clamp(1.5rem, 2.5vw, 2.1rem);
+}
+
+.hero--home .hero-actions .btn-lg {
+    padding: 1rem 1.35rem;
+}
+
+.hero--home .hero-disciplines {
+    gap: 0.55rem 1.15rem;
+    padding-top: 0.95rem;
+}
+
+.hero--home .hero-disciplines li {
+    font-size: 0.78rem;
+}
+
+/* Panel de proyectos: el lado visual ahora muestra trabajo real, no tarjetas
+   tipográficas inventadas para representar personas o servicios. */
+.hero-showcase {
+    position: relative;
+    min-width: 0;
+    padding: clamp(0.9rem, 1.55vw, 1.3rem);
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--ink-1);
+    border: 1px solid var(--line);
+}
+
+.hero-showcase::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(242, 240, 234, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 240, 234, 0.035) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.65;
+}
+
+.hero-showcase-head,
+.hero-showcase-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.hero-showcase-head {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: start;
+    gap: clamp(0.8rem, 1.55vw, 1.3rem);
+    padding-block: clamp(1.1rem, 2vw, 1.7rem) clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.hero-work {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid rgba(242, 240, 234, 0.25);
+    box-shadow: 6px 6px 0 var(--project-accent, var(--azul));
+    transition: transform var(--base), box-shadow var(--base);
+}
+
+.hero-work--main {
+    transform: rotate(-1deg);
+}
+
+.hero-work--offset {
+    margin-top: 2.1rem;
+    transform: rotate(1.35deg);
+    box-shadow: 6px 6px 0 var(--rojo);
+}
+
+.hero-work:hover {
+    color: var(--ink);
+    transform: translateY(-4px) rotate(0);
+    box-shadow: 9px 10px 0 var(--project-accent, var(--azul));
+}
+
+.hero-work-media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    padding: clamp(0.75rem, 1.45vw, 1.2rem);
+    overflow: hidden;
+    background: var(--paper);
+}
+
+.hero-work--offset .hero-work-media {
+    background: #DCE6EF;
+}
+
+.hero-work-media img {
+    width: 100%;
+    height: 100%;
+    max-height: 290px;
+    object-fit: contain;
+}
+
+.hero-work-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-height: 78px;
+    justify-content: center;
+    padding: 0.75rem 0.9rem 0.85rem;
+    border-top: 1px solid rgba(8, 9, 11, 0.22);
+}
+
+.hero-work-category {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(8, 9, 11, 0.62);
+}
+
+.hero-work-caption strong {
+    font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.hero-work-arrow {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.hero-showcase-foot {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+}
+
+.hero-showcase-foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--paper);
+    white-space: nowrap;
+}
+
+.hero-showcase-foot a:hover {
+    color: var(--azul);
+}
+
+@media (max-width: 1024px) {
+    .hero--home .hero-grid {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 1.8rem;
+    }
+
+    .hero--home .hero-title {
+        font-size: clamp(3.15rem, 5.05vw, 4.5rem);
+    }
+
+    .hero-work-caption {
+        min-height: 68px;
+        padding-inline: 0.7rem;
+    }
+}
+
+@media (max-width: 860px) {
+    .hero--home {
+        min-height: 0;
+        padding-top: clamp(2.4rem, 7vw, 3.6rem);
+    }
+
+    .hero--home .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.2rem;
+    }
+
+    .hero--home .hero-copy {
+        max-width: 720px;
+    }
+
+    .hero--home .hero-title {
+        font-size: clamp(3.5rem, 9vw, 5rem);
+    }
+
+    .hero-showcase {
+        width: 100%;
+        max-width: 720px;
+        margin-inline: auto;
+    }
+
+    .hero-showcase-grid {
+        gap: 1.2rem;
+    }
+
+    .hero-work--offset {
+        margin-top: 1.4rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero--home .hero-title {
+        font-size: clamp(3rem, 11vw, 4.15rem);
+    }
+
+    .hero--home .hero-line--accent {
+        font-size: 0.8em;
+        white-space: normal;
+    }
+
+    .hero-showcase {
+        padding: 0.8rem;
+    }
+
+    .hero-showcase-head,
+    .hero-showcase-foot {
+        font-size: 0.54rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero-showcase-grid {
+        gap: 0.75rem;
+        padding-block: 1rem 1.2rem;
+    }
+
+    .hero-work--main {
+        box-shadow: 4px 4px 0 var(--project-accent, var(--azul));
+    }
+
+    .hero-work--offset {
+        margin-top: 1rem;
+        box-shadow: 4px 4px 0 var(--rojo);
+    }
+
+    .hero-work-media {
+        padding: 0.65rem;
+    }
+
+    .hero-work-caption {
+        min-height: 60px;
+        padding: 0.55rem 0.6rem;
+    }
+
+    .hero-work-category {
+        font-size: 0.48rem;
+    }
+
+    .hero-work-caption strong {
+        font-size: 0.9rem;
+    }
+
+    .hero-work-arrow {
+        width: 1.55rem;
+        height: 1.55rem;
+        top: 0.5rem;
+        right: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .hero--home .hero-actions .btn {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-work,
+    .hero-work--main,
+    .hero-work--offset {
+        transition: none;
+        transform: none;
+    }
+}
