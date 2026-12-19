@@ -1,0 +1,582 @@
+/* ==========================================================================
+   CASTROSO.JPG — FASE 03 · Capa de estabilización visual
+   --------------------------------------------------------------------------
+   Completa los componentes tipográficos y las variantes de retícula que
+   llegaron con el rediseño, sin sustituir la hoja editorial original.
+   Solo usa los tokens, familias y recursos locales ya verificados.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01. Anclas, foco y movimiento
+   -------------------------------------------------------------------------- */
+
+/* El encabezado es sticky: cualquier destino con id queda libre debajo. */
+:where([id]) {
+    scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+.section--paper :focus-visible,
+.cta-section :focus-visible {
+    outline-color: var(--ink);
+}
+
+.site-footer :focus-visible {
+    outline-color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   02. Textura de fotocopia en secciones de papel
+   -------------------------------------------------------------------------- */
+
+.section--paper {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Borde rasgado superior: papel sobre la sección oscura anterior. */
+.section--paper::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: -9px;
+    height: 10px;
+    background: var(--paper);
+    clip-path: polygon(
+        0 100%, 2% 38%, 4% 74%, 7% 22%, 10% 66%, 13% 30%, 16% 80%,
+        19% 34%, 22% 70%, 25% 18%, 28% 62%, 31% 28%, 34% 76%, 37% 36%,
+        40% 68%, 43% 20%, 46% 72%, 49% 32%, 52% 78%, 55% 26%, 58% 64%,
+        61% 34%, 64% 74%, 67% 22%, 70% 68%, 73% 30%, 76% 76%, 79% 36%,
+        82% 66%, 85% 24%, 88% 72%, 91% 32%, 94% 70%, 97% 26%, 100% 62%,
+        100% 100%
+    );
+    pointer-events: none;
+}
+
+/* Grano sutil, sin recursos externos. */
+.section--paper::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxODAnIGhlaWdodD0nMTgwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjg2JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAuNTUgMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCUyM24pJy8+PC9zdmc+");
+    background-size: 180px 180px;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+}
+
+.section--paper > .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   03. Hero: retratos tipográficos (sin fotografías de personas)
+   -------------------------------------------------------------------------- */
+
+.hero-portraits {
+    align-items: stretch;
+    gap: clamp(0.8rem, 1.4vw, 1.2rem);
+}
+
+.hero-portrait {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-height: clamp(150px, 17vw, 235px);
+    padding: clamp(0.9rem, 1.4vw, 1.25rem);
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--azul);
+    transform: rotate(-1.2deg);
+}
+
+.hero-portrait::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(8, 9, 11, 0.55) 1px, transparent 1.2px);
+    background-size: 9px 9px;
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.hero-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: var(--azul);
+}
+
+.hero-portrait--secondary {
+    margin-top: clamp(1rem, 3vw, 2.4rem);
+    box-shadow: 7px 7px 0 var(--rojo);
+    transform: rotate(1.4deg);
+}
+
+.hero-portrait--secondary::after {
+    background: var(--rojo);
+}
+
+.hero-portrait-name {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.1vw, 3.3rem);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+
+.hero-portrait-roles {
+    position: relative;
+    z-index: 1;
+    max-width: 20ch;
+    font-family: var(--font-mono);
+    font-size: clamp(0.52rem, 0.62vw, 0.68rem);
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+/* Desregistro de color del titular: guiño de impresión mal calzada. */
+.hero-line--accent {
+    text-shadow: 4px 4px 0 var(--rojo);
+}
+
+@media (max-width: 860px) {
+    .hero-portrait {
+        min-height: 135px;
+        box-shadow: 5px 5px 0 var(--azul);
+    }
+
+    .hero-portrait--secondary {
+        box-shadow: 5px 5px 0 var(--rojo);
+    }
+
+    .hero-portrait-name {
+        font-size: clamp(1.45rem, 5.4vw, 2.2rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-portraits {
+        gap: 0.55rem;
+    }
+
+    .hero-portrait {
+        min-height: 120px;
+        padding: 0.7rem;
+        box-shadow: 4px 4px 0 var(--azul);
+    }
+
+    .hero-portrait--secondary {
+        box-shadow: 4px 4px 0 var(--rojo);
+    }
+
+    .hero-portrait-roles {
+        font-size: 0.5rem;
+    }
+
+    .hero-line--accent {
+        text-shadow: 2px 2px 0 var(--rojo);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   04. Home: teaser de estudio, número y placas de nombres
+   -------------------------------------------------------------------------- */
+
+.studio-teaser-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+}
+
+.studio-teaser-type {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(190px, 24vw, 330px);
+    overflow: hidden;
+}
+
+.studio-teaser-type::before {
+    content: "";
+    position: absolute;
+    inset: 12% 8%;
+    background-image: radial-gradient(var(--rojo) 2px, transparent 2.5px);
+    background-size: 14px 14px;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.big-num {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 20vw, 18rem);
+    font-weight: 700;
+    line-height: 0.72;
+    letter-spacing: -0.07em;
+    color: transparent;
+    -webkit-text-stroke: 3px var(--ink);
+}
+
+.name-plates {
+    display: grid;
+    gap: 0.8rem;
+    margin-block: 1rem 1.4rem;
+}
+
+.name-plate {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.1rem 0.9rem;
+    align-items: baseline;
+    padding: 0.85rem 1rem;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--accent, var(--azul));
+}
+
+.name-plate-index {
+    grid-row: 1 / span 2;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+}
+
+.name-plate strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+}
+
+.name-plate > span:last-child {
+    grid-column: 2;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+    .studio-teaser-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-teaser-type {
+        min-height: 160px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   05. Estudio: díptico tipográfico y perfiles
+   -------------------------------------------------------------------------- */
+
+.studio-diptych {
+    padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.studio-diptych h2 {
+    margin-block: 0.8rem 2rem;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+.diptych-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.diptych-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+    padding-top: 1.2rem;
+    border-top: 3px solid var(--ink);
+}
+
+.diptych-initiale {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 10vw, 9rem);
+    font-weight: 700;
+    line-height: 0.72;
+    color: transparent;
+    -webkit-text-stroke: 3px var(--ink);
+}
+
+.diptych-details h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.diptych-details p {
+    max-width: 36ch;
+    margin-block: 0.5rem 0.9rem;
+    color: var(--ink-soft);
+}
+
+.diptych-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.diptych-roles li {
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--line-ink-strong);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.team-profile-initiales {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(220px, 30vw, 380px);
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--line);
+}
+
+.team-profile-initiales::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(242, 240, 234, 0.18) 1px, transparent 1.2px);
+    background-size: 12px 12px;
+    opacity: 0.55;
+}
+
+.team-profile-initiales .initiale {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 12vw, 11rem);
+    font-weight: 700;
+    line-height: 0.8;
+    text-transform: uppercase;
+}
+
+.team-profile-initiales .initiale:first-child {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--paper);
+}
+
+.team-profile-initiales .initiale:last-child {
+    margin-left: -0.12em;
+    color: var(--rojo);
+}
+
+@media (max-width: 760px) {
+    .diptych-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .diptych-initiale {
+        font-size: clamp(4rem, 18vw, 6rem);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   06. Archivo y fichas: variantes de retícula que faltaban
+   -------------------------------------------------------------------------- */
+
+.project-card--layout-mosaic .project-card-media {
+    aspect-ratio: 1 / 1;
+}
+
+.project-card--layout-stories .project-card-media {
+    aspect-ratio: 9 / 16;
+}
+
+.project-card--layout-cutouts .project-card-media {
+    background: var(--paper);
+}
+
+.project-card--layout-cutouts .project-card-tag {
+    color: var(--ink);
+    border-color: var(--line-ink-strong);
+}
+
+.project-card--layout-cutouts .project-card-index {
+    color: var(--ink-soft);
+}
+
+.project-card-image {
+    display: block;
+}
+
+.gallery-item--span-half {
+    grid-column: span 2;
+}
+
+.project-cover--landscape {
+    aspect-ratio: 16 / 9;
+}
+
+.project-cover--raster .project-cover-image {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+}
+
+.project-cover--vector .project-cover-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.project-detail--vector .project-cover {
+    background: var(--paper);
+}
+
+.project-nav-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.project-nav-label.next {
+    text-align: right;
+}
+
+@media (max-width: 760px) {
+    .gallery-item--span-half {
+        grid-column: 1 / -1;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   07. Contacto sin formularios
+   -------------------------------------------------------------------------- */
+
+.footer-note {
+    max-width: 32ch;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    line-height: 1.65;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+}
+
+.contact-start {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 3px solid var(--paper);
+}
+
+.contact-start h2 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.contact-start > p {
+    max-width: 42ch;
+    color: var(--text-soft);
+}
+
+.contact-steps {
+    display: grid;
+    gap: 0.9rem;
+    counter-reset: contact-step;
+}
+
+.contact-steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+}
+
+.contact-steps li::before {
+    counter-increment: contact-step;
+    content: "0" counter(contact-step);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.6;
+    color: var(--azul);
+}
+
+.contact-steps strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.contact-steps span {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+}
+
+/* --------------------------------------------------------------------------
+   08. Movimiento reducido
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-portrait,
+    .hero-portrait--secondary {
+        transform: none;
+    }
+
+    .hero-line--accent {
+        text-shadow: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Corrección de contraste en la sección CTA azul
+   -------------------------------------------------------------------------- */
+
+.cta-section .cta-copy .eyebrow,
+.cta-section .cta-meta .mono {
+    color: var(--paper);
+    opacity: 1;
+}
