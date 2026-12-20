@@ -96,6 +96,18 @@ jobs:
             exit 1
           fi
 
+      - name: Verify build commit
+        run: |
+          node -e "
+            const fs = require('fs');
+            const info = JSON.parse(fs.readFileSync('dist/build-info.json', 'utf8'));
+            if (info.commit !== process.env.GITHUB_SHA) {
+              console.error('build-info.json no corresponde al SHA del workflow');
+              process.exit(1);
+            }
+            console.log('Build commit verificado:', info.commit);
+          "
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -120,3 +132,21 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify deployed commit
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 20 "${PAGE_URL%/}/build-info.json?verify=${EXPECTED_SHA}" -o /tmp/build-info.json; then
+              if node -e "const fs=require('fs'); const info=JSON.parse(fs.readFileSync('/tmp/build-info.json','utf8')); process.exit(info.commit === process.env.EXPECTED_SHA ? 0 : 1);"; then
+                echo "SHA desplegado verificado: ${EXPECTED_SHA}"
+                exit 0
+              fi
+            fi
+            echo "Esperando actualización de GitHub Pages (intento ${attempt}/12)..."
+            sleep 10
+          done
+          echo "::error::El SHA desplegado no coincide con ${EXPECTED_SHA}"
+          exit 1

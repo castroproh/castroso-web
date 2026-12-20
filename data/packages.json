@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "release": "CASTROSO 1.0",
+  "price_confirmed": false,
+  "status_note": "Tarifas de lanzamiento propuestas, no confirmadas. Cada proyecto requiere conversación y cotización escrita antes de comenzar. Los paquetes mensuales incluyen diseño y edición; no incluyen administración de cuentas ni publicación automática.",
+  "packages": [
+    {
+      "id": "inicial",
+      "name": "Inicial",
+      "subtitle": "Presencia Básica",
+      "price": 1200,
+      "currency": "MXN",
+      "billing": "mes",
+      "price_label": "$1,200 MXN/mes",
+      "price_confirmed": false,
+      "purpose": "Para negocios o emprendimientos que necesitan una presencia digital simple y profesional: una página informativa que explique qué hacen, cómo contactarlos y qué servicios ofrecen.",
+      "deliverables": [
+        "Página web informativa (inicio, servicios, contacto)",
+        "Diseño responsive (móvil y escritorio)",
+        "Integración de contacto por Instagram",
+        "Optimización básica de SEO (título, descripción, canonical)",
+        "Archivos finales listos para publicar"
+      ],
+      "limits": [
+        "Hasta 5 secciones o páginas",
+        "Sin formulario de captación de datos",
+        "Sin e-commerce ni pasarela de pagos",
+        "Sin área de clientes ni inicio de sesión"
+      ],
+      "revisions": "Una ronda de revisiones incluida.",
+      "exclusions": [
+        "Administración de cuentas o redes sociales",
+        "Publicación automática en redes",
+        "Piezas de contenido adicionales fuera de lo listado",
+        "Revisiones o alcances extra, cotizados por separado"
+      ]
+    },
+    {
+      "id": "profesional",
+      "name": "Profesional",
+      "subtitle": "Presencia con Identidad",
+      "price": 2400,
+      "currency": "MXN",
+      "billing": "mes",
+      "price_label": "$2,400 MXN/mes",
+      "price_confirmed": false,
+      "purpose": "Para negocios que necesitan más que una página: una identidad visual coherente aplicada a su presencia digital y contenido digital para redes sociales.",
+      "deliverables": [
+        "Identidad visual básica (logotipo, paleta, tipografía y aplicaciones base)",
+        "Página web con identidad aplicada (inicio, servicios, portafolio, contacto)",
+        "Hasta 3 piezas de contenido digital para redes sociales (reels, publicaciones o miniaturas)",
+        "Catálogo digital simple de productos o servicios",
+        "Optimización SEO y archivos finales"
+      ],
+      "limits": [
+        "Hasta 8 secciones o páginas",
+        "Hasta 3 piezas de contenido digital",
+        "Sin formulario de captación de datos",
+        "Sin e-commerce ni pasarela de pagos",
+        "Sin área de clientes ni inicio de sesión"
+      ],
+      "revisions": "Dos rondas de revisiones incluidas.",
+      "exclusions": [
+        "Administración de cuentas o redes sociales",
+        "Publicación automática en redes",
+        "Piezas de contenido adicionales fuera de las 3 incluidas",
+        "Revisiones o alcances extra, cotizados por separado"
+      ]
+    },
+    {
+      "id": "integral",
+      "name": "Integral",
+      "subtitle": "Presencia Completa",
+      "price": 4500,
+      "currency": "MXN",
+      "billing": "mes",
+      "price_label": "$4,500 MXN/mes",
+      "price_confirmed": false,
+      "purpose": "Para negocios que necesitan una solución digital completa: identidad visual, página web con portafolio, contenido digital coordinado y catálogo bajo una misma dirección creativa.",
+      "deliverables": [
+        "Identidad visual completa (manual de identidad y aplicaciones: papelería, redes, web)",
+        "Página web completa (inicio, servicios, portafolio, estudio/sobre mí, contacto)",
+        "Hasta 6 piezas de contenido digital para redes sociales",
+        "Catálogo digital con varios productos o servicios",
+        "Presentación digital para ventas o propuestas",
+        "Optimización SEO, archivos finales y guía de uso"
+      ],
+      "limits": [
+        "Hasta 12 secciones o páginas",
+        "Hasta 6 piezas de contenido digital",
+        "Sin formulario de captación de datos",
+        "Sin e-commerce ni pasarela de pagos",
+        "Sin área de clientes ni inicio de sesión"
+      ],
+      "revisions": "Tres rondas de revisiones incluidas.",
+      "exclusions": [
+        "Administración de cuentas o redes sociales",
+        "Publicación automática en redes",
+        "Piezas de contenido adicionales fuera de las 6 incluidas",
+        "Revisiones o alcances extra, cotizados por separado"
+      ]
+    }
+  ]
+}

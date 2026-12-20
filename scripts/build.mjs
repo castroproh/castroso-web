@@ -157,6 +157,7 @@ function pad(num) {
 const siteConfig = readJSON('site.json');
 const projectsData = readJSON('projects.json');
 const servicesData = readJSON('services.json');
+const packagesData = readJSON('packages.json');
 
 function isNonEmptyString(value) {
     return typeof value === 'string' && value.trim().length > 0;
@@ -282,16 +283,67 @@ function validateData() {
         }
     }
 
+    const expectedCategories = ['Desarrollo web', 'Diseño gráfico', 'Contenido digital', 'Soluciones digitales para negocios'];
+    const categoryNames = (servicesData.categories || []).map(category => category.name);
+    if (categoryNames.length !== expectedCategories.length) {
+        errors.push(`services.json: se esperaban ${expectedCategories.length} categorías; hay ${categoryNames.length}`);
+    }
+    for (const expected of expectedCategories) {
+        if (!categoryNames.includes(expected)) errors.push(`services.json: falta la categoría aprobada '${expected}'`);
+    }
+
     let serviceCount = 0;
     for (const cat of servicesData.categories || []) {
-        for (const svc of cat.services || []) {
+        if (!cat.id || !cat.name || !cat.description) {
+            errors.push(`services.json: categoría '${cat.id || 'sin-id'}' incompleta`);
+        }
+        const activeServices = (cat.services || []).filter(svc => svc.active !== false);
+        if (activeServices.length === 0) {
+            errors.push(`services.json: categoría '${cat.id || 'sin-id'}' no tiene servicios activos`);
+        }
+        for (const svc of activeServices) {
             serviceCount++;
             if (!svc.id || !svc.name || !svc.description) {
                 errors.push(`services.json: servicio '${svc.id || 'sin-id'}' le falta nombre o descripción`);
             }
+            if (!Array.isArray(svc.includes) || svc.includes.length === 0) {
+                errors.push(`services.json: servicio '${svc.id || 'sin-id'}' no declara qué incluye`);
+            }
+            if (!isNonEmptyString(svc.cta_text)) {
+                errors.push(`services.json: servicio '${svc.id || 'sin-id'}' no tiene CTA`);
+            }
+            if (svc.price_confirmed !== false) {
+                errors.push(`services.json: servicio '${svc.id || 'sin-id'}' debe mantener price_confirmed: false`);
+            }
         }
     }
-    if (serviceCount === 0) errors.push('services.json: no hay servicios definidos');
+    if (serviceCount !== 13) errors.push(`services.json: se esperaban 13 servicios activos; hay ${serviceCount}`);
+
+    if (packagesData.price_confirmed !== false) {
+        errors.push('packages.json: price_confirmed debe permanecer en false');
+    }
+    const expectedPackagePrices = { inicial: 1200, profesional: 2400, integral: 4500 };
+    const packages = Array.isArray(packagesData.packages) ? packagesData.packages : [];
+    if (packages.length !== 3) errors.push(`packages.json: se esperaban 3 paquetes; hay ${packages.length}`);
+    if (!isNonEmptyString(packagesData.status_note)) errors.push('packages.json: falta status_note');
+    for (const [id, price] of Object.entries(expectedPackagePrices)) {
+        const pack = packages.find(item => item.id === id);
+        if (!pack) {
+            errors.push(`packages.json: falta el paquete '${id}'`);
+            continue;
+        }
+        if (pack.price !== price || pack.price_confirmed !== false) {
+            errors.push(`packages.json: '${id}' debe declarar ${price} MXN/mes con price_confirmed: false`);
+        }
+        for (const field of ['name', 'subtitle', 'price_label', 'purpose', 'revisions']) {
+            if (!isNonEmptyString(pack[field])) errors.push(`packages.json: '${id}' no declara ${field}`);
+        }
+        for (const field of ['deliverables', 'limits', 'exclusions']) {
+            if (!Array.isArray(pack[field]) || pack[field].length === 0) {
+                errors.push(`packages.json: '${id}' no declara ${field}`);
+            }
+        }
+    }
 
     if (warnings.length > 0) {
         console.log('\n⚠ Validación de datos:');
@@ -535,7 +587,7 @@ function buildFooter() {
                     <li><a href="${asset('/servicios/#desarrollo-web')}">Desarrollo web</a></li>
                     <li><a href="${asset('/servicios/#diseno-grafico')}">Diseño gráfico</a></li>
                     <li><a href="${asset('/servicios/#contenido-digital')}">Contenido digital</a></li>
-                    <li><a href="${asset('/servicios/#soluciones-digitales')}">Soluciones digitales</a></li>
+                    <li><a href="${asset('/servicios/#soluciones-digitales')}">Soluciones digitales para negocios</a></li>
                 </ul>
             </nav>
             <div class="footer-contact">
@@ -1078,7 +1130,7 @@ function buildHomePage() {
         ...category,
         activeServices: (category.services || []).filter(service => service.active !== false)
     }));
-    const tickerItems = ['Desarrollo web', 'Frontend', 'Vue 3', 'TypeScript', 'Python', 'Diseño gráfico', 'Contenido digital', 'Soluciones digitales'];
+    const tickerItems = ['Desarrollo web', 'Frontend', 'Vue 3', 'TypeScript', 'Python', 'Diseño gráfico', 'Contenido digital', 'Soluciones digitales para negocios'];
     const ticker = [...tickerItems, ...tickerItems].map(item => `<span>${e(item)}</span><i aria-hidden="true"></i>`).join('');
     const totalServices = categories.reduce((total, category) => total + countServices(category), 0);
 
@@ -1565,9 +1617,6 @@ function buildServicesList() {
                             <ul>${(service.includes || []).map(item => `<li>${e(item)}</li>`).join('')}</ul>
                         </details>
                         ${service.examples && service.examples.length > 0 ? `<p class="service-examples"><span>Ejemplo</span> ${service.examples.map(e).join(' · ')}</p>` : ''}
-                        <div class="service-price-launch">
-                            <p>Tarifas de lanzamiento propuestas:<br/>- Inicial: 1,200 MXN/mes<br/>- Profesional: 2,400 MXN/mes<br/>- Integral: 4,500 MXN/mes<br/>Los paquetes incluyen diseño y edición, NO incluyen publicar ni administrar cuentas.<br/>Cada proyecto requiere cotización escrita antes de comenzar.</p>
-                        </div>
                         <a href="${asset('/contacto/')}" class="link-arrow service-cta">Cotizar <span aria-hidden="true">→</span></a>
                     </article>
                     `).join('')}
@@ -1576,6 +1625,50 @@ function buildServicesList() {
         </section>
         `;
     }).join('');
+}
+
+function buildPackagesSection() {
+    const packages = packagesData.packages || [];
+    return `
+<section id="paquetes" class="packages-section" aria-labelledby="packages-title">
+    <div class="container">
+        <header class="packages-head">
+            <span class="eyebrow">Paquetes de lanzamiento</span>
+            <h2 id="packages-title">Paquetes mensuales propuestos</h2>
+            <p>${e(packagesData.status_note || '')}</p>
+        </header>
+        <div class="packages-grid">
+            ${packages.map((pack, index) => `
+            <article class="package-card" data-package="${e(pack.id)}">
+                <header class="package-card-head">
+                    <span class="package-index" aria-hidden="true">${pad(index + 1)}</span>
+                    <div class="package-title-wrap">
+                        <h3>${e(pack.name)}</h3>
+                        <p class="package-subtitle">${e(pack.subtitle)}</p>
+                    </div>
+                    <p class="package-price">${e(pack.price_label)}</p>
+                    <p class="package-price-note">Tarifa propuesta · precio no confirmado</p>
+                </header>
+                <p class="package-purpose">${e(pack.purpose)}</p>
+                <div class="package-block">
+                    <h4>Entregables</h4>
+                    <ul>${pack.deliverables.map(item => `<li>${e(item)}</li>`).join('')}</ul>
+                </div>
+                <div class="package-block">
+                    <h4>Límites del servicio</h4>
+                    <ul>${pack.limits.map(item => `<li>${e(item)}</li>`).join('')}</ul>
+                </div>
+                <p class="package-revisions"><strong>Revisiones:</strong> ${e(pack.revisions)}</p>
+                <div class="package-block package-block--exclusions">
+                    <h4>No incluye</h4>
+                    <ul>${pack.exclusions.map(item => `<li>${e(item)}</li>`).join('')}</ul>
+                </div>
+                <a href="${asset('/contacto/')}" class="link-arrow package-cta">Solicitar cotización <span aria-hidden="true">→</span></a>
+            </article>`).join('')}
+        </div>
+        <p class="packages-footnote">Los paquetes mensuales incluyen diseño y edición. No incluyen administración de cuentas ni publicación automática. Cada proyecto requiere conversación y cotización escrita antes de comenzar.</p>
+    </div>
+</section>`;
 }
 
 function buildServiciosPage() {
@@ -1591,6 +1684,7 @@ function buildServiciosPage() {
         <div class="page-hero-bottom">
             <p class="page-subtitle">Desarrollo web, diseño gráfico, contenido digital y soluciones para negocios. Cada proyecto se cotiza según alcance, tiempos y uso.</p>
             <p class="page-hero-note">Trabajo de forma independiente. Si el alcance está dentro de lo que puedo demostrar, lo asumo; si no, lo digo antes de empezar.</p>
+            <p class="page-hero-note"><a class="link-arrow" href="#paquetes">Ver paquetes y tarifas propuestas <span aria-hidden="true">→</span></a></p>
         </div>
     </div>
 </section>
@@ -1610,6 +1704,8 @@ function buildServiciosPage() {
         <p class="services-note-text">${e(servicesData.note || '')}</p>
     </div>
 </section>
+
+${buildPackagesSection()}
 
 <section class="services-cta" aria-labelledby="services-cta-title">
     <div class="container cta-grid">
@@ -1871,7 +1967,7 @@ function buildContactoPage() {
                     <li><a href="${asset('/servicios/#desarrollo-web')}">Desarrollo web</a></li>
                     <li><a href="${asset('/servicios/#diseno-grafico')}">Diseño gráfico</a></li>
                     <li><a href="${asset('/servicios/#contenido-digital')}">Contenido digital</a></li>
-                    <li><a href="${asset('/servicios/#soluciones-digitales')}">Soluciones digitales</a></li>
+                    <li><a href="${asset('/servicios/#soluciones-digitales')}">Soluciones digitales para negocios</a></li>
                 </ul>
             </div>
         </aside>

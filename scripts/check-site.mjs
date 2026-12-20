@@ -273,6 +273,8 @@ if (!fs.existsSync(dist) || !fs.statSync(dist).isDirectory()) {
 }
 
 const projectData = JSON.parse(fs.readFileSync(path.join(root, 'data/projects.json'), 'utf8'));
+const servicesData = JSON.parse(fs.readFileSync(path.join(root, 'data/services.json'), 'utf8'));
+const packagesData = JSON.parse(fs.readFileSync(path.join(root, 'data/packages.json'), 'utf8'));
 const publishedProjects = projectData.projects.filter(project => project.published !== false && project.draft !== true);
 const publishedSlugs = new Set(publishedProjects.map(project => project.slug));
 const expectedHtml = 8 + publishedProjects.length;
@@ -531,6 +533,88 @@ const expectedRootPath = basePath ? `${basePath}/` : '/';
 expect(robots.includes(`Allow: ${expectedRootPath}`), `robots.txt debe permitir la raíz '${expectedRootPath}'.`);
 expect(robots.includes(`${siteUrl}${basePath}/sitemap.xml`), 'robots.txt no apunta al sitemap configurado.');
 expect(robots.includes(`Disallow: ${expectedRootPath}privacidad/`), 'robots.txt no excluye la ruta de privacidad.');
+
+// 10. Catálogo comercial: 4 categorías, 13 servicios y 3 paquetes propuestos.
+const approvedCategories = ['Desarrollo web', 'Diseño gráfico', 'Contenido digital', 'Soluciones digitales para negocios'];
+const activeServices = (servicesData.categories || []).flatMap(category =>
+    (category.services || []).filter(service => service.active !== false));
+expect((servicesData.categories || []).length === 4,
+    `services.json: se esperaban 4 categorías; hay ${(servicesData.categories || []).length}.`);
+for (const name of approvedCategories) {
+    expect((servicesData.categories || []).some(category => category.name === name),
+        `services.json: falta la categoría aprobada '${name}'.`);
+}
+expect(activeServices.length === 13, `services.json: se esperaban 13 servicios activos; hay ${activeServices.length}.`);
+const servicesHtml = fs.readFileSync(path.join(dist, 'servicios/index.html'), 'utf8');
+expect((servicesHtml.match(/class="service-chapter"/g) || []).length === 4,
+    'servicios/index.html: deben aparecer las 4 categorías.');
+const serviceCards = [...servicesHtml.matchAll(/data-service="([^"]+)"/g)].map(match => match[1]);
+expect(serviceCards.length === 13, `servicios/index.html: deben aparecer 13 servicios; hay ${serviceCards.length}.`);
+for (const service of activeServices) {
+    expect(serviceCards.includes(service.id), `servicios/index.html: falta el servicio '${service.id}'.`);
+}
+expect(packagesData.price_confirmed === false, 'packages.json: price_confirmed debe ser false.');
+expect((packagesData.packages || []).length === 3, 'packages.json: deben existir 3 paquetes.');
+const expectedPrices = { inicial: '$1,200 MXN/mes', profesional: '$2,400 MXN/mes', integral: '$4,500 MXN/mes' };
+expect(servicesHtml.includes('id="paquetes"'), 'servicios/index.html: falta la sección de paquetes.');
+const packageCards = [...servicesHtml.matchAll(/data-package="([^"]+)"/g)].map(match => match[1]);
+expect(packageCards.length === 3, `servicios/index.html: deben aparecer 3 paquetes; hay ${packageCards.length}.`);
+for (const [id, price] of Object.entries(expectedPrices)) {
+    const pack = (packagesData.packages || []).find(item => item.id === id);
+    expect(Boolean(pack), `packages.json: falta el paquete '${id}'.`);
+    expect(packageCards.includes(id), `servicios/index.html: falta el paquete '${id}'.`);
+    expect(servicesHtml.includes(price), `servicios/index.html: falta el precio propuesto '${price}'.`);
+    if (pack) {
+        expect(pack.price_confirmed === false, `packages.json: '${id}' debe mantener price_confirmed: false.`);
+        for (const deliverable of pack.deliverables || []) {
+            expect(servicesHtml.includes(escapeHtml(deliverable)),
+                `servicios/index.html: falta un entregable de '${id}'.`);
+        }
+        for (const limit of pack.limits || []) {
+            expect(servicesHtml.includes(escapeHtml(limit)), `servicios/index.html: falta un límite de '${id}'.`);
+        }
+        for (const exclusion of pack.exclusions || []) {
+            expect(servicesHtml.includes(escapeHtml(exclusion)), `servicios/index.html: falta una exclusión de '${id}'.`);
+        }
+        expect(servicesHtml.includes(escapeHtml(pack.revisions)), `servicios/index.html: faltan revisiones de '${id}'.`);
+    }
+}
+expect(/precio no confirmado/i.test(servicesHtml), 'servicios/index.html: falta la aclaración de precio no confirmado.');
+expect(/incluyen diseño y edición/i.test(servicesHtml), 'servicios/index.html: falta aclarar que incluyen diseño y edición.');
+expect(/no incluyen administración de cuentas ni publicación automática/i.test(servicesHtml),
+    'servicios/index.html: falta aclarar que no incluyen administración de cuentas ni publicación automática.');
+
+// 11. Privacidad y contacto: aviso veraz, sin retratos personales ni duplicados del carrusel.
+const privacyHtml = fs.readFileSync(path.join(dist, 'privacidad/index.html'), 'utf8');
+expect(/no recopila datos personales/i.test(privacyHtml), 'privacidad/index.html: falta la declaración de no recopilación.');
+expect(/alojamiento/i.test(privacyHtml) && /registros t[eé]cnicos/i.test(privacyHtml),
+    'privacidad/index.html: debe describir el alojamiento y los posibles registros técnicos.');
+expect(/instagram\.com\/castroso\.jpg/i.test(privacyHtml), 'privacidad/index.html: falta el canal oficial de Instagram.');
+expect(!/wa\.me|api\.whatsapp\.com/i.test(htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n')),
+    'El sitio publicado contiene un enlace de WhatsApp no autorizado.');
+expect(!fs.existsSync(path.join(dist, 'assets/images/equipo')),
+    'dist/ no debe incluir retratos personales (assets/images/equipo).');
+const distFiles = [];
+(function collect(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const full = path.join(directory, entry.name);
+        if (entry.isDirectory()) collect(full);
+        else distFiles.push(path.relative(dist, full).split(path.sep).join('/'));
+    }
+})(dist);
+expect(!distFiles.some(file => /(^|\/)equipo\//.test(file) || /\s2\.(png|jpe?g|webp|avif|mp4)$/i.test(file)),
+    'dist/ contiene retratos personales o archivos duplicados con sufijo " 2".');
+const carouselDir = path.join(dist, 'assets/images/carrusel');
+const expectedCarousel = [
+    '01_CASTROSO.png', '02_QUIENES_SOMOS.png', '03_DISENO_GRAFICO.png', '04_DESARROLLO_WEB.png',
+    '05_CONTENIDO_DIGITAL.png', '06_PAQUETES.png', '07_CONTACTO.png'
+];
+expect(fs.existsSync(carouselDir), 'dist/assets/images/carrusel: falta el directorio del carrusel.');
+if (fs.existsSync(carouselDir)) {
+    const actualCarousel = fs.readdirSync(carouselDir).filter(name => !name.startsWith('.')).sort();
+    expect(actualCarousel.length === 7 && expectedCarousel.every(name => actualCarousel.includes(name)),
+        `dist/assets/images/carrusel: se esperaban exactamente los 7 PNG originales; hay ${actualCarousel.join(', ')}.`);
+}
 
 if (customDomain) {
     const cnamePath = path.join(dist, 'CNAME');

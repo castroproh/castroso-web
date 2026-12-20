@@ -68,7 +68,9 @@ const forbiddenNames = [
     /\.(php|phtml|phar|sqlite3?|sql|log|zip|docx?|xlsx?|pptx?|md)$/i,
     /(^|\/)composer\.(json|lock)$/i,
     /(^|\/)package(-lock)?\.json$/i,
-    /(^|\/)artisan$/i
+    /(^|\/)artisan$/i,
+    /(^|\/)equipo(\/|$)/i,
+    /\s2\.(png|jpe?g|webp|avif|mp4)$/i
 ];
 for (const file of relative) {
     for (const pattern of forbiddenNames) {
@@ -172,7 +174,46 @@ const pendingMarkers = (privacyHtml.match(/\[PENDIENTE/g) || []).length;
 expect(pendingMarkers === 0, `El aviso de privacidad conserva ${pendingMarkers} marcadores [PENDIENTE].`);
 expect(/no recopila datos personales/i.test(privacyHtml),
     'privacidad/index.html: no declara que el sitio no recopila datos.');
+expect(/alojamiento/i.test(privacyHtml) && /registros t[eé]cnicos/i.test(privacyHtml),
+    'privacidad/index.html: debe describir el alojamiento y los posibles registros técnicos.');
 expect(!/<form\b/i.test(privacyHtml), 'privacidad/index.html: no debe contener formularios.');
+expect(!fs.existsSync(path.join(dist, 'assets/images/equipo')),
+    'dist/ no debe incluir retratos personales (assets/images/equipo).');
+
+// 8b. Catálogo y paquetes comerciales: 4 categorías, 13 servicios, 3 precios propuestos.
+const servicesHtml = fs.readFileSync(path.join(dist, 'servicios/index.html'), 'utf8');
+expect((servicesHtml.match(/class="service-chapter"/g) || []).length === 4,
+    'servicios/index.html: deben aparecer las 4 categorías.');
+expect((servicesHtml.match(/data-service="/g) || []).length === 13,
+    'servicios/index.html: deben aparecer 13 servicios.');
+expect(!/service-price-launch/.test(servicesHtml), 'servicios/index.html: quedan precios duplicados dentro de las fichas.');
+for (const phrase of [
+    'id="paquetes"',
+    'data-package="inicial"', 'data-package="profesional"', 'data-package="integral"',
+    '$1,200 MXN/mes', '$2,400 MXN/mes', '$4,500 MXN/mes',
+    'precio no confirmado', 'Hasta 5 secciones o páginas', 'Hasta 8 secciones o páginas',
+    'Hasta 12 secciones o páginas', 'Una ronda de revisiones incluida.',
+    'Dos rondas de revisiones incluidas.', 'Tres rondas de revisiones incluidas.',
+    'Sin formulario de captación de datos', 'Sin e-commerce ni pasarela de pagos',
+    'Administración de cuentas o redes sociales', 'Publicación automática en redes',
+    'incluyen diseño y edición', 'no incluyen administración de cuentas ni publicación automática'
+]) {
+    expect(servicesHtml.includes(phrase), `servicios/index.html: falta '${phrase}'.`);
+}
+
+// 8c. Carrusel: exactamente los siete PNG originales, sin duplicados.
+const expectedCarousel = [
+    '01_CASTROSO.png', '02_QUIENES_SOMOS.png', '03_DISENO_GRAFICO.png', '04_DESARROLLO_WEB.png',
+    '05_CONTENIDO_DIGITAL.png', '06_PAQUETES.png', '07_CONTACTO.png'
+];
+const carouselDir = path.join(dist, 'assets/images/carrusel');
+const actualCarousel = fs.existsSync(carouselDir)
+    ? fs.readdirSync(carouselDir).filter(name => !name.startsWith('.')).sort()
+    : [];
+expect(actualCarousel.length === 7 && expectedCarousel.every(name => actualCarousel.includes(name)),
+    `dist/assets/images/carrusel: se esperaban los 7 PNG originales; hay ${actualCarousel.join(', ') || 'ninguno'}.`);
+expect(!(/mailto:|wa\.me|api\.whatsapp/i.test(fs.readFileSync(path.join(dist, 'contacto/index.html'), 'utf8'))),
+    'contacto/index.html: el único canal público autorizado es Instagram.');
 
 // 9. Tamaño y composición del artefacto.
 const totalBytes = files.reduce((total, file) => total + fs.statSync(file).size, 0);

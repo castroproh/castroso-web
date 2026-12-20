@@ -2,7 +2,7 @@
   "categories": [
     {
       "id": "desarrollo-web",
-      "name": "Programación y desarrollo web",
+      "name": "Desarrollo web",
       "description": "Desarrollo de páginas web, landing pages, portafolios, catálogos digitales e interfaces web. Enfoque en frontend, corrección de bugs, mejoras responsive y mantenimiento de sitios. Adaptaciones en proyectos Laravel cuando el alcance esté dentro de las capacidades.",
       "icon": "code",
       "services": [
@@ -268,8 +268,7 @@
           ],
           "modalidad": "Paquete conjunto",
           "price_confirmed": false,
-          "price_note": "Paquete fijo según servicios incluidos",
-          "price_note_launch": "Tarifas de lanzamiento propuestas (ver PRECIOS_Y_PAQUETES.md):\n- Paquete Inicial: 1,200 MXN/mes\n- Paquete Profesional: 2,400 MXN/mes\n- Paquete Integral: 4,500 MXN/mes\nLos paquetes incluyen diseo y edicion, NO incluyen publicar ni administrar cuentas.\nCada proyecto requiere cotizacion escrita antes de comenzar.",
+          "price_note": "Paquete fijo según servicios incluidos. Consulta los paquetes mensuales propuestos en esta misma página.",
           "examples": [],
           "cta_text": "Solicitar cotización",
           "active": true
@@ -277,5 +276,5 @@
       ]
     }
   ],
-  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. No se publican precios definitivos: la conversación y la cotización se acuerdan antes de empezar."
+  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Las tarifas de lanzamiento son propuestas y permanecen sin confirmar hasta la aprobación comercial definitiva; la conversación y la cotización escrita se acuerdan antes de empezar."
 }
