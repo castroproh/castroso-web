@@ -10,8 +10,8 @@
         "Diseño gráfico",
         "Audiovisual"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#A0592D",
@@ -210,8 +210,8 @@
         "Identidad visual",
         "Diseño gráfico"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#7BAFD4",
@@ -367,8 +367,8 @@
         "Identidad visual",
         "Diseño gráfico"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#E83124",
@@ -488,8 +488,8 @@
         "Fotografía",
         "Diseño digital"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#145BFF",
@@ -640,8 +640,8 @@
         "Diseño para redes",
         "Diseño gráfico"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "bleed",
       "accent": "#E52B35",
@@ -822,7 +822,7 @@
         "Diseño gráfico"
       ],
       "year": 2026,
-      "featured": false,
+      "featured": true,
       "published": true,
       "media_type": "vector",
       "fit": "contain",
@@ -886,7 +886,7 @@
         "Diseño editorial"
       ],
       "year": 2026,
-      "featured": false,
+      "featured": true,
       "published": true,
       "media_type": "vector",
       "fit": "contain",

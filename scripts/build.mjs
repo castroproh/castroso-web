@@ -182,6 +182,7 @@ function validateData() {
 
     for (const project of projectsData.projects || []) {
         const label = project.slug || project.id || 'sin-slug';
+        const isDraft = project.published === false || project.draft === true;
         for (const field of requiredProject) {
             if (project[field] === undefined || project[field] === '' || project[field] === null) {
                 errors.push(`projects.json: '${label}' le falta '${field}'`);
@@ -213,7 +214,7 @@ function validateData() {
         if (project.gallery_notes && project.gallery_notes.length !== (project.gallery || []).length) {
             errors.push(`projects.json: '${label}' gallery_notes no coincide con gallery`);
         }
-        if (project.meta?.og_image && !fs.existsSync(path.join(PUBLIC, project.meta.og_image))) {
+        if (project.meta?.og_image && !isDraft && !fs.existsSync(path.join(PUBLIC, project.meta.og_image))) {
             errors.push(`projects.json: '${label}' no tiene imagen social: ${project.meta.og_image}`);
         }
 
@@ -239,10 +240,12 @@ function validateData() {
                 if (!Array.isArray(media.widths) || media.widths.length === 0) {
                     errors.push(`projects.json: '${label}' ${role} no declara widths`);
                 }
-                for (const width of media.widths || []) {
-                    for (const ext of ['avif', 'webp']) {
-                        if (!fs.existsSync(path.join(PUBLIC, `${media.base}-${width}.${ext}`))) {
-                            errors.push(`projects.json: falta ${media.base}-${width}.${ext}`);
+                if (!isDraft) {
+                    for (const width of media.widths || []) {
+                        for (const ext of ['avif', 'webp']) {
+                            if (!fs.existsSync(path.join(PUBLIC, `${media.base}-${width}.${ext}`))) {
+                                errors.push(`projects.json: falta ${media.base}-${width}.${ext}`);
+                            }
                         }
                     }
                 }
@@ -250,7 +253,7 @@ function validateData() {
             } else if (media.src) {
                 if (!isSafePublicPath(media.src)) {
                     errors.push(`projects.json: '${label}' ${role} tiene una ruta no permitida: ${media.src}`);
-                } else if (!fs.existsSync(path.join(PUBLIC, media.src))) {
+                } else if (!isDraft && !fs.existsSync(path.join(PUBLIC, media.src))) {
                     errors.push(`projects.json: '${label}' ${role} no existe: ${media.src}`);
                 }
             } else {
@@ -268,18 +271,22 @@ function validateData() {
         }
 
         if (project.video) {
-            if (!isSafePublicPath(project.video.src) || !fs.existsSync(path.join(PUBLIC, project.video.src))) {
+            if (!isSafePublicPath(project.video.src)) {
+                errors.push(`projects.json: '${label}' video con ruta no permitida: ${project.video.src}`);
+            } else if (!isDraft && !fs.existsSync(path.join(PUBLIC, project.video.src))) {
                 errors.push(`projects.json: '${label}' video no encontrado: ${project.video.src}`);
             }
-            if (!isSafePublicPath(project.video.poster) || !fs.existsSync(path.join(PUBLIC, project.video.poster))) {
+            if (!isSafePublicPath(project.video.poster)) {
+                errors.push(`projects.json: '${label}' póster de video con ruta no permitida: ${project.video.poster}`);
+            } else if (!isDraft && !fs.existsSync(path.join(PUBLIC, project.video.poster))) {
                 errors.push(`projects.json: '${label}' póster de video no encontrado: ${project.video.poster}`);
             }
             if (!project.video.width || !project.video.height) errors.push(`projects.json: '${label}' video sin dimensiones`);
             if (!isNonEmptyString(project.video.label)) errors.push(`projects.json: '${label}' video sin etiqueta`);
         }
 
-        if (project.published === false || project.draft === true) {
-            warnings.push(`projects.json: '${label}' marcado como borrador (no se publicará)`);
+        if (isDraft) {
+            warnings.push(`projects.json: '${label}' marcado como borrador (no se publicará; medios fuera de public/)`);
         }
     }
 
@@ -327,25 +334,47 @@ function validateData() {
     if (packagesData.price_confirmed !== false) {
         errors.push('packages.json: price_confirmed debe permanecer en false');
     }
-    const expectedPackagePrices = { inicial: 1200, profesional: 2400, integral: 4500 };
-    const packages = Array.isArray(packagesData.packages) ? packagesData.packages : [];
-    if (packages.length !== 3) errors.push(`packages.json: se esperaban 3 paquetes; hay ${packages.length}`);
+    const expectedProjectPrices = { inicial: 1200, profesional: 2400, integral: 4500 };
+    const projectPackages = Array.isArray(packagesData.projects) ? packagesData.projects : [];
+    const monthlyServices = Array.isArray(packagesData.monthly_services) ? packagesData.monthly_services : [];
+    if (projectPackages.length !== 3) errors.push(`packages.json: se esperaban 3 proyectos de pago único; hay ${projectPackages.length}`);
+    if (monthlyServices.length === 0) errors.push('packages.json: falta al menos un servicio mensual');
     if (!isNonEmptyString(packagesData.status_note)) errors.push('packages.json: falta status_note');
-    for (const [id, price] of Object.entries(expectedPackagePrices)) {
-        const pack = packages.find(item => item.id === id);
+    for (const [id, price] of Object.entries(expectedProjectPrices)) {
+        const pack = projectPackages.find(item => item.id === id);
         if (!pack) {
-            errors.push(`packages.json: falta el paquete '${id}'`);
+            errors.push(`packages.json: falta el proyecto '${id}'`);
             continue;
         }
-        if (pack.price !== price || pack.price_confirmed !== false) {
-            errors.push(`packages.json: '${id}' debe declarar ${price} MXN/mes con price_confirmed: false`);
+        if (pack.price !== price || pack.price_confirmed !== false || pack.billing !== 'pago_unico') {
+            errors.push(`packages.json: '${id}' debe declarar ${price} MXN de pago único con price_confirmed: false`);
         }
-        for (const field of ['name', 'subtitle', 'price_label', 'purpose', 'revisions']) {
+        if (!isNonEmptyString(pack.price_label) || !pack.price_label.includes('pago único')) {
+            errors.push(`packages.json: '${id}' debe indicar que el cobro es de pago único`);
+        }
+        for (const field of ['name', 'subtitle', 'price_label', 'purpose', 'revisions', 'timeline', 'payment_terms']) {
             if (!isNonEmptyString(pack[field])) errors.push(`packages.json: '${id}' no declara ${field}`);
         }
         for (const field of ['deliverables', 'limits', 'exclusions']) {
             if (!Array.isArray(pack[field]) || pack[field].length === 0) {
                 errors.push(`packages.json: '${id}' no declara ${field}`);
+            }
+        }
+    }
+    for (const service of monthlyServices) {
+        const label = service.id || 'sin-id';
+        if (service.billing !== 'mensual' || service.price_confirmed !== false) {
+            errors.push(`packages.json: '${label}' debe declararse mensual con price_confirmed: false`);
+        }
+        if (!isNonEmptyString(service.price_label) || /\$|\d/.test(service.price_label)) {
+            errors.push(`packages.json: '${label}' no debe publicar una tarifa mensual numérica sin aprobar`);
+        }
+        for (const field of ['id', 'name', 'subtitle', 'price_label', 'purpose', 'revisions', 'timeline', 'payment_terms']) {
+            if (!isNonEmptyString(service[field])) errors.push(`packages.json: '${label}' no declara ${field}`);
+        }
+        for (const field of ['monthly_deliverables', 'limits', 'exclusions']) {
+            if (!Array.isArray(service[field]) || service[field].length === 0) {
+                errors.push(`packages.json: '${label}' no declara ${field}`);
             }
         }
     }
@@ -1168,7 +1197,7 @@ function buildHomePage() {
             <p class="hero-lead">Páginas web, identidades visuales, catálogos y contenido para redes. CASTROSO.JPG trabaja con negocios y proyectos independientes que necesitan verse profesionales y explicar bien lo que hacen.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary btn-lg" href="${igUrl}" target="_blank" rel="noopener noreferrer">Cotizar por Instagram <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow" href="${asset('/servicios/')}">Ver servicios y paquetes <span aria-hidden="true">→</span></a>
+                <a class="link-arrow" href="${asset('/servicios/')}">Ver servicios y planes <span aria-hidden="true">→</span></a>
             </div>
             <p class="hero-direct">Respuesta directa por DM · Culiacán, Sinaloa</p>
             <ul class="hero-disciplines" aria-label="Áreas de trabajo">
@@ -1277,7 +1306,7 @@ function buildHomePage() {
             </div>
             <a class="link-arrow" href="${asset('/proyectos/')}">Ver todo el archivo <span aria-hidden="true">→</span></a>
         </header>
-        <p class="zine-deck">Identidades, sistemas editoriales, contenido y aplicaciones reales. Una selección de proyectos del archivo CASTROSO.JPG.</p>
+        <p class="zine-deck">Identidad visual y sistema gráfico editorial del estudio. Una selección del archivo CASTROSO.JPG.</p>
         <div class="projects-grid projects-grid--featured zine-contact-sheet">
             ${featured.map((project, index) => buildProjectCard(project, index, 'feature')).join('')}
         </div>
@@ -1408,7 +1437,7 @@ function buildProyectosPage() {
         </div>
         <h1 id="page-title" class="page-title">Portafolio</h1>
         <div class="page-hero-bottom">
-            <p class="page-subtitle">Desarrollo web, diseño gráfico y contenido digital. Una selección de proyectos propios y trabajos del archivo CASTROSO.JPG, con sus piezas y recursos originales.</p>
+            <p class="page-subtitle">Desarrollo web, diseño gráfico y contenido digital. Una selección de proyectos propios del estudio, con sus piezas y recursos originales.</p>
             <p class="page-hero-note">Cada ficha muestra contexto, entregables, imágenes y créditos para que veas cómo se resolvió el proyecto.</p>
         </div>
     </div>
@@ -1713,45 +1742,109 @@ function buildServicesList() {
 }
 
 function buildPackagesSection() {
-    const packages = packagesData.packages || [];
+    const projects = packagesData.projects || [];
+    const monthlyServices = packagesData.monthly_services || [];
+    const igUrl = siteConfig.studio.instagram;
+    const renderList = (items) => (items || []).map(item => `<li>${e(item)}</li>`).join('');
+    const renderTerms = (items) => items
+        .filter(Boolean)
+        .map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`)
+        .join('');
+
     return `
 <section id="paquetes" class="packages-section" aria-labelledby="packages-title">
     <div class="container">
         <header class="packages-head">
-            <span class="eyebrow">Paquetes de lanzamiento</span>
-            <h2 id="packages-title">Paquetes mensuales propuestos</h2>
+            <span class="eyebrow">Formas de trabajo</span>
+            <h2 id="packages-title">Proyectos y servicios propuestos</h2>
             <p>${e(packagesData.status_note || '')}</p>
         </header>
-        <div class="packages-grid">
-            ${packages.map((pack, index) => `
-            <article class="package-card" data-package="${e(pack.id)}">
-                <header class="package-card-head">
-                    <span class="package-index" aria-hidden="true">${pad(index + 1)}</span>
-                    <div class="package-title-wrap">
-                        <h3>${e(pack.name)}</h3>
-                        <p class="package-subtitle">${e(pack.subtitle)}</p>
+
+        <div class="packages-group" aria-labelledby="projects-title">
+            <header class="packages-group-head">
+                <h3 id="projects-title">Proyectos de pago único</h3>
+                <p>Se cobran una sola vez. Cada proyecto define entregables, límites, revisiones, plazo y forma de pago; el precio sigue pendiente de confirmación.</p>
+            </header>
+            <div class="packages-grid packages-grid--projects">
+                ${projects.map((pack, index) => `
+                <article class="package-card" data-package="${e(pack.id)}" data-billing="pago_unico">
+                    <header class="package-card-head">
+                        <span class="package-index" aria-hidden="true">${pad(index + 1)}</span>
+                        <div class="package-title-wrap">
+                            <h3>${e(pack.name)}</h3>
+                            <p class="package-subtitle">${e(pack.subtitle)}</p>
+                        </div>
+                        <p class="package-price">${e(pack.price_label)}</p>
+                        <p class="package-price-note">Tarifa propuesta · precio no confirmado</p>
+                    </header>
+                    <p class="package-purpose">${e(pack.purpose)}</p>
+                    <div class="package-block">
+                        <h4>Entregables</h4>
+                        <ul>${renderList(pack.deliverables)}</ul>
                     </div>
-                    <p class="package-price">${e(pack.price_label)}</p>
-                    <p class="package-price-note">Tarifa propuesta · precio no confirmado</p>
-                </header>
-                <p class="package-purpose">${e(pack.purpose)}</p>
-                <div class="package-block">
-                    <h4>Entregables</h4>
-                    <ul>${pack.deliverables.map(item => `<li>${e(item)}</li>`).join('')}</ul>
-                </div>
-                <div class="package-block">
-                    <h4>Límites del servicio</h4>
-                    <ul>${pack.limits.map(item => `<li>${e(item)}</li>`).join('')}</ul>
-                </div>
-                <p class="package-revisions"><strong>Revisiones:</strong> ${e(pack.revisions)}</p>
-                <div class="package-block package-block--exclusions">
-                    <h4>No incluye</h4>
-                    <ul>${pack.exclusions.map(item => `<li>${e(item)}</li>`).join('')}</ul>
-                </div>
-                <a href="${siteConfig.studio.instagram}" target="_blank" rel="noopener noreferrer" class="link-arrow package-cta">Cotizar por Instagram <span aria-hidden="true">↗</span></a>
-            </article>`).join('')}
+                    <div class="package-block">
+                        <h4>Límites del servicio</h4>
+                        <ul>${renderList(pack.limits)}</ul>
+                    </div>
+                    <dl class="package-terms">
+                        ${renderTerms([
+                            ['Revisiones', pack.revisions],
+                            ['Plazo propuesto', pack.timeline],
+                            ['Forma de pago propuesta', pack.payment_terms]
+                        ])}
+                    </dl>
+                    <div class="package-block package-block--exclusions">
+                        <h4>No incluye</h4>
+                        <ul>${renderList(pack.exclusions)}</ul>
+                    </div>
+                    <a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="link-arrow package-cta">Cotizar por Instagram <span aria-hidden="true">↗</span></a>
+                </article>`).join('')}
+            </div>
         </div>
-        <p class="packages-footnote">Los paquetes mensuales incluyen diseño y edición. No incluyen administración de cuentas ni publicación automática. Cada proyecto requiere conversación y cotización escrita antes de comenzar.</p>
+
+        <div class="packages-group" aria-labelledby="monthly-title">
+            <header class="packages-group-head">
+                <h3 id="monthly-title">Servicios mensuales</h3>
+                <p>Se renuevan cada mes. Cada plan indica qué recibes en cada periodo; la tarifa mensual está pendiente de confirmación.</p>
+            </header>
+            <div class="packages-grid packages-grid--monthly">
+                ${monthlyServices.map((service, index) => `
+                <article class="package-card package-card--monthly" data-package="${e(service.id)}" data-billing="mensual">
+                    <header class="package-card-head">
+                        <span class="package-index" aria-hidden="true">M${pad(index + 1)}</span>
+                        <div class="package-title-wrap">
+                            <h3>${e(service.name)}</h3>
+                            <p class="package-subtitle">${e(service.subtitle)}</p>
+                        </div>
+                        <p class="package-price">${e(service.price_label)}</p>
+                        <p class="package-price-note">Propuesta pendiente de confirmación</p>
+                    </header>
+                    <p class="package-purpose">${e(service.purpose)}</p>
+                    <div class="package-block">
+                        <h4>Cada mes recibes</h4>
+                        <ul>${renderList(service.monthly_deliverables)}</ul>
+                    </div>
+                    <div class="package-block">
+                        <h4>Límites del servicio</h4>
+                        <ul>${renderList(service.limits)}</ul>
+                    </div>
+                    <dl class="package-terms">
+                        ${renderTerms([
+                            ['Revisiones', service.revisions],
+                            ['Entrega', service.timeline],
+                            ['Forma de pago', service.payment_terms]
+                        ])}
+                    </dl>
+                    <div class="package-block package-block--exclusions">
+                        <h4>No incluye</h4>
+                        <ul>${renderList(service.exclusions)}</ul>
+                    </div>
+                    <a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="link-arrow package-cta">Cotizar por Instagram <span aria-hidden="true">↗</span></a>
+                </article>`).join('')}
+            </div>
+        </div>
+
+        <p class="packages-footnote">Los precios son propuestas de lanzamiento y no están confirmados. Los proyectos de pago único se cobran una sola vez; los servicios mensuales se renuevan cada mes. Los servicios mensuales incluyen diseño y edición; no incluyen administración de cuentas ni publicación automática. Cada trabajo requiere conversación y cotización escrita antes de comenzar.</p>
     </div>
 </section>`;
 }
@@ -1770,7 +1863,7 @@ function buildServiciosPage() {
         <div class="page-hero-bottom">
             <p class="page-subtitle">Desarrollo web, diseño gráfico, contenido digital y soluciones para negocios. Cada servicio explica qué problema resuelve, qué entrega y para quién es; el precio se cotiza por escrito según alcance.</p>
             <p class="page-hero-note">Trabajo de forma directa: hablas con quien diseña y programa. Si algo no encaja con lo que ofrezco, te lo digo antes de cotizar.</p>
-            <p class="page-hero-note"><a class="link-arrow" href="#paquetes">Ver paquetes y tarifas propuestas <span aria-hidden="true">→</span></a></p>
+            <p class="page-hero-note"><a class="link-arrow" href="#paquetes">Ver proyectos y servicios propuestos <span aria-hidden="true">→</span></a></p>
         </div>
     </div>
 </section>

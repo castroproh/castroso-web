@@ -2,16 +2,16 @@
   "schema": 1,
   "release": "CASTROSO 1.0",
   "price_confirmed": false,
-  "status_note": "Tarifas de lanzamiento propuestas, no confirmadas. Cada proyecto requiere conversación y cotización escrita antes de comenzar. Los paquetes mensuales incluyen diseño y edición; no incluyen administración de cuentas ni publicación automática.",
-  "packages": [
+  "status_note": "Tarifas de lanzamiento propuestas, no confirmadas. Los proyectos se cobran una sola vez; los servicios mensuales se renuevan cada mes. Cada trabajo requiere conversación y cotización escrita antes de comenzar. Los servicios mensuales incluyen diseño y edición; no incluyen administración de cuentas ni publicación automática.",
+  "projects": [
     {
       "id": "inicial",
       "name": "Inicial",
       "subtitle": "Presencia Básica",
+      "billing": "pago_unico",
       "price": 1200,
       "currency": "MXN",
-      "billing": "mes",
-      "price_label": "$1,200 MXN/mes",
+      "price_label": "$1,200 MXN · pago único (propuesta)",
       "price_confirmed": false,
       "purpose": "Para negocios o emprendimientos que necesitan una presencia digital simple y profesional: una página informativa que explique qué hacen, cómo contactarlos y qué servicios ofrecen.",
       "deliverables": [
@@ -28,7 +28,11 @@
         "Sin área de clientes ni inicio de sesión"
       ],
       "revisions": "Una ronda de revisiones incluida.",
+      "timeline": "2 semanas (10 días hábiles) desde que se reciben textos, logo y materiales.",
+      "payment_terms": "50 % de anticipo al aceptar la propuesta y 50 % contra entrega.",
       "exclusions": [
+        "Dominio, hosting, correo profesional y certificados",
+        "Redacción de textos, fotografía, logotipo o materiales del cliente",
         "Administración de cuentas o redes sociales",
         "Publicación automática en redes",
         "Piezas de contenido adicionales fuera de lo listado",
@@ -39,10 +43,10 @@
       "id": "profesional",
       "name": "Profesional",
       "subtitle": "Presencia con Identidad",
+      "billing": "pago_unico",
       "price": 2400,
       "currency": "MXN",
-      "billing": "mes",
-      "price_label": "$2,400 MXN/mes",
+      "price_label": "$2,400 MXN · pago único (propuesta)",
       "price_confirmed": false,
       "purpose": "Para negocios que necesitan más que una página: una identidad visual coherente aplicada a su presencia digital y contenido digital para redes sociales.",
       "deliverables": [
@@ -60,7 +64,11 @@
         "Sin área de clientes ni inicio de sesión"
       ],
       "revisions": "Dos rondas de revisiones incluidas.",
+      "timeline": "3 a 4 semanas (15 a 20 días hábiles) desde que se reciben textos, logo y materiales.",
+      "payment_terms": "50 % de anticipo al aceptar la propuesta y 50 % contra entrega.",
       "exclusions": [
+        "Dominio, hosting, correo profesional y certificados",
+        "Redacción de textos, fotografía, grabación o producción audiovisual",
         "Administración de cuentas o redes sociales",
         "Publicación automática en redes",
         "Piezas de contenido adicionales fuera de las 3 incluidas",
@@ -71,10 +79,10 @@
       "id": "integral",
       "name": "Integral",
       "subtitle": "Presencia Completa",
+      "billing": "pago_unico",
       "price": 4500,
       "currency": "MXN",
-      "billing": "mes",
-      "price_label": "$4,500 MXN/mes",
+      "price_label": "$4,500 MXN · pago único (propuesta)",
       "price_confirmed": false,
       "purpose": "Para negocios que necesitan una solución digital completa: identidad visual, página web con portafolio, contenido digital coordinado y catálogo bajo una misma dirección creativa.",
       "deliverables": [
@@ -93,11 +101,79 @@
         "Sin área de clientes ni inicio de sesión"
       ],
       "revisions": "Tres rondas de revisiones incluidas.",
+      "timeline": "4 a 6 semanas (20 a 30 días hábiles) desde que se reciben textos, logo y materiales.",
+      "payment_terms": "50 % de anticipo al aceptar la propuesta y 50 % contra entrega.",
       "exclusions": [
+        "Dominio, hosting, correo profesional y certificados",
+        "Fotografía, grabación, producción audiovisual e impresión",
         "Administración de cuentas o redes sociales",
         "Publicación automática en redes",
         "Piezas de contenido adicionales fuera de las 6 incluidas",
-        "Revisiones o alcances extra, cotizados por separado"
+        "Registro de marca, campañas pagadas y revisiones extra"
+      ]
+    }
+  ],
+  "monthly_services": [
+    {
+      "id": "contenido-mensual",
+      "name": "Contenido mensual para redes",
+      "subtitle": "Edición de Reels / Shorts / TikToks",
+      "billing": "mensual",
+      "price_label": "Tarifa mensual por confirmar",
+      "price_confirmed": false,
+      "purpose": "Para negocios que publican video vertical de forma constante y necesitan piezas editadas con ritmo, subtítulos y presentación uniforme cada mes.",
+      "monthly_deliverables": [
+        "4 piezas verticales 9:16 (Reels, Shorts o TikTok) de hasta 60 segundos cada mes",
+        "Edición con cortes, subtítulos revisados, música/SFX con licencia, color y exportación optimizada por plataforma",
+        "Una ronda de ajustes por pieza incluida",
+        "Entrega mensual en carpeta digital con archivos finales"
+      ],
+      "limits": [
+        "Hasta 4 piezas verticales al mes",
+        "Duración de hasta 60 segundos por pieza",
+        "Sin grabación ni producción en locación",
+        "Sin administración de cuentas ni publicación automática"
+      ],
+      "revisions": "Una ronda de ajustes por pieza incluida.",
+      "timeline": "Entrega mensual acordada al inicio del mes, con calendario por escrito.",
+      "payment_terms": "Pago mensual por adelantado, acordado por escrito antes de iniciar el mes.",
+      "exclusions": [
+        "Grabación, fotografía o producción audiovisual en locación",
+        "Administración de cuentas o redes sociales",
+        "Publicación automática en redes",
+        "Piezas adicionales fuera de las 4 incluidas",
+        "Pauta publicitaria o compra de medios"
+      ]
+    },
+    {
+      "id": "mantenimiento-mensual",
+      "name": "Mantenimiento web mensual",
+      "subtitle": "Revisión y correcciones acotadas",
+      "billing": "mensual",
+      "price_label": "Tarifa mensual por confirmar",
+      "price_confirmed": false,
+      "purpose": "Para negocios que ya tienen sitio web y quieren mantenerlo revisado, sin enlaces rotos ni fallas visuales en celular, con correcciones acotadas cada mes.",
+      "monthly_deliverables": [
+        "Una revisión mensual del sitio publicado (enlaces, imágenes, textos visibles y funcionamiento general)",
+        "Hasta 2 correcciones acotadas de HTML, CSS o JavaScript por mes",
+        "Comprobación responsive en móvil y escritorio",
+        "Resumen breve de cambios realizados"
+      ],
+      "limits": [
+        "Hasta 2 correcciones acotadas al mes",
+        "Solo sobre el sitio y alcance acordados por escrito",
+        "Sin rediseño ni secciones nuevas",
+        "Sin cambios mayores de funcionalidad"
+      ],
+      "revisions": "Una ronda de ajustes por corrección acotada.",
+      "timeline": "Revisión y correcciones dentro del mes calendario acordado.",
+      "payment_terms": "Pago mensual por adelantado, acordado por escrito antes de iniciar el mes.",
+      "exclusions": [
+        "Rediseño completo o secciones nuevas",
+        "Redacción de textos, fotografía o piezas de contenido",
+        "Hosting, dominio, correo o certificados",
+        "E-commerce, formularios, pasarelas de pago o áreas de clientes",
+        "Administración de cuentas o redes sociales"
       ]
     }
   ]
