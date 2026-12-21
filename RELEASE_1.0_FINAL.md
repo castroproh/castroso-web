@@ -6,6 +6,8 @@
 - **Commit de implementación verificado:** `8a02ed1288bcbcb9e635366ba4e5f53ceeb532a7` (`release: finalize CASTROSO 1.0 catalog, privacy and Pages checks`)
 - **Run de publicación verificado:** [50586039747](https://github.com/castroproh/castroso-web/actions/runs/50586039747) — `build` y `deploy` en `success`.
 
+> **Adenda de cierre 1.0 — 21 de diciembre de 2026.** La rama de revisión `release/castroso-1.0-cierre-final` agrega el cierre de identidad pública, rediseño editorial y auditorías, sin merge ni despliegue a producción. Ver la sección **«CIERRE 1.0 — IDENTIDAD PÚBLICA, REDISEÑO EDITORIAL Y AUDITORÍAS»** al final. El resto de este documento conserva el registro histórico de la publicación 1.0.
+
 ---
 
 ## IMPLEMENTADO
@@ -113,3 +115,74 @@ Los 7 proyectos tienen ruta generada, portada y piezas de galería existentes; t
 - **Integración del sitio con el CRM o exposición de su base de datos:** bloqueada y no realizada; el sitio sigue siendo estático y el CRM se verificó solo en local.
 - **TRAZA, Vue, PACT y material pedagógico:** fuera de alcance; no se tocaron ni integraron.
 - **No se identificó ningún bloqueo técnico pendiente para la publicación estática.** La publicación de CASTROSO 1.0 quedó completada y verificada.
+
+---
+
+## CIERRE 1.0 — IDENTIDAD PÚBLICA, REDISEÑO EDITORIAL Y AUDITORÍAS (21 DIC 2026)
+
+### Rama, PR y estado
+
+| Campo | Valor |
+|---|---|
+| Rama | `release/castroso-1.0-cierre-final` |
+| Base (`main`) | `caf1fbab0c35d02ed3c27498b5f8d41987115791` (misma que la producción verificada en el run `50586316656`) |
+| Commit de implementación | `6c46324e9859efd95275d2080722c21cf4fc8e71` (`feat(release): cierre 1.0 con identidad editorial y auditorías`) |
+| Pull Request | [#8](https://github.com/castroproh/castroso-web/pull/8) — abierto, no draft, `MERGEABLE`; este documento se añade en un commit posterior de solo documentación |
+| CI del PR | Run [50753849444](https://github.com/castroproh/castroso-web/actions/runs/50753849444) sobre `6c46324`: job `build` en `success` (11 s); job `deploy` **skipped**; solo avisos de deprecación de Node 20 |
+| Producción | **Sin cambios**: no se hizo merge ni deploy; sigue en `caf1fba` (run `50586316656`); workflow `.github/workflows/deploy.yml` sin modificar |
+
+**Alcance de esta rama:** identidad pública sin nombre personal, inicio editorial con proyectos reales, auditoría de permisos del portafolio, documentación operativa de CRM 2FA/respaldo externo y verificación completa. **No se modificaron** las protecciones del workflow, los formularios/captación, la newsletter, la analítica ni la publicación automática de Instagram; `price_confirmed: false` se mantiene.
+
+### Implementado
+
+- **Retiro del nombre personal del sitio público:** se sustituyó en `data/site.json`, `data/projects.json`, `data/packages.json` y `scripts/build.mjs` (páginas, navegación, topbar, SEO/Open Graph, metadatos y JSON-LD). Los créditos del estudio quedaron como `CASTROSO.JPG`; el crédito de **Santiel** en `identidad-castroso` se conservó. La navegación y etiquetas pasan a **Estudio** (la ruta `/estudio/` se mantiene) y se eliminó «Sobre mí». Los originales se respaldaron antes en `assets-originals/respaldo-2026-12-19-identidad/` con `SHA256SUMS.txt` (carpeta local ignorada por git).
+- **Validadores reforzados:** `scripts/check-site.mjs` revisa el texto público de `dist/` contra `\bMateo\b|Castro\s+Hernandez` y prohíbe JSON-LD con `"@type":"Person"`; `scripts/check-pages-export.mjs` incluye el nombre personal en sus patrones prohibidos. El JSON-LD emitido es `Organization` + `WebSite`.
+- **Inicio editorial CASTROSO:** nueva portada tipo zine/fotocopia/collage/retícula con portadas reales de La Pasadita y Grizzlies en el hero, manifiesto con folio y capitular, hoja de contacto asimétrica de 4 proyectos, índice de servicios tipo impreso, ficha de estudio, proceso y CTA azul. Se añadió `public/assets/css/editorial.css` (cargado después de `stabilization.css`), sin fuentes, assets ni dependencias nuevas. Se conservaron las 4 tarjetas `project-card[data-project-slug]` y los 7 proyectos publicados.
+- **PR #7:** inspeccionado (`OPEN`, no draft, `MERGEABLE`, head `64fc87a964ed09653a0bf7c13e969458041f561a`; solo `stabilization.css` y `scripts/build.mjs`). Sus cambios aplicables se adaptaron manualmente sobre `main` actual, sin cherry-pick. El PR #7 permanece abierto.
+- **Correcciones de layout/móvil:** ver «Problemas encontrados y corregidos».
+- **Auditorías documentadas:**
+  - [Auditoría de permisos del portafolio](docs/cierre-1.0/AUDITORIA_PERMISOS_PORTAFOLIO.md)
+  - [CRM — 2FA y respaldo externo (operación)](docs/cierre-1.0/CRM_2FA_Y_RESPALDO_EXTERNO.md)
+
+### Problemas encontrados y corregidos
+
+| Problema | Corrección |
+|---|---|
+| Nombre personal del propietario visible en créditos, navegación, textos, SEO/Open Graph y JSON-LD (`Person`). | Reemplazo por identidad del estudio `CASTROSO.JPG` y `Organization`/`WebSite`; guardas automáticas en `check-site` y `check-pages-export`. Respaldo previo de fuentes. |
+| En móvil (≤390 px), `.skip-link` tenía `bottom: 1rem` junto con `top: -100px`, estirando el enlace fijo ~928 px y cubriendo el lado izquierdo de la página (visible en la captura «antes» de 390 px). | Eliminada la regla `bottom` en `public/assets/css/main.css`; el enlace queda oculto (alto 44 px, `top: -100`, `bottom: -56`) y aparece solo al enfocarse. |
+| `/estudio/` rompía su maquetación: la regla heredada `.studio-diptych { display:grid; grid-template-columns:repeat(2,...) }` comprimía `.diptych-grid` en una sola columna y partía el texto palabra por palabra. | Override en `public/assets/css/stabilization.css`: `.studio-diptych { display:block; grid-template-columns:none; }`. |
+| El título de estudio (`CASTROSO.JPG.`) desbordaba a 390 px (`scrollWidth` 411 frente a 390). | Regla móvil en `stabilization.css` (`font-size: clamp(2rem, 10.4vw, 3rem)`); verificado sin desborde horizontal en 390 px. |
+| El collage del hero tapaba parte del wordmark de La Pasadita. | Ajuste de anchos en `editorial.css` a 56 % / 48 % (base) y proporciones móviles equivalentes; capturas y auditoría actualizadas. |
+| Capturas previas con imágenes lazy en blanco (falsos positivos). | El script Playwright recorre cada imagen lazy antes de medir/capturar; auditoría final con 0 imágenes rotas. |
+| `vendor/` del CRM local con archivos `compressed,dataless` de macOS que bloqueaban PHP/artisan. | La suite CRM se ejecutó en una copia temporal con `composer install` desde `composer.lock` y SQLite en memoria; no se tocó el CRM original, su base ni sus respaldos. |
+
+### Capturas reales antes / después
+
+Evidencia local (no versionada) en `release-evidence/cierre-1.0/`:
+
+- **Antes** (`antes/`): `inicio-1440.png`, `inicio-1440-hero.png`, `inicio-390.png`, `inicio-390-hero.png` — inicio anterior con tarjetas reales, navegación «Sobre mí», sección «Una persona. Varias disciplinas.» y nombre personal en el hero; en 390 px se aprecia el bug del skip-link.
+- **Después** (`despues/`): `inicio-360.png`, `inicio-390.png`, `inicio-430.png`, `inicio-768.png`, `inicio-1024.png`, `inicio-1440.png`, `inicio-390-hero.png`, `inicio-1440-hero.png`, `estudio-390.png`, `estudio-1440.png`, `portafolio-390.png`, `portafolio-1440.png`, `servicios-390.png`, `servicios-1440.png`, `contacto-390.png`, `contacto-1440.png`, `privacidad-390.png`, `privacidad-1440.png`, y `despues/secciones/{manifiesto,portafolio,servicios,estudio,proceso,cta}-1440.png`.
+- **Reporte de auditoría:** `release-evidence/cierre-1.0/auditoria-visual-despues.json` (generado `2026-12-21T07:42:05Z`) y `release-evidence/cierre-1.0/auditoria-crm.json`.
+
+La comparación visual confirma: el inicio pasó de una portada tipo CV/personal a una retícula editorial con portadas reales; el nombre personal ya no aparece; en móvil desaparece la franja que cubría el contenido; `/estudio/` muestra su diptico en dos columnas en escritorio y una columna legible en móvil.
+
+### Verificación final (21 dic 2026)
+
+| Comprobación | Resultado |
+|---|---|
+| `npm ci` | Exit 0; 75 paquetes instalados; 0 vulnerabilidades. |
+| `npm run launch:check` | Exit 0; build: 15 HTML y 385 archivos; `check`: 15 HTML, 12 URLs en sitemap, 7 proyectos, 1256 referencias locales, 4 destacados, 50 piezas de galería, 58 medios; `check:integration`: contrato de privacidad correcto; `check:pages`: 15 HTML, 12 URLs, 385 archivos, 13.9 MB, captación pública desactivada, sin PHP/`.env`/bases/secretos. |
+| Playwright (Chromium real, preview local) | 6 anchos de inicio (360, 390, 430, 768, 1024, 1440) y 26 vistas de página; 0 problemas de consola, 0 peticiones fallidas, 0 páginas con imágenes rotas, 0 enlaces locales rotos (145 enlaces únicos comprobados), 0 coincidencias de nombre personal, 0 desbordes horizontales; 8/8 imágenes del inicio cargadas, 4 tarjetas de proyecto; skip-link de 44 px oculto (`top: -100`, `bottom: -56`). |
+| Escaneo de privacidad/nombre en `dist/` | 0 coincidencias de `Mateo`, `Castro Hernandez` o `Sobre mí`; 0 `Person` en JSON-LD; sin formularios, newsletter, endpoints ni analítica no autorizada (validadores del build). |
+| CRM PHPUnit | **181 pruebas aprobadas, 915 aserciones, 0 fallos** (5.7 s), en copia temporal con SQLite en memoria. |
+| CRM base real y respaldos | SHA-256 de `database/database.sqlite` sin cambios (`40190d7ed13ad3a70ca441319b29297f9cc503264eebd52ef9310c6363d9db64`); 2 admin activas, 0 con 2FA/secreto/códigos; `backup_runs` 0 filas; 10 respaldos locales + 10 `.sha256` con permisos `0600`, SHA-256 e integridad `ok`; `php artisan castroso:backup --verificar` (en copia temporal) 10 ✓, 0 fallidos; `BACKUP_EXTRA_PATH` vacío. |
+| CI del PR #8 | Run `50753849444` sobre `6c46324`: `build` en `success` (11 s), `deploy` skipped; workflow intacto y sin despliegue. |
+
+### Decisiones humanas pendientes
+
+1. **Autorización escrita de los 5 proyectos de cliente** (La Pasadita, Grizzlies, Los Requintazos, Zilo — Movilidad eléctrica, La Pasadita — Stories): no consta en el repositorio. Se mantienen publicados en la rama sin afirmar permiso; ver la auditoría y el criterio de cierre en `docs/cierre-1.0/AUDITORIA_PERMISOS_PORTAFOLIO.md`. Confirmar también el alcance del trabajo de Zilo y los créditos de Santiel; la portada/manual de La Pasadita con otro nombre de autor sigue fuera del sitio.
+2. **2FA en las 2 cuentas admin reales:** no se activó en ninguna; el procedimiento está en `docs/cierre-1.0/CRM_2FA_Y_RESPALDO_EXTERNO.md`.
+3. **Respaldo externo del CRM:** no se configuró `BACKUP_EXTRA_PATH`; preparar el destino, autorizar la prueba y programar una restauración en entorno aislado según el mismo documento.
+4. **Tarifas comerciales:** los 3 paquetes mantienen `price_confirmed: false`; requieren aprobación comercial escrita.
+5. **Revisión legal externa** del aviso de privacidad, si el propietario la requiere.
+6. **Merge y despliegue a producción:** expresamente fuera de esta fase; el PR #8 queda abierto para revisión y aprobación humana.
