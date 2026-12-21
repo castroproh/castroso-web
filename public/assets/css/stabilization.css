@@ -296,6 +296,8 @@
    -------------------------------------------------------------------------- */
 
 .studio-diptych {
+    display: block;
+    grid-template-columns: none;
     padding-block: clamp(3rem, 6vw, 6rem);
 }
 
@@ -579,4 +581,14 @@
 .cta-section .cta-meta .mono {
     color: var(--paper);
     opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Título de Estudio: evita que CASTROSO.JPG. desborde en móvil
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+    .studio-title {
+        font-size: clamp(2rem, 10.4vw, 3rem);
+    }
 }

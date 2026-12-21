@@ -3850,7 +3850,6 @@ textarea.form-input { resize: vertical; min-height: 140px; }
 }
 
 @media (max-width: 390px) {
-    .skip-link { bottom: 1rem; }
     .project-category { font-size: 0.85rem; }
     .service-code { font-size: 0.75rem; }
 }

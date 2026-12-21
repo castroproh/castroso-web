@@ -376,8 +376,12 @@ function countServices(category) {
     return (category.services || []).filter(service => service.active !== false).length;
 }
 
-function teamMember(name) {
-    return team.find(member => member.name === name) || {};
+function studioProfile() {
+    return team[0] || {
+        name: siteConfig.studio.name,
+        roles: [],
+        description: siteConfig.studio.description
+    };
 }
 
 function normalizePath(href) {
@@ -521,7 +525,7 @@ function buildTopbar() {
     return `
 <div class="topbar">
     <div class="container topbar-inner">
-        <span class="topbar-item">Desarrollador web y creador digital</span>
+        <span class="topbar-item">Estudio de desarrollo y diseño</span>
         <span class="topbar-item topbar-item--center">${e(siteConfig.studio.location)}</span>
         <span class="topbar-item">Portafolio 2026</span>
     </div>
@@ -577,7 +581,7 @@ function buildFooter() {
                     <li><a href="${asset('/')}">Inicio</a></li>
                     <li><a href="${asset('/proyectos/')}">Portafolio</a></li>
                     <li><a href="${asset('/servicios/')}">Servicios</a></li>
-                    <li><a href="${asset('/estudio/')}">Sobre mí</a></li>
+                    <li><a href="${asset('/estudio/')}">Estudio</a></li>
                     <li><a href="${asset('/contacto/')}">Contacto</a></li>
                 </ul>
             </nav>
@@ -721,8 +725,9 @@ function buildProjectJSONLD(project) {
         "image": `${SITE_URL}${asset(project.meta?.og_image || project.cover)}`,
         ...(project.year ? { "datePublished": String(project.year) } : {}),
         "creator": {
-            "@type": "Person",
-            "name": "Mateo"
+            "@type": "Organization",
+            "name": siteConfig.studio.name,
+            "url": `${SITE_URL}${asset('/')}`
         },
         "genre": project.categories || [project.category],
         "url": `${SITE_URL}${asset('/proyectos/' + project.slug + '/')}`
@@ -732,10 +737,10 @@ function buildProjectJSONLD(project) {
 function buildOrganizationJSONLD() {
     return {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Mateo",
-        "alternateName": siteConfig.studio.name,
+        "@type": "Organization",
+        "name": siteConfig.studio.name,
         "url": `${SITE_URL}${asset('/')}`,
+        "logo": `${SITE_URL}${asset('/assets/logos/Imagotipo/Imagotipo_horizontal_color.svg')}`,
         "image": `${SITE_URL}${asset('/assets/images/og-default.jpg')}`,
         "sameAs": [siteConfig.studio.instagram].filter(Boolean),
         "address": {
@@ -781,6 +786,7 @@ const baseTemplate = (pageContent, pageMeta) => `<!DOCTYPE html>
     <link rel="preload" as="font" type="font/woff2" crossorigin href="${asset('/assets/fonts/JetBrainsMono-VariableFont_wght.woff2')}">
     <link rel="stylesheet" href="${asset('/assets/css/main.css')}">
     <link rel="stylesheet" href="${asset('/assets/css/stabilization.css')}">
+    <link rel="stylesheet" href="${asset('/assets/css/editorial.css')}">
     <link rel="icon" type="image/svg+xml" href="${asset('/assets/icons/favicon.svg')}">
     <link rel="icon" type="image/png" sizes="32x32" href="${asset('/assets/icons/favicon-32.png')}">
     <link rel="icon" type="image/png" sizes="16x16" href="${asset('/assets/icons/favicon-16.png')}">
@@ -985,7 +991,7 @@ async function build() {
             file: 'proyectos/index.html',
             currentPage: '/proyectos/',
             title: 'Portafolio',
-            description: 'Portafolio de Mateo / CASTROSO.JPG: desarrollo web, diseño gráfico, identidad visual y proyectos digitales documentados desde Culiacán, Sinaloa.',
+            description: 'Portafolio de CASTROSO.JPG: desarrollo web, diseño gráfico, identidad visual y proyectos digitales documentados desde Culiacán, Sinaloa.',
             url: '/proyectos/',
             ogImage: siteConfig.seo.og_image,
             bodyClass: 'page-projects',
@@ -996,7 +1002,7 @@ async function build() {
             file: 'servicios/index.html',
             currentPage: '/servicios/',
             title: 'Servicios',
-            description: 'Servicios de desarrollo web, diseño gráfico, contenido digital y soluciones digitales para negocios. Trabajo independiente de Mateo / CASTROSO.JPG desde Culiacán, Sinaloa.',
+            description: 'Servicios de desarrollo web, diseño gráfico, contenido digital y soluciones digitales para negocios. Estudio independiente CASTROSO.JPG desde Culiacán, Sinaloa.',
             url: '/servicios/',
             ogImage: siteConfig.seo.og_image,
             bodyClass: 'page-services',
@@ -1006,8 +1012,8 @@ async function build() {
         {
             file: 'estudio/index.html',
             currentPage: '/estudio/',
-            title: 'Sobre mí',
-            description: 'Sobre Mateo y CASTROSO.JPG: desarrollador web junior y creador digital en Culiacán, Sinaloa. Capacidades, método de trabajo y proyectos demostrables.',
+            title: 'Estudio',
+            description: 'Conoce CASTROSO.JPG: estudio creativo independiente en Culiacán, Sinaloa. Desarrollo web, diseño gráfico, capacidades, método de trabajo y proyectos demostrables.',
             url: '/estudio/',
             ogImage: siteConfig.seo.og_image,
             bodyClass: 'page-studio',
@@ -1018,7 +1024,7 @@ async function build() {
             file: 'contacto/index.html',
             currentPage: '/contacto/',
             title: 'Contacto',
-            description: 'Contacta con Mateo / CASTROSO.JPG por Instagram para conversar sobre desarrollo web, diseño gráfico, contenido digital o soluciones digitales.',
+            description: 'Contacta con CASTROSO.JPG por Instagram para conversar sobre desarrollo web, diseño gráfico, contenido digital o soluciones digitales.',
             url: '/contacto/',
             ogImage: siteConfig.seo.og_image,
             bodyClass: 'page-contact',
@@ -1124,8 +1130,7 @@ async function build() {
 
 function buildHomePage() {
     const featured = publishedProjects.filter(project => project.featured).slice(0, 4);
-    const mateo = teamMember('Mateo');
-    const members = siteConfig.team || [];
+    const heroProjects = featured.slice(0, 2);
     const categories = servicesData.categories.map(category => ({
         ...category,
         activeServices: (category.services || []).filter(service => service.active !== false)
@@ -1135,19 +1140,24 @@ function buildHomePage() {
     const totalServices = categories.reduce((total, category) => total + countServices(category), 0);
 
     return `
-<section class="hero hero--home" aria-labelledby="hero-title">
+<section class="hero hero--home hero--zine" aria-labelledby="hero-title">
+    <div class="container hero-zine-rule" aria-hidden="true">
+        <span>${e(siteConfig.studio.name)} / Archivo editorial</span>
+        <span>N.º 01 — ${new Date().getFullYear()}</span>
+        <span>${e(siteConfig.studio.location)}</span>
+    </div>
     <div class="container hero-grid">
         <div class="hero-copy">
             <div class="hero-kicker">
                 <span class="kicker-index">01</span>
-                <span>Desarrollador web y creador digital</span>
+                <span>Estudio de desarrollo y diseño</span>
             </div>
             <h1 id="hero-title" class="hero-title">
                 <span class="hero-line">Código claro.</span>
                 <span class="hero-line">Diseño con</span>
                 <span class="hero-line hero-line--accent">intención<span class="hero-dot">.</span></span>
             </h1>
-            <p class="hero-lead">Soy Mateo. Construyo páginas y herramientas web con HTML, CSS, JavaScript, Vue 3 y TypeScript, y las acompaño con diseño gráfico, contenido digital y soluciones para negocios. Trabajo desde Culiacán, Sinaloa.</p>
+            <p class="hero-lead">Desarrollo web, identidad visual y contenido digital para proyectos que quieren verse hechos con oficio. Desde Culiacán, Sinaloa.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary btn-lg" href="${asset('/contacto/')}">Hablemos de un proyecto <span aria-hidden="true">→</span></a>
                 <a class="link-arrow" href="${asset('/proyectos/')}">Ver portafolio <span aria-hidden="true">↗</span></a>
@@ -1158,16 +1168,46 @@ function buildHomePage() {
                 <li><span>03</span> Contenido y soluciones digitales</li>
             </ul>
         </div>
-        <div class="hero-portraits">
-            <div class="hero-portrait hero-portrait--primary">
-                <span class="hero-portrait-name">${e(mateo.name || 'Mateo')}</span>
-                <span class="hero-portrait-roles">${e((mateo.roles || []).slice(0, 3).join(' / '))}</span>
+        <div class="hero-collage" aria-label="Proyectos destacados del portafolio">
+            <div class="hero-collage-head">
+                <span>Prueba de impresión / 01</span>
+                <span>${pad(publishedProjects.length)} proyectos en archivo</span>
             </div>
-            <div class="hero-portrait hero-portrait--secondary">
-                <span class="hero-portrait-name">Código + diseño</span>
-                <span class="hero-portrait-roles">Frontend / identidad / contenido</span>
+            <div class="hero-collage-stage">
+                <span class="collage-mark collage-mark--tl" aria-hidden="true"></span>
+                <span class="collage-mark collage-mark--br" aria-hidden="true"></span>
+                ${heroProjects.map((project, index) => `
+                <a class="collage-piece collage-piece--${index === 0 ? 'a' : 'b'}" style="--accent:${e(project.accent || accentFor(project.category))}" href="${asset('/proyectos/' + project.slug + '/')}" aria-label="Ver proyecto ${e(project.title)}">
+                    <span class="collage-tape" aria-hidden="true"></span>
+                    <figure class="collage-figure">
+                        <div class="collage-media">
+                            ${mediaPicture(projectCoverMedia(project), {
+                                sizes: index === 0 ? '(max-width: 860px) 86vw, 25vw' : '(max-width: 860px) 76vw, 21vw',
+                                loading: 'eager',
+                                fetchPriority: index === 0 ? 'high' : '',
+                                alt: project.cover_alt || `${project.title} — portada`,
+                                className: 'collage-picture'
+                            })}
+                        </div>
+                        <figcaption class="collage-caption">
+                            <span class="collage-index" aria-hidden="true">${pad(index + 1)}</span>
+                            <span class="collage-cat">${e(project.category)}</span>
+                            <strong>${e(project.title)}</strong>
+                            <span class="collage-case">Ver caso <span aria-hidden="true">↗</span></span>
+                        </figcaption>
+                    </figure>
+                </a>`).join('')}
+                <div class="collage-ticket" aria-hidden="true">
+                    <span>ARCHIVO</span>
+                    <strong>JPG</strong>
+                    <span>${new Date().getFullYear()} / CULIACÁN</span>
+                </div>
+                <span class="collage-stamp" aria-hidden="true">CREA<br>EXPERIMENTA<br>COMPARTE</span>
             </div>
-            <span class="hero-stamp" aria-hidden="true">CASTROSO.JPG<br>PORTAFOLIO / 2026</span>
+            <div class="hero-collage-foot">
+                <span>CASTROSO.JPG / CULIACÁN, SIN.</span>
+                <a href="${asset('/proyectos/')}">Ver portafolio <span aria-hidden="true">↗</span></a>
+            </div>
         </div>
     </div>
     <div class="container hero-foot">
@@ -1183,26 +1223,34 @@ function buildHomePage() {
     <div class="ticker-track">${ticker}</div>
 </div>
 
-<section id="manifiesto" class="manifesto section--paper" aria-labelledby="manifesto-title">
+<section id="manifiesto" class="manifesto section--paper zine-manifesto" aria-labelledby="manifesto-title">
     <div class="container manifesto-grid">
         <div class="section-rail">
             <span class="rail-index">01</span>
             <span class="rail-label">Enfoque</span>
         </div>
         <div class="manifesto-main">
+            <div class="manifesto-folio" aria-hidden="true">
+                <span>Expediente 01 / Notas de taller</span>
+                <span>Pág. 02</span>
+            </div>
             <h2 id="manifesto-title">Programar también<br>es <em>diseñar</em>.</h2>
             <div class="manifesto-cols">
-                <p>CASTROSO.JPG es mi proyecto personal: un espacio donde el desarrollo web, el diseño gráfico y la creación digital se cruzan. Me interesa construir interfaces que se entiendan rápido y se vean bien en cualquier pantalla.</p>
-                <p>Estoy empezando mi camino profesional como desarrollador junior. Trabajo con orden, documento lo que hago y prefiero alcances claros antes que promesas grandes. Cada proyecto es también una oportunidad para aprender algo nuevo.</p>
+                <p><span class="manifesto-dropcap" aria-hidden="true">C</span>ASTROSO.JPG es una práctica creativa independiente donde el desarrollo web, el diseño gráfico y la creación digital se cruzan. El objetivo es construir interfaces claras, identidades con carácter y piezas que se entiendan rápido en cualquier pantalla.</p>
+                <p>El método es sencillo: orden, documentación y alcances claros antes que promesas grandes. Cada proyecto del archivo se presenta con lo que existe —piezas, decisiones y créditos— y se convierte en una oportunidad para afinar el oficio.</p>
             </div>
-            <a class="link-arrow" href="${asset('/estudio/')}">Conoce cómo trabajo <span aria-hidden="true">→</span></a>
+            <div class="manifesto-foot">
+                <a class="link-arrow" href="${asset('/estudio/')}">Conoce cómo trabaja el estudio <span aria-hidden="true">→</span></a>
+                <span class="manifesto-sign" aria-hidden="true">${e(siteConfig.studio.name)} / Culiacán, Sin.</span>
+            </div>
         </div>
-        <aside class="manifesto-aside" aria-label="Datos del proyecto">
+        <aside class="manifesto-aside" aria-label="Datos del estudio">
             <div class="manifesto-block">
                 <span class="mono">Archivo</span>
                 <strong>JPG</strong>
                 <span class="mono">Culiacán, Sin.<br>México</span>
             </div>
+            <p class="manifesto-aside-quote">“Crea. Experimenta. Comparte.”</p>
             <ul class="manifesto-list">
                 ${categories.map(category => `
                 <li><span>${e(category.name)}</span><span>${pad(countServices(category))}</span></li>`).join('')}
@@ -1211,30 +1259,36 @@ function buildHomePage() {
     </div>
 </section>
 
-<section class="featured-projects" aria-labelledby="featured-title">
+<section class="featured-projects zine-featured" aria-labelledby="featured-title">
     <div class="container">
-        ${buildSectionHead({
-            eyebrow: '02 / Portafolio',
-            title: 'Trabajo reciente',
-            link: asset('/proyectos/'),
-            linkLabel: 'Ver todo',
-            id: 'featured-title'
-        })}
-        <div class="projects-grid projects-grid--featured">
+        <header class="section-head zine-head">
+            <div class="section-head-title">
+                <span class="eyebrow">02 / Portafolio — prueba de impresión</span>
+                <h2 id="featured-title">Trabajo <em>reciente</em></h2>
+            </div>
+            <a class="link-arrow" href="${asset('/proyectos/')}">Ver todo el archivo <span aria-hidden="true">→</span></a>
+        </header>
+        <p class="zine-deck">Identidades, sistemas editoriales, contenido y aplicaciones reales. Cuatro piezas del archivo CASTROSO.JPG, sin métricas inventadas.</p>
+        <div class="projects-grid projects-grid--featured zine-contact-sheet">
             ${featured.map((project, index) => buildProjectCard(project, index, 'feature')).join('')}
+        </div>
+        <div class="zine-featured-foot">
+            <span class="mono">Archivo completo: ${pad(publishedProjects.length)} proyectos / Culiacán, Sin.</span>
+            <a class="link-arrow" href="${asset('/proyectos/')}">Abrir índice de proyectos <span aria-hidden="true">→</span></a>
         </div>
     </div>
 </section>
 
-<section class="services-preview" aria-labelledby="services-title">
+<section class="services-preview section--paper zine-services" aria-labelledby="services-title">
     <div class="container">
         ${buildSectionHead({
-            eyebrow: '03 / Servicios',
-            title: 'Qué puedo hacer',
+            eyebrow: '03 / Servicios — índice',
+            title: 'Qué se puede <em>hacer</em>',
             link: asset('/servicios/'),
             linkLabel: 'Ver servicios',
             id: 'services-title'
         })}
+        <p class="zine-deck zine-deck--paper">${pad(totalServices)} servicios activos organizados en ${pad(categories.length)} áreas. Precios propuestos y alcances claros, sin paquetes sorpresa.</p>
         <div class="discipline-list">
             ${categories.map((category, index) => `
             <a class="discipline-row" href="${asset('/servicios/#' + category.id)}" style="--accent:${accentFor(category.name)}">
@@ -1248,36 +1302,41 @@ function buildHomePage() {
     </div>
 </section>
 
-<section class="studio-teaser section--paper" aria-labelledby="studio-teaser-title">
+<section class="studio-teaser section--paper zine-studio" aria-labelledby="studio-teaser-title">
     <div class="container">
-        ${buildSectionHead({
-            eyebrow: '04 / Sobre mí',
-            title: 'Una persona.<br>Varias disciplinas.',
-            link: asset('/estudio/'),
-            linkLabel: 'Conóceme',
-            id: 'studio-teaser-title'
-        })}
+        <header class="section-head zine-head">
+            <div class="section-head-title">
+                <span class="eyebrow">04 / Estudio — ficha de archivo</span>
+                <h2 id="studio-teaser-title">Una práctica.<br>Varias disciplinas.</h2>
+            </div>
+            <a class="link-arrow" href="${asset('/estudio/')}">Conocer el estudio <span aria-hidden="true">→</span></a>
+        </header>
         <div class="studio-teaser-grid">
             <div class="studio-teaser-type" aria-hidden="true">
-                <span class="big-num">0${members.length}</span>
+                <div class="studio-fiche">
+                    <span class="studio-fiche-top">Ficha de estudio / 01</span>
+                    <span class="big-num">JPG</span>
+                    <span class="studio-fiche-bottom">CULIACÁN · SINALOA · MX</span>
+                </div>
             </div>
             <div class="studio-teaser-copy">
-                <p class="studio-lead">Detrás de CASTROSO.JPG estoy yo: Mateo. Desarrollo interfaces, diseño piezas y documento el proceso. No presento un equipo que no existe ni trabajos que no pueda demostrar.</p>
-                <ul class="name-plates">
-                    ${members.map((member, index) => `
-                    <li class="name-plate" style="--accent:${index === 0 ? 'var(--blue)' : 'var(--red)'}">
-                        <span class="name-plate-index">${pad(index + 1)}</span>
-                        <strong>${e(member.name)}</strong>
-                        <span>${e((member.roles || []).slice(0, 4).join(' / '))}</span>
-                    </li>`).join('')}
+                <p class="studio-lead">CASTROSO.JPG reúne desarrollo web, diseño gráfico y contenido digital en una práctica independiente. Cada entrega se trabaja con alcance claro, documentación básica y pruebas antes de publicar.</p>
+                <ul class="studio-tags" aria-label="Áreas de trabajo">
+                    <li><span>01</span> Desarrollo web</li>
+                    <li><span>02</span> Diseño gráfico</li>
+                    <li><span>03</span> Contenido digital</li>
+                    <li><span>04</span> Soluciones para negocios</li>
                 </ul>
-                <a class="link-arrow" href="${asset('/estudio/')}">Sobre mí →</a>
+                <div class="studio-teaser-actions">
+                    <a class="link-arrow" href="${asset('/estudio/')}">Ver perfil y método <span aria-hidden="true">→</span></a>
+                    <span class="studio-seal" aria-hidden="true">ARCHIVO ABIERTO / ${new Date().getFullYear()}</span>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="how-to-start" aria-labelledby="how-to-start-title">
+<section class="how-to-start zine-process" aria-labelledby="how-to-start-title">
     <div class="container">
         ${buildSectionHead({
             eyebrow: '05 / Cómo empezar',
@@ -1286,32 +1345,33 @@ function buildHomePage() {
             linkLabel: 'Iniciar una conversación',
             id: 'how-to-start-title'
         })}
+        <p class="zine-deck zine-deck--dark">Sin formularios ni letras chiquitas: una conversación, una propuesta y trabajo por etapas.</p>
         <div class="steps-grid">
             <div class="step">
                 <span class="step-num">01</span>
                 <h3>Conversación</h3>
-                <p>Escríbeme por Instagram y cuéntame qué necesitas, para cuándo y qué referencias tienes. Sin formularios ni datos personales en este sitio.</p>
+                <p>Abre la conversación por Instagram y cuenta qué necesitas, para cuándo y qué referencias tienes. Sin formularios ni datos personales en este sitio.</p>
             </div>
             <div class="step">
                 <span class="step-num">02</span>
                 <h3>Propuesta</h3>
-                <p>Reviso el alcance y respondo con entregables, tiempos y una cotización según el proyecto. Los precios se acuerdan antes de empezar.</p>
+                <p>El estudio revisa el alcance y responde con entregables, tiempos y una cotización según el proyecto. Los precios se acuerdan antes de empezar.</p>
             </div>
             <div class="step">
                 <span class="step-num">03</span>
                 <h3>Ejecución</h3>
-                <p>Desarrollo, diseño o edito según el caso. Entrego archivos finales, documentación básica y una guía para que puedas mantener el resultado.</p>
+                <p>Desarrollo, diseño o edición según el caso. Entrega de archivos finales, documentación básica y una guía para mantener el resultado.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section class="cta-section" aria-labelledby="cta-title">
+<section class="cta-section zine-cta" aria-labelledby="cta-title">
     <div class="container cta-grid">
         <div class="cta-copy">
             <span class="eyebrow">06 / Contacto</span>
             <h2 id="cta-title">¿Construimos<br>algo juntos?</h2>
-            <p>Puede ser una página web, una identidad visual, un catálogo digital o una pieza de contenido. Si el alcance está dentro de lo que puedo demostrar, lo hablamos.</p>
+            <p>Puede ser una página web, una identidad visual, un catálogo digital o una pieza de contenido. Si el alcance está dentro de lo que se puede demostrar, lo hablamos.</p>
             <a class="btn btn-paper" href="${asset('/contacto/')}">Empezar la conversación <span aria-hidden="true">→</span></a>
         </div>
         <div class="cta-meta">
@@ -1733,20 +1793,20 @@ window.SERVICES_DATA = ${JSON.stringify(servicesData).replace(/</g, '\\u003c')};
    -------------------------------------------------------------------------- */
 
 function buildEstudioPage() {
-    const mateo = teamMember('Mateo');
+    const profile = studioProfile();
     const totalServices = servicesData.categories.reduce((total, category) => total + countServices(category), 0);
 
     return `
 <section class="studio-hero" aria-labelledby="page-title">
     <div class="container">
         <div class="page-hero-top">
-            <span class="eyebrow">Sobre mí / ${new Date().getFullYear()}</span>
+            <span class="eyebrow">Estudio / ${new Date().getFullYear()}</span>
             <span class="mono">${e(siteConfig.studio.location)}</span>
         </div>
-        <h1 id="page-title" class="studio-title">Mateo.<br>Desarrollo web<br>y diseño digital.</h1>
+        <h1 id="page-title" class="studio-title">CASTROSO.JPG.<br>Desarrollo web<br>y diseño digital.</h1>
         <div class="studio-hero-bottom">
             <p class="studio-hero-lead">${e(siteConfig.studio.description)}</p>
-            <span class="mono">01 persona / ${pad(servicesData.categories.length)} disciplinas / ${pad(totalServices)} servicios</span>
+            <span class="mono">01 práctica / ${pad(servicesData.categories.length)} disciplinas / ${pad(totalServices)} servicios</span>
         </div>
     </div>
 </section>
@@ -1760,20 +1820,20 @@ function buildEstudioPage() {
         <h2 id="profile-title">Quién está detrás<br>del archivo.</h2>
         <div class="diptych-grid">
             <div class="diptych-item">
-                <span class="diptych-initiale">${e((mateo.name || 'M').charAt(0))}</span>
+                <span class="diptych-initiale">${e((profile.name || 'C').charAt(0))}</span>
                 <div class="diptych-details">
-                    <h3>${e(mateo.name || 'Mateo')}</h3>
-                    <p>${e(mateo.description || '')}</p>
+                    <h3>${e(profile.name || siteConfig.studio.name)}</h3>
+                    <p>${e(profile.description || '')}</p>
                     <ul class="diptych-roles">
-                        ${(mateo.roles || []).map(role => `<li>${e(role)}</li>`).join('')}
+                        ${(profile.roles || []).map(role => `<li>${e(role)}</li>`).join('')}
                     </ul>
                 </div>
             </div>
             <div class="diptych-item">
                 <span class="diptych-initiale">↗</span>
                 <div class="diptych-details">
-                    <h3>Cómo trabajo</h3>
-                    <p>Empiezo por entender el problema, defino un alcance pequeño y verificable, y construyo por partes. Documento decisiones y pruebo lo que entrego. Si algo no está dentro de mis capacidades actuales, lo digo antes de aceptar.</p>
+                    <h3>Cómo se trabaja</h3>
+                    <p>El estudio empieza por entender el problema, define un alcance pequeño y verificable, y construye por partes. Documenta decisiones y prueba lo que entrega. Si algo no está dentro de las capacidades actuales, se dice antes de aceptar.</p>
                     <ul class="diptych-roles">
                         <li>Alcances claros</li>
                         <li>Documentación del proceso</li>
@@ -1797,9 +1857,9 @@ function buildEstudioPage() {
                 <h2 id="story-title">Un archivo que se sigue escribiendo.</h2>
             </div>
             <div class="studio-story-body">
-                <p class="story-lead">CASTROSO.JPG nace en Culiacán, Sinaloa, como un espacio personal de experimentación visual y desarrollo. Con el tiempo se convirtió también en el lugar donde pruebo herramientas, publico proyectos y aprendo haciendo.</p>
-                <p>Hoy mi prioridad es el desarrollo web: construir páginas estáticas, interfaces con Vue 3 y TypeScript, pequeñas herramientas en Python y mejoras sobre proyectos existentes. El diseño gráfico y el contenido digital siguen presentes como parte del mismo oficio.</p>
-                <p>No presento clientes que no tengo, certificaciones que no he obtenido ni resultados que no puedo demostrar. Lo que aparece en este sitio son proyectos propios, piezas de portafolio y trabajo documentado.</p>
+                <p class="story-lead">CASTROSO.JPG nace en Culiacán, Sinaloa, como un espacio independiente de experimentación visual y desarrollo. Con el tiempo se convirtió también en el lugar donde se prueban herramientas, se publican proyectos y se aprende haciendo.</p>
+                <p>La prioridad actual es el desarrollo web: construir páginas estáticas, interfaces con Vue 3 y TypeScript, pequeñas herramientas en Python y mejoras sobre proyectos existentes. El diseño gráfico y el contenido digital siguen presentes como parte del mismo oficio.</p>
+                <p>No se presentan clientes que no existen, certificaciones que no se han obtenido ni resultados que no se pueden demostrar. Lo que aparece en este sitio son proyectos propios, piezas de portafolio y trabajo documentado.</p>
             </div>
             <div class="studio-story-mark" aria-hidden="true">
                 <span>CREA.</span>
@@ -1818,9 +1878,9 @@ function buildEstudioPage() {
         </div>
         <header class="section-head">
             <div class="section-head-title">
-                <h2 id="values-title">Con qué trabajo</h2>
+                <h2 id="values-title">Con qué se trabaja</h2>
             </div>
-            <p class="section-head-note">Tecnologías y herramientas que puedo demostrar con proyectos y pruebas, no sólo con una lista.</p>
+            <p class="section-head-note">Tecnologías y herramientas que se pueden demostrar con proyectos y pruebas, no sólo con una lista.</p>
         </header>
         <ol class="values-grid">
             <li class="value-item">
@@ -1841,7 +1901,7 @@ function buildEstudioPage() {
             <li class="value-item">
                 <span class="value-num" aria-hidden="true">04</span>
                 <h3>Método</h3>
-                <p>Git, documentación, pruebas manuales y build estático. Entrego con instrucciones y criterios de uso.</p>
+                <p>Git, documentación, pruebas manuales y build estático. Cada entrega incluye instrucciones y criterios de uso.</p>
             </li>
         </ol>
     </div>
@@ -1860,7 +1920,7 @@ function buildEstudioPage() {
             <li class="process-step">
                 <span class="step-number" aria-hidden="true">01</span>
                 <h3>Entender</h3>
-                <p>Conversación inicial, objetivos y límites. Si el proyecto no encaja, lo digo antes de cotizar.</p>
+                <p>Conversación inicial, objetivos y límites. Si el proyecto no encaja, se dice antes de cotizar.</p>
             </li>
             <li class="process-step">
                 <span class="step-number" aria-hidden="true">02</span>
@@ -1885,7 +1945,7 @@ function buildEstudioPage() {
     <div class="container">
         <h2 id="stats-title" class="sr-only">Proyecto en cifras</h2>
         <ul class="stats-grid">
-            <li><strong>01</strong><span>Persona</span></li>
+            <li><strong>01</strong><span>Práctica</span></li>
             <li><strong>${pad(servicesData.categories.length)}</strong><span>Disciplinas</span></li>
             <li><strong>${pad(totalServices)}</strong><span>Servicios</span></li>
             <li><strong>01</strong><span>Archivo</span></li>
@@ -1897,9 +1957,9 @@ function buildEstudioPage() {
     <div class="container cta-grid">
         <div class="cta-copy">
             <span class="eyebrow">Hablemos</span>
-            <h2 id="studio-cta-title">¿Te gustaría trabajar conmigo?</h2>
-            <p>Cuéntame qué tienes en mente. Me interesa entender el proyecto antes de proponer una solución.</p>
-            <a href="${asset('/contacto/')}" class="btn btn-paper">Escríbeme <span aria-hidden="true">→</span></a>
+            <h2 id="studio-cta-title">¿Empezamos un proyecto?</h2>
+            <p>La conversación empieza por entender el proyecto antes de proponer una solución.</p>
+            <a href="${asset('/contacto/')}" class="btn btn-paper">Hablemos <span aria-hidden="true">→</span></a>
         </div>
         <div class="cta-meta">
             <a href="${siteConfig.studio.instagram}" target="_blank" rel="noopener noreferrer">@castroso.jpg <span aria-hidden="true">↗</span></a>
@@ -1926,7 +1986,7 @@ function buildContactoPage() {
         </div>
         <h1 id="page-title" class="page-title">Hablemos</h1>
         <div class="page-hero-bottom">
-            <p class="page-subtitle">Cuéntame qué quieres construir. La vía directa es Instagram: reviso cada mensaje y respondo con claridad sobre alcance, tiempos y costo.</p>
+            <p class="page-subtitle">Hablemos de lo que quieres construir. La vía directa es Instagram: cada mensaje se revisa y se responde con claridad sobre alcance, tiempos y costo.</p>
             <p class="page-hero-note">Este sitio no tiene formularios ni recibe datos personales. La conversación continúa en una plataforma externa.</p>
         </div>
     </div>
@@ -1937,7 +1997,7 @@ function buildContactoPage() {
         <aside class="contact-info">
             <span class="eyebrow">01 / Datos</span>
             <h2 id="contact-info-title">Empecemos.</h2>
-            <p class="contact-intro">Trabajo desde Culiacán, Sinaloa. Los proyectos pueden ser locales o remotos, siempre que el alcance y la comunicación sean claros.</p>
+            <p class="contact-intro">El estudio trabaja desde Culiacán, Sinaloa. Los proyectos pueden ser locales o remotos, siempre que el alcance y la comunicación sean claros.</p>
             <ul class="contact-methods">
                 <li class="contact-method">
                     <span class="contact-method-icon" aria-hidden="true">
@@ -1962,7 +2022,7 @@ function buildContactoPage() {
                 <address>${e(siteConfig.studio.location)}</address>
             </div>
             <div class="contact-links">
-                <span class="mono">Puedo ayudarte con</span>
+                <span class="mono">Áreas de trabajo</span>
                 <ul>
                     <li><a href="${asset('/servicios/#desarrollo-web')}">Desarrollo web</a></li>
                     <li><a href="${asset('/servicios/#diseno-grafico')}">Diseño gráfico</a></li>
@@ -1975,7 +2035,7 @@ function buildContactoPage() {
         <div class="contact-start">
             <span class="eyebrow">02 / Cómo empezar</span>
             <h2>Sin formularios. Conversación directa.</h2>
-            <p>Este sitio no recibe datos personales. Para iniciar un proyecto, escríbeme por Instagram y cuéntame qué tienes en mente.</p>
+            <p>Este sitio no recibe datos personales. Para iniciar un proyecto, escribe por Instagram y cuenta qué tienes en mente.</p>
             <ol class="contact-steps">
                 <li>
                     <div>
@@ -1986,13 +2046,13 @@ function buildContactoPage() {
                 <li>
                     <div>
                         <strong>Propuesta</strong>
-                        <span>Reviso el alcance y respondo con entregables, tiempos y cotización. Si no puedo hacerlo, te lo digo.</span>
+                        <span>El estudio revisa el alcance y responde con entregables, tiempos y cotización. Si el proyecto no encaja con las capacidades actuales, se dice con claridad.</span>
                     </div>
                 </li>
                 <li>
                     <div>
                         <strong>Ejecución</strong>
-                        <span>Desarrollo, diseño o edito por etapas. Entrego archivos finales y una guía básica de uso.</span>
+                        <span>Desarrollo, diseño o edición por etapas. Entrega de archivos finales y una guía básica de uso.</span>
                     </div>
                 </li>
             </ol>

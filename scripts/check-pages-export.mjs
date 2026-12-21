@@ -87,7 +87,8 @@ const secretPatterns = [
     { pattern: /(DB_PASSWORD|MAIL_PASSWORD|TAVILY_API_KEY|APP_SECRET|CLIENT_SECRET)\s*=\s*/i, label: 'credencial' },
     { pattern: /BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY/i, label: 'llave privada' },
     { pattern: /localhost:\d+/i, label: 'URL localhost' },
-    { pattern: /127\.0\.0\.1/i, label: 'IP local' }
+    { pattern: /127\.0\.0\.1/i, label: 'IP local' },
+    { pattern: /\bMateo\b|Castro\s+Hernandez/i, label: 'nombre personal del propietario' }
 ];
 for (const file of files) {
     if (!textExtensions.test(file)) continue;

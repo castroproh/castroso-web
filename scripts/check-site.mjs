@@ -592,6 +592,20 @@ expect(/alojamiento/i.test(privacyHtml) && /registros t[eé]cnicos/i.test(privac
 expect(/instagram\.com\/castroso\.jpg/i.test(privacyHtml), 'privacidad/index.html: falta el canal oficial de Instagram.');
 expect(!/wa\.me|api\.whatsapp\.com/i.test(htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n')),
     'El sitio publicado contiene un enlace de WhatsApp no autorizado.');
+const publicTextFiles = [
+    ...htmlFiles,
+    path.join(dist, 'assets/js/config.js'),
+    path.join(dist, 'manifest.json'),
+    path.join(dist, 'media-manifest.json'),
+    path.join(dist, 'build-info.json'),
+    path.join(dist, 'sitemap.xml'),
+    path.join(dist, 'robots.txt')
+].filter(file => fs.existsSync(file));
+const publicText = publicTextFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+expect(!/\bMateo\b|Castro\s+Hernandez/i.test(publicText),
+    'El sitio publicado todavía contiene el nombre personal del propietario.');
+expect(!/"@type"\s*:\s*"Person"/.test(publicText),
+    'El sitio publicado no debe declarar a una persona como autor u organización.');
 expect(!fs.existsSync(path.join(dist, 'assets/images/equipo')),
     'dist/ no debe incluir retratos personales (assets/images/equipo).');
 const distFiles = [];
