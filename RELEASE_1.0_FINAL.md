@@ -186,3 +186,62 @@ La comparación visual confirma: el inicio pasó de una portada tipo CV/personal
 4. **Tarifas comerciales:** los 3 paquetes mantienen `price_confirmed: false`; requieren aprobación comercial escrita.
 5. **Revisión legal externa** del aviso de privacidad, si el propietario la requiere.
 6. **Merge y despliegue a producción:** expresamente fuera de esta fase; el PR #8 queda abierto para revisión y aprobación humana.
+
+---
+
+## CIERRE COMERCIAL — LISTO PARA CLIENTES (21 DIC 2026)
+
+### Estado de la rama y del PR
+
+| Campo | Valor |
+|---|---|
+| Rama | `release/castroso-1.0-cierre-final` |
+| Base (`main`) | `caf1fbab0c35d02ed3c27498b5f8d41987115791` |
+| Commit de implementación | `e652ff21415f2bf249f7eb4b43cd13f4724ef6f7` (`feat(release): claridad comercial, CTA y plan de primera semana`) |
+| Pull Request | [#8](https://github.com/castroproh/castroso-web/pull/8) — abierto, no draft, `MERGEABLE` |
+| CI del PR (commit de implementación) | Run [50760203342](https://github.com/castroproh/castroso-web/actions/runs/50760203342): `build` en `success` (10 s); `deploy` **skipped** |
+| Producción | **Sin cambios**: sin merge ni deploy; `.github/workflows/deploy.yml` intacto |
+
+**Alcance de esta fase:** revisión del sitio como cliente, claridad de los 13 servicios, CTAs directos a Instagram, limpieza de copy defensivo, mejoras de accesibilidad/contraste, plan comercial interno de primera semana y propuesta responsable de portafolio. Se conservó el diseño editorial; no se añadieron formularios, newsletter, analítica, canales nuevos ni sistemas de captación. Las tarifas siguen con `price_confirmed: false`.
+
+### Implementado
+
+- **Servicios explicados para vender:** los 13 servicios activos de `data/services.json` incorporan `problem`, `for_who` y `delivers`; `/servicios/` los muestra en un bloque `dl.service-brief` («Problema que resuelve», «Para quién es», «Qué entrega»), conserva «Ver entregables completos» y cambia el CTA a «Cotizar por Instagram». Se actualizaron descripciones y ejemplos para lenguaje de cliente.
+- **Contacto directo por Instagram:** `@castroso.jpg` aparece como enlace en la topbar, el header («Escríbeme»), el hero («Cotizar por Instagram» + «Respuesta directa por DM»), las fichas de servicio, la ficha de proyecto («Quiero algo así»), el CTA final y el footer. El aviso de privacidad y la página de contacto siguen siendo el canal informativo, sin formularios.
+- **Copy comercial sin frases defensivas:** se reescribieron hero, manifiesto, teaser de estudio, proceso, portafolio, servicios, paquetes, estudio, contacto y notas de imagen de proyectos. Se eliminaron frases como «sin métricas inventadas», «no se presentan clientes» y «sin letras chiquitas»; los validadores bloquean su reaparición.
+- **Portafolio más claro:** se simplificaron resúmenes y descripciones de los 7 proyectos y se añadió `aria-hidden` a las iniciales decorativas del diptico de estudio. La galería usa el `alt` de cada pieza como nota de respaldo cuando no hay `gallery_notes`.
+- **Accesibilidad y contraste:** se añadieron los tonos de texto `--azul-texto: #5B8CFF` y `--rojo-texto: #F0464F` para etiquetas pequeñas sobre fondos oscuros; los acentos de proyecto usan `color-mix` para mantener contraste AA; se corrigió la etiqueta de la tarjeta de Zilo (texto oscuro sobre pastilla oscura) y se reforzaron grises sobre papel en portada y manifiesto. El texto decorativo con trazo transparente quedó marcado como `aria-hidden`.
+- **Validadores:** `scripts/check-site.mjs` y `scripts/check-pages-export.mjs` exigen los campos `problem`/`for_who`/`delivers` y sus etiquetas renderizadas (13 veces cada una), Instagram visible en la portada y ausencia de las frases defensivas bloqueadas.
+- **Documentos internos nuevos (fuera de `dist/`):**
+  - [Plan comercial — primera semana](docs/cierre-1.0/PLAN_COMERCIAL_PRIMERA_SEMANA.md): 3 servicios vendibles (Presencia Básica $1,200, Presencia con Identidad $2,400, Presencia Completa $4,500 MXN/mes, **propuestas no confirmadas**), qué incluye y qué queda fuera, condiciones sugeridas, 4 plantillas naturales para Instagram y método de prospección local de 7 días.
+  - [Propuesta de portafolio responsable](docs/cierre-1.0/PROPUESTA_PORTAFOLIO_RESPONSABLE.md): Opción A recomendada (publicar solo los 2 proyectos internos hasta obtener autorización escrita), Opción B por proyecto, mensaje para pedir permiso y pasos técnicos. **No aplicada**; los 5 proyectos de cliente siguen publicados en esta rama.
+- **Auditoría de permisos actualizada:** enlace a la propuesta concreta y constancia de que no se cambió la publicación de ningún proyecto.
+
+### Verificación final (21 dic 2026)
+
+| Comprobación | Resultado |
+|---|---|
+| `BASE_PATH=/castroso-web/ SITE_URL=https://castroproh.github.io npm run launch:check` | Exit 0; build: 15 HTML y 385 archivos; `check`: 15 HTML, 12 URLs en sitemap, 7 proyectos, 1285 referencias locales, 4 destacados, 50 piezas de galería, 58 medios; `check:integration`: contrato de privacidad correcto; `check:pages`: 15 HTML, 12 URLs, 385 archivos, 13.9 MB, captación pública desactivada, sin PHP/`.env`/bases/secretos. |
+| Playwright (Chromium real, preview local) | 15 páginas × 2 anchos (390, 1440) = 30 vistas + 13 rutas × 5 anchos adicionales (320, 360, 430, 768, 1024) = 95 vistas; **0** errores de consola, **0** errores de página, **0** peticiones fallidas, **0** imágenes rotas, **0** enlaces locales/activos rotos (62 enlaces internos y 414 referencias de assets comprobadas), **0** desbordes horizontales, **0** problemas de landmarks/encabezados/alt/ids, **0** formularios, **0** rastreadores, **0** coincidencias de nombre personal. Menú móvil y foco del skip-link verificados; Instagram externo responde `200`. |
+| Auditoría de contraste | 7 rutas × 2 anchos (390, 1440): **0** fallos de contraste en texto visible; los únicos elementos con trazo transparente son decorativos y están bajo `aria-hidden`. |
+| Privacidad y artefacto | `dist/` no contiene los documentos internos; sin formularios, newsletter, endpoints ni analítica; JSON-LD `Organization`/`WebSite`; `price_confirmed: false` en los 3 paquetes. |
+| CRM, cuentas, base y respaldos | Sin cambios en esta fase. SHA-256 de `database/database.sqlite` sigue en `40190d7ed13ad3a70ca441319b29297f9cc503264eebd52ef9310c6363d9db64`; 10 respaldos locales con sus 10 `.sha256` (20 archivos) intactos. |
+| Workflow | `.github/workflows/deploy.yml` sin cambios; `deploy` skipped. |
+
+### Decisiones humanas pendientes
+
+1. **Portafolio sin autorización escrita:** aprobar o rechazar la Opción A de [PROPUESTA_PORTAFOLIO_RESPONSABLE.md](docs/cierre-1.0/PROPUESTA_PORTAFOLIO_RESPONSABLE.md). Mientras no se apruebe, los 5 proyectos de cliente siguen publicados en la rama y **no debe hacerse merge/deploy** sin asumir esa decisión.
+2. **Tarifas definitivas:** los 3 paquetes siguen en `$1,200 / $2,400 / $4,500 MXN/mes` como propuesta (`price_confirmed: false`). Confirmar precio y forma de cobro (mensual o pago único) antes de cotizar.
+3. **Revisión legal externa** del aviso de privacidad, si se requiere.
+4. **2FA y respaldo externo del CRM:** siguen pendientes según `docs/cierre-1.0/CRM_2FA_Y_RESPALDO_EXTERNO.md`; no se tocaron en esta fase.
+5. **Merge y despliegue:** fuera de alcance; el PR #8 queda abierto para revisión humana.
+
+### Cómo empezar a ofrecer CASTROSO esta semana
+
+1. Revisar y aprobar (o ajustar) los 3 servicios y precios propuestos en [PLAN_COMERCIAL_PRIMERA_SEMANA.md](docs/cierre-1.0/PLAN_COMERCIAL_PRIMERA_SEMANA.md).
+2. Armar una lista manual de 30 negocios locales de Culiacán y observar 10 perfiles por día; anotar una necesidad concreta de cada uno.
+3. Enviar de 5 a 8 mensajes personalizados al día desde `@castroso.jpg` con las plantillas naturales del plan (sin mensajes masivos ni automatización) y registrar respuestas en una hoja simple.
+4. Ante cada interesado, hacer las 5 preguntas de alcance y enviar cotización por escrito en menos de 24 horas, dejando claros entregables, límites, revisiones, precio propuesto y condiciones de pago.
+5. Pedir autorización escrita de portafolio a cada cliente que acepte y no publicar su trabajo hasta tenerla.
+
+> Este documento se añade en un commit posterior de solo documentación; el CI del PR se ejecutará de nuevo sobre ese commit. El commit de implementación de esta fase es `e652ff21415f2bf249f7eb4b43cd13f4724ef6f7`.
