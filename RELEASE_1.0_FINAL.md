@@ -6,7 +6,7 @@
 - **Commit de implementación verificado:** `8a02ed1288bcbcb9e635366ba4e5f53ceeb532a7` (`release: finalize CASTROSO 1.0 catalog, privacy and Pages checks`)
 - **Run de publicación verificado:** [50586039747](https://github.com/castroproh/castroso-web/actions/runs/50586039747) — `build` y `deploy` en `success`.
 
-> **Adenda de cierre 1.0 — 21 de diciembre de 2026.** La rama de revisión `release/castroso-1.0-cierre-final` agrega el cierre de identidad pública, rediseño editorial y auditorías, sin merge ni despliegue a producción. Ver la sección **«CIERRE 1.0 — IDENTIDAD PÚBLICA, REDISEÑO EDITORIAL Y AUDITORÍAS»** al final. El resto de este documento conserva el registro histórico de la publicación 1.0.
+> **Adenda de cierre 1.0 — 21 de diciembre de 2026.** La rama de revisión `release/castroso-1.0-cierre-final` agrega el cierre de identidad pública, rediseño editorial y auditorías, el cierre comercial y, al final, el **«CIERRE FINAL — PORTAFOLIO RESPONSABLE, PRECIOS CLAROS Y SALIDA A CLIENTES»**, sin merge ni despliegue a producción. El resto de este documento conserva el registro histórico de la publicación 1.0.
 
 ---
 
@@ -245,3 +245,69 @@ La comparación visual confirma: el inicio pasó de una portada tipo CV/personal
 5. Pedir autorización escrita de portafolio a cada cliente que acepte y no publicar su trabajo hasta tenerla.
 
 > Este documento se añade en un commit posterior de solo documentación; el CI del PR se ejecutará de nuevo sobre ese commit. El commit de implementación de esta fase es `e652ff21415f2bf249f7eb4b43cd13f4724ef6f7`.
+
+---
+
+## CIERRE FINAL — PORTAFOLIO RESPONSABLE, PRECIOS CLAROS Y SALIDA A CLIENTES (21 DIC 2026)
+
+### Estado de la rama y del PR
+
+| Campo | Valor |
+|---|---|
+| Rama | `release/castroso-1.0-cierre-final` |
+| Base (`main`) | `caf1fbab0c35d02ed3c27498b5f8d41987115791` |
+| Commit de implementación | `2e729fe98fa3756ccb6e829b6922003598aab006` (`feat(release): portafolio responsable y precios separados por modalidad`) |
+| Pull Request | [#8](https://github.com/castroproh/castroso-web/pull/8) — abierto, no draft, `MERGEABLE` |
+| CI del PR (commit de implementación) | Run [50766967094](https://github.com/castroproh/castroso-web/actions/runs/50766967094): `build` en `success` (22 s); `deploy` **skipped** |
+| Producción | **Sin cambios**: sin merge ni deploy; producción sigue en `caf1fbab0c35d02ed3c27498b5f8d41987115791`; `.github/workflows/deploy.yml` intacto |
+
+**Alcance de esta fase:** aplicar la Opción A del portafolio responsable, corregir la incoherencia entre precios mensuales y proyectos de pago único, actualizar la oferta inicial y el material de salida a clientes, y verificar el sitio sin merge ni despliegue. No se modificaron CRM, cuentas, base de datos ni respaldos.
+
+### Implementado
+
+- **Portafolio responsable (Opción A aplicada):**
+  - `data/projects.json`: los 5 proyectos de cliente (`la-pasadita`, `grizzlies`, `los-requintazos`, `zilo-movilidad-electrica`, `la-pasadita-stories`) quedaron en borrador (`published: false`, `featured: false`); los 2 proyectos internos (`identidad-castroso`, `sistema-editorial`) quedaron publicados y destacados (`published: true`, `featured: true`). Los datos de cliente se conservan para reactivarlos cuando exista autorización escrita.
+  - Se retiraron de `public/` los medios de los 5 proyectos de cliente y el video `public/assets/video/la-pasadita-logo-animacion.mp4`: **330 archivos (13 MB)** movidos —no borrados— a `assets-originals/respaldo-2026-12-21-portafolio-clientes/` (ignorado por Git). Verificación SHA-256: **330/330** archivos idénticos a `HEAD`, sin extras ni faltantes. `public/assets/images/proyectos/` y `public/assets/video/` quedaron vacíos; `public/assets/images/carrusel/` conserva exactamente los 7 PNG validados.
+  - `scripts/build.mjs` permite borradores sin exigir sus medios presentes (avisa por cada borrador) y mantiene las validaciones de los proyectos publicados. `scripts/check-site.mjs` exige los 5 borradores sin carpetas, fichas ni referencias en `public/`/`dist/`, los 2 internos destacados, la portada dinámica (`min(4, destacados)` = 2 tarjetas) y ausencia de `assets/images/proyectos/` y `assets/video/` en `dist/`.
+  - Copy de portada, portafolio y servicios ajustado para describir la selección como proyectos propios del estudio, sin mencionar clientes. Se conservó el crédito de **Santiel** en `identidad-castroso`.
+
+- **Precios claros y separados por modalidad:**
+  - `data/packages.json` ahora separa `projects` (3 proyectos de **pago único**: `inicial` $1,200, `profesional` $2,400, `integral` $4,500 MXN, con etiqueta `... · pago único (propuesta)`, `billing: "pago_unico"`, `price_confirmed: false`, entregables, límites, `timeline` y `payment_terms` 50 % de anticipo / 50 % contra entrega) y `monthly_services` (2 servicios **mensuales**: `contenido-mensual` y `mantenimiento-mensual`, `billing: "mensual"`, `price_label: "Tarifa mensual por confirmar"`, `price_confirmed: false`, `monthly_deliverables` con «Cada mes recibes» y límites). No se inventaron tarifas mensuales numéricas.
+  - `scripts/build.mjs` renderiza los grupos «Proyectos de pago único» y «Servicios mensuales», el bloque «Cada mes recibes» y `dl.package-terms` («Revisiones», «Plazo propuesto», «Forma de pago propuesta»); `public/assets/css/main.css` añade estilos para los grupos, la grilla mensual de 2 columnas y los términos.
+  - `data/services.json`: `soluciones-pyme.price_note` ahora remite a «los proyectos de pago único y los servicios mensuales propuestos».
+  - `scripts/check-site.mjs` y `scripts/check-pages-export.mjs` validan la nueva estructura, las etiquetas de pago único, «Tarifa mensual por confirmar», «Cada mes recibes», «Plazo propuesto», «Forma de pago propuesta» y bloquean tarifas `MXN/mes` y la expresión «paquetes mensuales» en `/servicios/`.
+  - `public/assets/images/carrusel/06_PAQUETES.png` se conserva como activo validado del carrusel (no está enlazado en el HTML público); contiene tarifas mensuales de una propuesta anterior y no debe usarse para vender hasta que el propietario apruebe tarifas y se actualice.
+
+- **Salida a clientes y material interno (fuera de `dist/`):**
+  - [Plan comercial — primera semana](docs/cierre-1.0/PLAN_COMERCIAL_PRIMERA_SEMANA.md) reescrito: oferta inicial sencilla y acotada usando servicios existentes (página web sencilla → proyecto «Inicial»; menú digital/catálogo sencillo cotizado por escrito; contenido mensual para redes con tarifa por confirmar), separación pago único vs. mensual, qué recibe el cliente cada mes, entregables/revisiones/plazo/forma de pago, límites claros, presentación breve de CASTROSO, 3 ejemplos legítimos (los 2 proyectos internos y el propio sitio/carrusel propio 01–05 y 07), priorización de negocios locales (menú digital, contenido para redes, página web sencilla), método de 7 días, plantillas naturales de Instagram y checklist antes de cotizar. No se regalan proyectos completos ni se trabaja sin alcance escrito.
+  - [Propuesta de portafolio responsable](docs/cierre-1.0/PROPUESTA_PORTAFOLIO_RESPONSABLE.md) y [Auditoría de permisos del portafolio](docs/cierre-1.0/AUDITORIA_PERMISOS_PORTAFOLIO.md) actualizadas con la Opción A ya aplicada, el detalle del respaldo privado y los pasos para reactivar proyectos solo con autorización escrita archivada.
+  - Contacto público único: Instagram `@castroso.jpg`; sin WhatsApp, formularios, newsletter ni analítica.
+
+### Verificación final (21 dic 2026)
+
+| Comprobación | Resultado |
+|---|---|
+| `BASE_PATH=/castroso-web/ SITE_URL=https://castroproh.github.io npm run launch:check` | Exit 0; build: **10 HTML** y **50 archivos** (33 assets copiados, 5 avisos de borradores); `check`: **10 HTML**, **7 URLs en sitemap**, **2 proyectos**, **520 referencias locales**, **2 destacados**, **8 piezas de galería**, **10 medios**; `check:integration`: contrato de privacidad correcto; `check:pages`: **10 HTML**, **7 URLs**, **50 archivos**, **1.6 MB**, captación pública desactivada, sin PHP/`.env`/bases/secretos. |
+| Playwright (Chromium real, preview local, `cierre-final-audit.mjs`) | **20 páginas × 2 anchos (390, 1440) = 60 vistas**; **0** errores de consola, **0** errores de página, **0** peticiones fallidas, **0** imágenes rotas, **0** enlaces locales rotos (15 enlaces internos y 207 referencias de assets comprobadas), **0** desbordes horizontales, **0** problemas de accesibilidad/landmarks/alt/ids, **0** coincidencias de nombre personal, **0** formularios, **0** rastreadores/fugas de privacidad, **0** referencias a clientes. Portada con **2 tarjetas** y **2 piezas vectoriales SVG**; `/servicios/` con **5 tarjetas** (3 proyectos de pago único + 2 servicios mensuales); `/proyectos/` con **2 tarjetas**; **5 rutas** de proyectos de cliente y **7 medios** de prueba de clientes devuelven **404**. **14 capturas** en `release-evidence/cierre-final/` (evidencia local no versionada). Reporte: `auditoria-visual-cierre-final.json` con **0 issues**. |
+| Auditoría de contraste (`cierre-final-contrast.cjs`) | **8 rutas × 2 anchos (390, 1440) = 16 vistas**: **0 fallos** de contraste; reporte local `auditoria-contraste-cierre-final.json`. |
+| Artefacto `dist/` y privacidad | `dist/proyectos/` contiene solo `index.html`, `identidad-castroso/index.html` y `sistema-editorial/index.html`; sin slugs, páginas ni medios de los 5 clientes; sin `assets/images/proyectos/` ni `assets/video/`; `dist/proyectos/identidad-castroso/index.html` conserva «Santiel» (2 menciones); los 7 PNG del carrusel están presentes; documentos internos fuera de `dist/`; `price_confirmed: false`; sin tarifas `MXN/mes` ni «paquetes mensuales» en `/servicios/`. |
+| CRM, cuentas, base y respaldos | Sin cambios en esta fase. SHA-256 de `database/database.sqlite`: `40190d7ed13ad3a70ca441319b29297f9cc503264eebd52ef9310c6363d9db64`; 10 respaldos locales con sus 10 `.sha256` (20 archivos) intactos. |
+| Workflow y CI | `.github/workflows/deploy.yml` sin cambios; run [50766967094](https://github.com/castroproh/castroso-web/actions/runs/50766967094) del commit `2e729fe`: `build` success (22 s), `deploy` skipped. |
+
+### Decisiones humanas pendientes
+
+1. **Aprobar el PR #8 y autorizar (o no) merge/despliegue:** la Opción A ya está aplicada en la rama; producción sigue en `caf1fba` hasta aprobación humana. No se hizo merge ni deploy.
+2. **Tarifas definitivas:** confirmar las tarifas de los 3 proyectos de pago único ($1,200 / $2,400 / $4,500 MXN, hoy propuestas con `price_confirmed: false`) y de los 2 servicios mensuales (hoy «Tarifa mensual por confirmar»). Confirmar también si se actualiza `06_PAQUETES.png` antes de usarlo comercialmente.
+3. **Revisión legal externa** del aviso de privacidad, si se requiere.
+4. **2FA y respaldo externo del CRM:** siguen pendientes según `docs/cierre-1.0/CRM_2FA_Y_RESPALDO_EXTERNO.md`; no se tocaron en esta fase.
+5. **Reactivación de proyectos de cliente:** solo con autorización escrita archivada fuera del repositorio; seguir la Opción B de la propuesta.
+
+### Salida a clientes: próximos pasos
+
+1. Aprobar el PR #8 y las tarifas propuestas (o ajustarlas) antes de cotizar.
+2. Ofrecer la oferta inicial acotada: página web sencilla (proyecto «Inicial»), menú digital/catálogo sencillo o contenido mensual para redes; explicar siempre modalidad, entregables, límites, revisiones, plazo y forma de pago.
+3. Usar solo los 3 ejemplos legítimos (proyectos internos y sitio propio); no mostrar trabajos de clientes sin autorización escrita.
+4. Armar una lista manual de 30 negocios locales de Culiacán, priorizar menú digital, contenido para redes y página web sencilla, y enviar 5–8 mensajes personalizados al día desde `@castroso.jpg` con las plantillas naturales del plan.
+5. Registrar respuestas, enviar cotización escrita en menos de 24 horas y pedir autorización escrita de portafolio a cada cliente que acepte.
+
+> Este documento se añade en un commit posterior de solo documentación; el CI del PR se ejecutará de nuevo sobre ese commit. El commit de implementación de esta fase es `2e729fe98fa3756ccb6e829b6922003598aab006`.
