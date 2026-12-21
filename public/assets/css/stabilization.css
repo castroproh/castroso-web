@@ -428,8 +428,9 @@
 }
 
 .project-card--layout-cutouts .project-card-tag {
-    color: var(--ink);
-    border-color: var(--line-ink-strong);
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
 }
 
 .project-card--layout-cutouts .project-card-index {
@@ -500,6 +501,12 @@
     color: var(--text-dim);
 }
 
+.footer-note a {
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .contact-start {
     display: flex;
     flex-direction: column;
@@ -539,7 +546,7 @@
     font-family: var(--font-mono);
     font-size: 0.7rem;
     line-height: 1.6;
-    color: var(--azul);
+    color: var(--azul-texto);
 }
 
 .contact-steps strong {

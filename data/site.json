@@ -2,7 +2,7 @@
     "studio": {
         "name": "CASTROSO.JPG",
         "tagline": "CREA. EXPERIMENTA. COMPARTE.",
-        "description": "CASTROSO.JPG es un estudio creativo independiente de desarrollo web, programación y diseño digital desde Culiacán, Sinaloa, México. Portafolio y servicios de desarrollo frontend, diseño gráfico, contenido digital y soluciones digitales para negocios.",
+        "description": "CASTROSO.JPG es un estudio creativo independiente en Culiacán, Sinaloa. Diseña y desarrolla páginas web, identidades visuales, catálogos, contenido digital y soluciones para negocios y proyectos independientes.",
         "location": "Culiacán, Sinaloa, México",
         "instagram": "https://www.instagram.com/castroso.jpg/",
         "email": "",
@@ -30,12 +30,12 @@
                 "Identidad visual",
                 "Contenido digital"
             ],
-            "description": "Práctica creativa independiente responsable de CASTROSO.JPG. Desarrollo frontend, programación y diseño gráfico con aprendizaje continuo y proyectos propios documentados."
+            "description": "Estudio creativo independiente en Culiacán, Sinaloa. Desarrollo web, programación, diseño gráfico y contenido digital para negocios y proyectos."
         }
     ],
     "seo": {
         "title": "CASTROSO.JPG — Desarrollo web y diseño digital en Culiacán",
-        "description": "CASTROSO.JPG es un estudio creativo independiente en Culiacán, Sinaloa. Desarrollo web, programación, diseño gráfico, contenido digital y soluciones digitales para negocios.",
+        "description": "Estudio creativo independiente en Culiacán, Sinaloa: páginas web, identidades visuales, catálogos, contenido digital y soluciones para negocios. Cotiza directo por Instagram.",
         "keywords": "desarrollo web, estudio de diseño, frontend, Vue 3, TypeScript, HTML, CSS, JavaScript, Python, diseño gráfico, identidad visual, contenido digital, Culiacán, Sinaloa, portafolio",
         "og_image": "/assets/images/og-default.jpg",
         "twitter_card": "summary_large_image"

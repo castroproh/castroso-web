@@ -552,6 +552,26 @@ const serviceCards = [...servicesHtml.matchAll(/data-service="([^"]+)"/g)].map(m
 expect(serviceCards.length === 13, `servicios/index.html: deben aparecer 13 servicios; hay ${serviceCards.length}.`);
 for (const service of activeServices) {
     expect(serviceCards.includes(service.id), `servicios/index.html: falta el servicio '${service.id}'.`);
+    for (const field of ['problem', 'for_who', 'delivers']) {
+        expect(typeof service[field] === 'string' && service[field].trim().length > 0,
+            `services.json: '${service.id}' no declara '${field}'.`);
+        if (service[field]) {
+            expect(servicesHtml.includes(escapeHtml(service[field])),
+                `servicios/index.html: falta '${field}' del servicio '${service.id}'.`);
+        }
+    }
+}
+expect((servicesHtml.match(/Problema que resuelve/g) || []).length === 13,
+    'servicios/index.html: cada servicio debe explicar qué problema resuelve.');
+expect((servicesHtml.match(/Para quién es/g) || []).length === 13,
+    'servicios/index.html: cada servicio debe indicar para quién es.');
+expect((servicesHtml.match(/Qué entrega/g) || []).length === 13,
+    'servicios/index.html: cada servicio debe indicar qué entrega.');
+expect(homeHtml.includes('instagram.com/castroso.jpg'),
+    'index.html: el contacto por Instagram debe ser visible desde la portada.');
+const publicHtmlText = htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+for (const phrase of [/sin métricas inventadas/i, /no se presentan clientes/i, /sin letras chiquitas/i]) {
+    expect(!phrase.test(publicHtmlText), `El sitio publica copy defensivo o genérico: ${phrase}`);
 }
 expect(packagesData.price_confirmed === false, 'packages.json: price_confirmed debe ser false.');
 expect((packagesData.packages || []).length === 3, 'packages.json: deben existir 3 paquetes.');

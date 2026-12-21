@@ -187,6 +187,17 @@ expect((servicesHtml.match(/class="service-chapter"/g) || []).length === 4,
     'servicios/index.html: deben aparecer las 4 categorías.');
 expect((servicesHtml.match(/data-service="/g) || []).length === 13,
     'servicios/index.html: deben aparecer 13 servicios.');
+for (const label of ['Problema que resuelve', 'Para quién es', 'Qué entrega']) {
+    expect((servicesHtml.match(new RegExp(label, 'g')) || []).length === 13,
+        `servicios/index.html: cada servicio debe mostrar '${label}'.`);
+}
+const homeHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+expect(/instagram\.com\/castroso\.jpg/i.test(homeHtml),
+    'index.html: falta el contacto visible por Instagram.');
+for (const phrase of [/sin métricas inventadas/i, /no se presentan clientes/i, /sin letras chiquitas/i]) {
+    expect(!phrase.test(htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n')),
+        `El sitio publica copy defensivo o genérico: ${phrase}`);
+}
 expect(!/service-price-launch/.test(servicesHtml), 'servicios/index.html: quedan precios duplicados dentro de las fichas.');
 for (const phrase of [
     'id="paquetes"',

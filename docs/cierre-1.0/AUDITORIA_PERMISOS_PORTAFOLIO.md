@@ -50,3 +50,9 @@
 2. Para Zilo, aclarar por escrito el alcance del trabajo y el permiso de uso de la marca del cliente.
 3. Si algún proyecto no cuenta con autorización, el propietario debe decidir si pasa a `published: false` en `data/projects.json`; cualquier cambio de ese tipo debe justificarse, validarse con `npm run launch:check` y desplegarse solo con aprobación humana.
 4. No modificar créditos ni retirar proyectos de forma automática sin esa decisión.
+
+## Propuesta concreta de cierre
+
+- La propuesta lista para revisar y aprobar está en [PROPUESTA_PORTAFOLIO_RESPONSABLE.md](PROPUESTA_PORTAFOLIO_RESPONSABLE.md) (21 dic 2026).
+- **No se aplicó ningún cambio de publicación en esta rama:** los 5 proyectos de cliente siguen `published: true` y los 2 internos siguen publicados; los destacados de portada no se alteraron.
+- Cualquier retiro de proyectos o medios debe ir en un commit separado y explícito, solo después de la aprobación del propietario.

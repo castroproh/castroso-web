@@ -3,13 +3,16 @@
     {
       "id": "desarrollo-web",
       "name": "Desarrollo web",
-      "description": "Desarrollo de páginas web, landing pages, portafolios, catálogos digitales e interfaces web. Enfoque en frontend, corrección de bugs, mejoras responsive y mantenimiento de sitios. Adaptaciones en proyectos Laravel cuando el alcance esté dentro de las capacidades.",
+      "description": "Páginas web, landing pages, portafolios y correcciones para negocios y proyectos que necesitan funcionar bien en celular y escritorio.",
       "icon": "code",
       "services": [
         {
           "id": "desarrollo-frontend",
           "name": "Desarrollo frontend",
-          "description": "Interfaces web con HTML, CSS, JavaScript, Vue 3 y TypeScript. Corrección de bugs, mejoras responsive, mantenimiento de páginas web y prototipos de software.",
+          "description": "Páginas web, landing pages, portafolios y catálogos digitales hechos a medida con HTML, CSS y JavaScript.",
+          "problem": "Tu negocio no tiene página web, la que tiene se ve mal en celular o no explica con claridad qué ofreces y cómo contactarte.",
+          "for_who": "Negocios locales, emprendimientos y profesionales independientes que necesitan una presencia web clara y fácil de mantener.",
+          "delivers": "Sitio o landing page responsive, con estructura clara, carga rápida, SEO básico y archivos listos para publicar.",
           "includes": [
             "Páginas web informativas",
             "Landing pages",
@@ -26,15 +29,18 @@
           "price_confirmed": false,
           "price_note": "Según alcance y funcionalidades solicitadas",
           "examples": [
-            "Adaptaciones en proyectos Laravel, cuando el alcance esté dentro de sus capacidades"
+            "Ajustes y adaptaciones sobre proyectos Laravel existentes, previa revisión del alcance"
           ],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "prototipos",
           "name": "Prototipos y herramientas digitales",
-          "description": "Prototipos de software y herramientas digitales pequeñas en Python. Automatizaciones y utilidades para mejorar flujos de trabajo.",
+          "description": "Prototipos de software y herramientas digitales pequeñas en Python, Vue 3 y TypeScript.",
+          "problem": "Tienes una tarea repetitiva, una idea por probar o un flujo de trabajo manual que te quita tiempo.",
+          "for_who": "Profesionales, pequeños negocios y proyectos educativos que necesitan una herramienta sencilla o una automatización acotada.",
+          "delivers": "Prototipo funcional o automatización pequeña, con instrucciones de uso y alcance definido por escrito.",
           "includes": [
             "Prototipos de software educativo",
             "Automatizaciones en Python",
@@ -45,13 +51,16 @@
           "price_confirmed": false,
           "price_note": "Según alcance y complejidad",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "mantenimiento-web",
           "name": "Mantenimiento web",
-          "description": "Corrección de detalles visuales, enlaces, estilos responsive y errores de interfaz en sitios existentes.",
+          "description": "Corrección de errores visuales, enlaces, estilos responsive y detalles de interfaz en sitios existentes.",
+          "problem": "Tu sitio ya existe pero tiene enlaces rotos, textos desalineados, fallas en celular o errores que afectan la imagen del negocio.",
+          "for_who": "Negocios y proyectos que ya tienen página web y necesitan una corrección puntual sin rehacer todo el sitio.",
+          "delivers": "Revisión del problema, corrección acotada, comprobación en distintos tamaños de pantalla y resumen de cambios.",
           "includes": [
             "Revisión del problema reportado",
             "Corrección acotada de HTML, CSS o JavaScript",
@@ -62,7 +71,7 @@
           "price_confirmed": false,
           "price_note": "Se revisa el sitio antes de cotizar",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         }
       ]
@@ -70,13 +79,16 @@
     {
       "id": "diseño-grafico",
       "name": "Diseño gráfico",
-      "description": "Diseño de identidades visuales, sistemas gráficos, piezas editoriales, cartelería, empaques y comunicación visual para marcas, emprendimientos y proyectos independientes.",
+      "description": "Identidades visuales, piezas editoriales, carteles y aplicaciones de marca para negocios, eventos y proyectos independientes.",
       "icon": "diseno",
       "services": [
         {
           "id": "identidad-visual",
           "name": "Identidad visual",
-          "description": "Creación de sistemas de marca completos: logotipo, isotipo, paleta cromática, tipografía, sistema gráfico, manual de identidad y aplicaciones base.",
+          "description": "Sistemas de marca completos: logotipo, isotipo, paleta, tipografía, manual y aplicaciones base.",
+          "problem": "Tu negocio no tiene logotipo, usa piezas distintas en cada publicación o su marca no se reconoce en mostrador, redes y papelería.",
+          "for_who": "Negocios, cafeterías, restaurantes, marcas personales y proyectos independientes que están empezando o quieren ordenar su imagen.",
+          "delivers": "Logotipo y variantes, paleta, tipografía, sistema gráfico, manual de identidad en PDF y aplicaciones base.",
           "includes": [
             "Imagotipo / Logotipo / Isotipo / Monograma",
             "Versiones color, monocromáticas y fondo oscuro/claro",
@@ -93,13 +105,16 @@
           "examples": [
             "Identidad visual CASTROSO.JPG"
           ],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "diseno-editorial",
           "name": "Diseño editorial",
-          "description": "Maquetación y diseño de publicaciones: zines, catálogos, portafolios, libros de artista, fanzines, revistas independientes y piezas impresas experimentales.",
+          "description": "Diseño y maquetación de publicaciones: catálogos, portafolios, zines, revistas y piezas impresas.",
+          "problem": "Tienes contenido listo pero se ve improvisado, no tiene una estructura clara o no está preparado para impresión.",
+          "for_who": "Proyectos que necesitan catálogo, portafolio, revista independiente, zine o publicación impresa.",
+          "delivers": "Concepto editorial, retículas, composición tipográfica y archivos finales listos para impresión o pantalla.",
           "includes": [
             "Concepto y estructura editorial",
             "Retículas y sistemas de página",
@@ -111,13 +126,16 @@
           "price_confirmed": false,
           "price_note": "Según páginas, complejidad y tirada",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "carteleria-afiches",
           "name": "Cartelería y afiches",
-          "description": "Diseño de carteles para eventos, conciertos, exposiciones, festivales y campañas visuales. Enfoque experimental, tipografía como imagen y composición de alto impacto.",
+          "description": "Carteles y afiches para eventos, conciertos, exposiciones, festivales y campañas.",
+          "problem": "Tu evento necesita un cartel que se entienda de lejos, se vea bien en redes y funcione al imprimirse.",
+          "for_who": "Eventos, colectivos, músicos, festivales, exposiciones y negocios que organizan promociones o campañas.",
+          "delivers": "Concepto visual, composición tipográfica, versiones para impresión y redes, y archivos listos para producción.",
           "includes": [
             "Concepto visual y composición",
             "Tipografía experimental / lettering",
@@ -129,7 +147,7 @@
           "price_confirmed": false,
           "price_note": "Según formato, complejidad y plazos",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         }
       ]
@@ -137,13 +155,16 @@
     {
       "id": "contenido-digital",
       "name": "Contenido digital",
-      "description": "Edición de reels, videos cortos, videos promocionales, miniaturas y material audiovisual para redes sociales. Adaptación y creación de contenido digital para plataformas sociales.",
+      "description": "Edición de reels, videos, miniaturas y piezas para redes sociales, con formato listo para publicar.",
       "icon": "video",
       "services": [
         {
           "id": "edicion-reels",
           "name": "Edición de Reels / Shorts / TikToks",
-          "description": "Edición vertical para redes sociales: cuts rápidos, subtítulos dinámicos, transiciones, música, efectos de sonido, color grading y formatos optimizados por plataforma.",
+          "description": "Edición vertical para Reels, Shorts y TikTok: ritmo, subtítulos, música y color.",
+          "problem": "Grabas videos para tu negocio pero no tienes tiempo o herramientas para editarlos con ritmo y subtítulos que se entiendan sin sonido.",
+          "for_who": "Negocios, creadores y marcas que publican video vertical y necesitan piezas constantes con buena presentación.",
+          "delivers": "Video vertical 9:16 con cortes, subtítulos revisados, música/SFX con licencia, color y exportación optimizada por plataforma.",
           "includes": [
             "Edición vertical 9:16 (1080x1920)",
             "Subtítulos automáticos + corrección manual",
@@ -156,13 +177,16 @@
           "price_confirmed": false,
           "price_note": "Según duración, complejidad y frecuencia",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "edicion-video",
           "name": "Edición de video",
-          "description": "Postproducción de piezas horizontales: videoclips, documentales, corporativos, aftermovies, cápsulas, tutoriales y contenido largo. Montaje narrativo, sonido, color y motion graphics.",
+          "description": "Postproducción de piezas horizontales: videoclips, cápsulas, tutoriales, aftermovies y video corporativo.",
+          "problem": "Tienes material grabado pero necesita montaje, sonido, color y una narrativa clara para presentarlo.",
+          "for_who": "Proyectos, empresas, músicos y eventos que necesitan un video terminado de mayor duración o formato horizontal.",
+          "delivers": "Montaje narrativo, mezcla básica de sonido, color, motion graphics y exportación en los formatos acordados.",
           "includes": [
             "Montaje narrativo / rítmico",
             "Diseño de sonido y mezcla básica",
@@ -175,13 +199,16 @@
           "price_confirmed": false,
           "price_note": "Según duración, complejidad, material bruto y plazos",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "miniaturas",
           "name": "Miniaturas y thumbnails",
-          "description": "Creación de miniaturas y thumbnails optimizados para aumentar el clic en plataformas de video y streaming.",
+          "description": "Miniaturas y thumbnails diseñados para destacar en plataformas de video y streaming.",
+          "problem": "Tus videos tienen buen contenido pero la miniatura no llama la atención o no se lee en pantalla pequeña.",
+          "for_who": "Creadores de contenido, canales de video y marcas que publican series o tutoriales en plataformas digitales.",
+          "delivers": "Miniatura legible, con jerarquía visual, branding consistente y archivos optimizados para web.",
           "includes": [
             "Diseño visual atractivo y legible",
             "Optimización para diferentes plataformas",
@@ -192,7 +219,7 @@
           "price_confirmed": false,
           "price_note": "Según complejidad y cantidad",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         }
       ]
@@ -200,13 +227,16 @@
     {
       "id": "soluciones-digitales",
       "name": "Soluciones digitales para negocios",
-      "description": "Catálogos, presentaciones digitales, organización de contenido y herramientas web sencillas para pequeñas empresas. Mejoras de experiencia de usuario y soluciones para establecer presencia digital.",
+      "description": "Catálogos, presentaciones, mejoras de experiencia y páginas sencillas para pequeñas empresas.",
       "icon": "tools",
       "services": [
         {
           "id": "catalogos",
           "name": "Catálogos digitales",
-          "description": "Organización y presentación de productos o servicios en formatos digitales. Catálogos interactivos para web y dispositivos móviles.",
+          "description": "Organización y presentación de productos o servicios en catálogos digitales para web y celular.",
+          "problem": "Tienes muchos productos o servicios y tus clientes no encuentran qué ofreces, precios o cómo pedir.",
+          "for_who": "Negocios con menú, lista de productos o servicios que necesitan un catálogo claro para compartir por Instagram o web.",
+          "delivers": "Contenido organizado, presentación visual de productos/servicios, navegación sencilla y versiones web y móvil.",
           "includes": [
             "Organización de contenido",
             "Presentación visual de productos/servicios",
@@ -217,13 +247,16 @@
           "price_confirmed": false,
           "price_note": "Según número de elementos y complejidad",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "presentaciones-digitales",
           "name": "Presentaciones digitales",
-          "description": "Diseño y desarrollo de presentaciones interactivas para negocios, eventos y propuestas comerciales.",
+          "description": "Presentaciones interactivas para ventas, eventos y propuestas comerciales.",
+          "problem": "Tu propuesta o presentación actual es un archivo plano que no se ve profesional ni se adapta a celular.",
+          "for_who": "Negocios, eventos y profesionales que presentan servicios, resultados o propuestas a clientes.",
+          "delivers": "Presentación con diseño coherente, contenido estructurado, elementos interactivos y versión para pantalla o web.",
           "includes": [
             "Diseño visual coherente",
             "Contenido estructurado y persuasivo",
@@ -234,13 +267,16 @@
           "price_confirmed": false,
           "price_note": "Según número de diapositivas y complejidad",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "mejoras-ux",
           "name": "Mejoras de experiencia de usuario",
-          "description": "Optimización de la experiencia de usuario en sitios web y herramientas digitales. Mejoras de navegación, accesibilidad y usabilidad.",
+          "description": "Revisión y mejora de navegación, usabilidad y accesibilidad en sitios y herramientas digitales.",
+          "problem": "Tu sitio recibe visitas pero la gente no encuentra lo que busca, se pierde en el menú o abandona antes de contactarte.",
+          "for_who": "Negocios y proyectos con un sitio existente que quieren ordenar la experiencia sin rediseñar todo desde cero.",
+          "delivers": "Auditoría de usabilidad, propuesta de mejoras de navegación y flujo, ajustes de accesibilidad básica y recomendaciones.",
           "includes": [
             "Auditoría de usabilidad",
             "Mejora de navegación y flujo",
@@ -252,13 +288,16 @@
           "price_confirmed": false,
           "price_note": "Según alcance y hallazgos",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         },
         {
           "id": "soluciones-pyme",
           "name": "Soluciones para pequeñas empresas",
-          "description": "Paquetes integrales para pequeñas empresas que necesitan establecer o mejorar su presencia digital: página web simple, menú digital, catálogo o conjunto de piezas coordinadas.",
+          "description": "Paquetes integrales para pequeñas empresas: página web, menú digital, catálogo y piezas coordinadas.",
+          "problem": "Tu negocio necesita presencia digital completa pero no sabe por dónde empezar ni quiere contratar piezas sueltas por separado.",
+          "for_who": "Pequeñas empresas, restaurantes, cafeterías y comercios que quieren ordenar su presencia digital en un solo proyecto.",
+          "delivers": "Página informativa simple, menú o catálogo digital, set de piezas coordinadas y mantenimiento básico acordado.",
           "includes": [
             "Página web informativa simple",
             "Menú digital con código QR",
@@ -270,11 +309,11 @@
           "price_confirmed": false,
           "price_note": "Paquete fijo según servicios incluidos. Consulta los paquetes mensuales propuestos en esta misma página.",
           "examples": [],
-          "cta_text": "Solicitar cotización",
+          "cta_text": "Cotizar por Instagram",
           "active": true
         }
       ]
     }
   ],
-  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Las tarifas de lanzamiento son propuestas y permanecen sin confirmar hasta la aprobación comercial definitiva; la conversación y la cotización escrita se acuerdan antes de empezar."
+  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Las tarifas de lanzamiento son propuestas y se confirman por escrito antes de empezar; la primera conversación y la cotización no tienen costo."
 }
