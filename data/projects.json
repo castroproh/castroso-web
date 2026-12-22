@@ -10,8 +10,8 @@
         "Diseño gráfico",
         "Audiovisual"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#A0592D",
@@ -23,7 +23,7 @@
       "cover": "/assets/images/proyectos/la-pasadita/logotipo-principal-1600.avif",
       "year": 2025,
       "image_label": "Identidad y aplicaciones",
-      "image_note": "El proyecto reúne el logotipo, sus variantes, páginas del manual de identidad y aplicaciones fotografiadas en fachada, papelería, vasos, mandil y stickers. No se presentan resultados de negocio ni métricas inventadas.",
+      "image_note": "Logotipo, variantes, páginas del manual de identidad y aplicaciones fotografiadas en fachada, papelería, vasos, mandil y stickers.",
       "cover_base": "/assets/images/proyectos/la-pasadita/logotipo-principal",
       "cover_widths": [
         480,
@@ -210,20 +210,20 @@
         "Identidad visual",
         "Diseño gráfico"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#7BAFD4",
       "layout": "mosaic",
       "cover_media": "grizzlies/escudo-principal",
       "cover_alt": "Escudo de Grizzlies",
-      "description": "Identidad visual para Grizzlies, proyecto de futbol americano. El sistema parte de una mascota frontal y un balón, y se extiende a wordmark, stickers, tablero de marca y aplicaciones en uniforme.",
-      "summary": "Identidad deportiva: oso, balón y wordmark para un equipo de futbol americano.",
+      "description": "Identidad visual para Grizzlies, proyecto de futbol americano. El sistema parte de una mascota frontal y un balón, y se extiende a logotipo, stickers, tablero de marca y aplicaciones en uniforme.",
+      "summary": "Identidad deportiva: oso, balón y logotipo para un equipo de futbol americano.",
       "cover": "/assets/images/proyectos/grizzlies/escudo-principal-1600.avif",
       "year": 2025,
       "image_label": "Sistema de identidad deportiva",
-      "image_note": "Escudo, mascota, wordmark, versiones monocromáticas, stickers, tablero de marca y aplicación en uniformes. Las imágenes son piezas gráficas y mockups del sistema, no fotografías de un partido.",
+      "image_note": "Escudo, mascota, logotipo, versiones monocromáticas, stickers, tablero de marca y aplicación en uniformes. Piezas gráficas y mockups del sistema.",
       "cover_base": "/assets/images/proyectos/grizzlies/escudo-principal",
       "cover_widths": [
         480,
@@ -276,7 +276,7 @@
           ],
           "width": 1600,
           "height": 800,
-          "alt": "Wordmark GRIZZLIES.",
+          "alt": "Logotipo GRIZZLIES con texto.",
           "fit": "contain"
         },
         {
@@ -367,8 +367,8 @@
         "Identidad visual",
         "Diseño gráfico"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#E83124",
@@ -380,7 +380,7 @@
       "cover": "/assets/images/proyectos/los-requintazos/logotipo-rojo-negro-1600.avif",
       "year": 2025,
       "image_label": "Identidad musical",
-      "image_note": "Logotipo, isologo, versiones cromáticas y tablero de marca. La guitarra se integra en la letra R y en el trazo del wordmark.",
+      "image_note": "Logotipo, versión con ícono, versiones de color y tablero de marca. La guitarra se integra en la letra R y en el trazo del logotipo.",
       "cover_base": "/assets/images/proyectos/los-requintazos/logotipo-rojo-negro",
       "cover_widths": [
         480,
@@ -421,7 +421,7 @@
           ],
           "width": 1600,
           "height": 1600,
-          "alt": "Isologo R con guitarra en rojo y negro.",
+          "alt": "Logotipo con la R y la guitarra en rojo y negro.",
           "fit": "contain"
         },
         {
@@ -488,20 +488,20 @@
         "Fotografía",
         "Diseño digital"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "contain",
       "accent": "#145BFF",
       "layout": "cutouts",
       "cover_media": "zilo-movilidad-electrica/aguila-pro",
       "cover_alt": "Scooter eléctrico",
-      "description": "Selección de recortes de producto para Zilo, línea de movilidad eléctrica. Scooters, bicicletas, motos y vehículos de carga se presentan sobre negro para destacar silueta, color y detalles.",
-      "summary": "Catálogo visual de movilidad eléctrica: nueve recortes de producto sobre negro.",
+      "description": "Catálogo de producto para Zilo, línea de movilidad eléctrica. Scooters, bicicletas, motos y vehículos de carga se presentan sobre fondo negro para destacar silueta, color y detalles.",
+      "summary": "Catálogo visual de movilidad eléctrica: nueve vehículos recortados sobre fondo negro.",
       "cover": "/assets/images/proyectos/zilo-movilidad-electrica/aguila-pro-920.avif",
       "year": 2025,
       "image_label": "Recortes de producto",
-      "image_note": "Nueve recortes de vehículos eléctricos sobre fondo negro, preparados para catálogo y web. Se mantiene la silueta y el color original de cada producto.",
+      "image_note": "Nueve vehículos eléctricos recortados sobre fondo negro, preparados para catálogo y web, con la silueta y el color original de cada producto.",
       "cover_base": "/assets/images/proyectos/zilo-movilidad-electrica/aguila-pro",
       "cover_widths": [
         480,
@@ -640,8 +640,8 @@
         "Diseño para redes",
         "Diseño gráfico"
       ],
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "media_type": "raster",
       "fit": "bleed",
       "accent": "#E52B35",
@@ -649,11 +649,11 @@
       "cover_media": "la-pasadita-stories/story-enero-4",
       "cover_alt": "Historias de La Pasadita",
       "description": "Serie de historias verticales para La Pasadita. Un sistema editorial para redes que combina ilustración, fotografía de producto, promociones y avisos de servicio, siempre dentro de la identidad de la marca.",
-      "summary": "Doce historias 9:16: ilustración, producto y avisos con la voz de La Pasadita.",
+      "summary": "Doce historias verticales para Instagram: ilustración, producto y avisos con la voz de La Pasadita.",
       "cover": "/assets/images/proyectos/la-pasadita-stories/story-enero-4-1080.avif",
       "year": 2026,
       "image_label": "Historias 9:16",
-      "image_note": "Doce piezas verticales de 1080 × 1920 para Instagram Stories. Mezclan ilustración, fotografía de producto, promociones y avisos operativos dentro de la identidad de La Pasadita.",
+      "image_note": "Doce piezas verticales de 1080 × 1920 px para Instagram Stories. Mezclan ilustración, fotografía de producto, promociones y avisos de servicio dentro de la identidad de La Pasadita.",
       "cover_base": "/assets/images/proyectos/la-pasadita-stories/story-enero-4",
       "cover_widths": [
         480,
@@ -822,12 +822,12 @@
         "Diseño gráfico"
       ],
       "year": 2026,
-      "featured": false,
+      "featured": true,
       "published": true,
       "media_type": "vector",
       "fit": "contain",
       "image_label": "Piezas vectoriales",
-      "image_note": "Las piezas de este proyecto son los archivos vectoriales originales del sistema de identidad (imagotipo, isotipo, monograma, logotipo y paleta). No son fotografías de impresos ni mockups.",
+      "image_note": "Archivos vectoriales originales del sistema de identidad: imagotipo, isotipo, monograma, logotipo y paleta oficial.",
       "cover": "/assets/logos/Imagotipo/Imagotipo_vertical_color.svg",
       "gallery": [
         "/assets/logos/Imagotipo/Imagotipo_horizontal_color.svg",
@@ -855,8 +855,8 @@
         "result": "Un sistema de identidad documentado y utilizable, con recursos vectoriales originales y criterios suficientes para mantener la coherencia de la marca en distintos soportes."
       },
       "credits": {
-        "direccion_arte": "Mateo",
-        "diseño_grafico": "Mateo",
+        "direccion_arte": "CASTROSO.JPG",
+        "diseño_grafico": "CASTROSO.JPG",
         "fotografia": "Santiel",
         "produccion_audiovisual": "Santiel"
       },
@@ -886,12 +886,12 @@
         "Diseño editorial"
       ],
       "year": 2026,
-      "featured": false,
+      "featured": true,
       "published": true,
       "media_type": "vector",
       "fit": "contain",
       "image_label": "Especímenes del sistema",
-      "image_note": "Se muestran el sistema gráfico editorial y el patrón derivado del isotipo en sus archivos vectoriales originales. No son fotografías de piezas impresas.",
+      "image_note": "Piezas vectoriales del sistema gráfico editorial y del patrón derivado del isotipo.",
       "cover": "/assets/images/Sistema_grafico_editorial.svg",
       "gallery": [
         "/assets/images/Patron_derivado_del_isotipo.svg",
@@ -915,8 +915,8 @@
         "result": "Un sistema editorial abierto, con reglas claras y margen para la experimentación tipográfica."
       },
       "credits": {
-        "direccion_arte": "Mateo",
-        "diseño_grafico": "Mateo"
+        "direccion_arte": "CASTROSO.JPG",
+        "diseño_grafico": "CASTROSO.JPG"
       },
       "meta": {
         "seo_title": "Sistema gráfico editorial CASTROSO.JPG — Diseño experimental",

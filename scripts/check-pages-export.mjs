@@ -87,7 +87,8 @@ const secretPatterns = [
     { pattern: /(DB_PASSWORD|MAIL_PASSWORD|TAVILY_API_KEY|APP_SECRET|CLIENT_SECRET)\s*=\s*/i, label: 'credencial' },
     { pattern: /BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY/i, label: 'llave privada' },
     { pattern: /localhost:\d+/i, label: 'URL localhost' },
-    { pattern: /127\.0\.0\.1/i, label: 'IP local' }
+    { pattern: /127\.0\.0\.1/i, label: 'IP local' },
+    { pattern: /\bMateo\b|Castro\s+Hernandez/i, label: 'nombre personal del propietario' }
 ];
 for (const file of files) {
     if (!textExtensions.test(file)) continue;
@@ -186,12 +187,28 @@ expect((servicesHtml.match(/class="service-chapter"/g) || []).length === 4,
     'servicios/index.html: deben aparecer las 4 categorías.');
 expect((servicesHtml.match(/data-service="/g) || []).length === 13,
     'servicios/index.html: deben aparecer 13 servicios.');
+for (const label of ['Problema que resuelve', 'Para quién es', 'Qué entrega']) {
+    expect((servicesHtml.match(new RegExp(label, 'g')) || []).length === 13,
+        `servicios/index.html: cada servicio debe mostrar '${label}'.`);
+}
+const homeHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+expect(/instagram\.com\/castroso\.jpg/i.test(homeHtml),
+    'index.html: falta el contacto visible por Instagram.');
+for (const phrase of [/sin métricas inventadas/i, /no se presentan clientes/i, /sin letras chiquitas/i]) {
+    expect(!phrase.test(htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n')),
+        `El sitio publica copy defensivo o genérico: ${phrase}`);
+}
 expect(!/service-price-launch/.test(servicesHtml), 'servicios/index.html: quedan precios duplicados dentro de las fichas.');
 for (const phrase of [
     'id="paquetes"',
     'data-package="inicial"', 'data-package="profesional"', 'data-package="integral"',
-    '$1,200 MXN/mes', '$2,400 MXN/mes', '$4,500 MXN/mes',
-    'precio no confirmado', 'Hasta 5 secciones o páginas', 'Hasta 8 secciones o páginas',
+    'data-package="contenido-mensual"', 'data-package="mantenimiento-mensual"',
+    'data-billing="pago_unico"', 'data-billing="mensual"',
+    'Proyectos de pago único', 'Servicios mensuales', 'Cada mes recibes',
+    '$1,200 MXN · pago único (propuesta)', '$2,400 MXN · pago único (propuesta)',
+    '$4,500 MXN · pago único (propuesta)', 'Tarifa mensual por confirmar',
+    'precio no confirmado', 'Plazo propuesto', 'Forma de pago propuesta', '50 % de anticipo',
+    'Hasta 5 secciones o páginas', 'Hasta 8 secciones o páginas',
     'Hasta 12 secciones o páginas', 'Una ronda de revisiones incluida.',
     'Dos rondas de revisiones incluidas.', 'Tres rondas de revisiones incluidas.',
     'Sin formulario de captación de datos', 'Sin e-commerce ni pasarela de pagos',
@@ -200,6 +217,10 @@ for (const phrase of [
 ]) {
     expect(servicesHtml.includes(phrase), `servicios/index.html: falta '${phrase}'.`);
 }
+expect(!/paquetes mensuales/i.test(servicesHtml),
+    'servicios/index.html: no debe presentar proyectos de una sola vez como paquetes mensuales.');
+expect(!/\$\d[\d,.]*\s*MXN\/mes/i.test(servicesHtml),
+    'servicios/index.html: no debe publicar tarifas mensuales numéricas sin aprobación.');
 
 // 8c. Carrusel: exactamente los siete PNG originales, sin duplicados.
 const expectedCarousel = [

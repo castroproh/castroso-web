@@ -1,0 +1,1201 @@
+/* ==========================================================================
+   CASTROSO.JPG — Portada editorial 1.0
+   --------------------------------------------------------------------------
+   Capa de dirección de arte para la portada: retícula de revista, prueba de
+   impresión, collage con proyectos reales y tipografía de archivo. No cambia
+   tokens, tipografías ni recursos: solo compone lo que ya existe.
+   ========================================================================== */
+
+.page-home {
+    overflow-x: clip;
+}
+
+.page-home .hero--zine {
+    min-height: 0;
+    padding-block: 0;
+    background:
+        linear-gradient(90deg, rgba(242, 240, 234, 0.035) 1px, transparent 1px) 0 0 / 25% 100%,
+        var(--ink);
+}
+
+.hero-zine-rule {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.hero-zine-rule span:nth-child(2) {
+    color: var(--paper);
+}
+
+.hero-zine-rule span:last-child {
+    text-align: right;
+}
+
+.page-home .hero--zine .hero-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(1.8rem, 4vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(2.3rem, 4.8vw, 4.6rem) clamp(1.8rem, 3.5vw, 3rem);
+}
+
+.page-home .hero--zine .hero-copy {
+    min-width: 0;
+    padding-top: 0.4rem;
+}
+
+.page-home .hero--zine .hero-kicker {
+    gap: 0.75rem;
+    margin-bottom: clamp(1rem, 2vw, 1.8rem);
+}
+
+.page-home .hero--zine .kicker-index {
+    border-radius: 0;
+    border-color: var(--paper);
+    color: var(--paper);
+}
+
+.page-home .hero--zine .hero-kicker > span:not(.kicker-index) {
+    color: var(--text-soft);
+}
+
+.page-home .hero--zine .hero-title {
+    max-width: none;
+    margin-bottom: clamp(1.1rem, 2.2vw, 1.8rem);
+    font-size: clamp(3.05rem, 5.6vw, 6.3rem);
+    line-height: 0.9;
+    letter-spacing: -0.072em;
+}
+
+.page-home .hero--zine .hero-line:nth-child(2) {
+    padding-left: 0.42em;
+}
+
+.page-home .hero--zine .hero-line:nth-child(3) {
+    padding-left: 0.08em;
+}
+
+.page-home .hero--zine .hero-line--accent {
+    font-size: 0.92em;
+    text-shadow: 4px 4px 0 var(--rojo);
+}
+
+.page-home .hero--zine .hero-lead {
+    max-width: 31em;
+    margin-bottom: clamp(1.3rem, 2.4vw, 2rem);
+    font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+    line-height: 1.7;
+    color: var(--text-soft);
+}
+
+.page-home .hero--zine .hero-actions {
+    gap: 0.85rem 1.2rem;
+    margin-bottom: 0.85rem;
+}
+
+.page-home .hero--zine .hero-direct {
+    margin: 0 0 clamp(1.3rem, 2.4vw, 1.9rem);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.page-home .hero--zine .hero-actions .btn-lg {
+    padding: 0.95rem 1.35rem;
+}
+
+.page-home .hero--zine .hero-disciplines {
+    gap: 0.55rem 1.2rem;
+    padding-top: 0.9rem;
+}
+
+.page-home .hero--zine .hero-disciplines li {
+    font-size: 0.76rem;
+}
+
+/* --------------------------------------------------------------------------
+   Collage de portada: dos proyectos reales, cinta adhesiva y marcas de corte
+   -------------------------------------------------------------------------- */
+
+.hero-collage {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(0.7rem, 1.4vw, 1.1rem);
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--ink-1);
+    border: 1px solid var(--line-strong);
+    box-shadow: 10px 10px 0 rgba(242, 240, 234, 0.06);
+}
+
+.hero-collage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(242, 240, 234, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 240, 234, 0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.75;
+}
+
+.hero-collage::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 46%;
+    aspect-ratio: 1;
+    right: -14%;
+    bottom: -18%;
+    border-radius: 50%;
+    background-image: radial-gradient(var(--rojo) 1.5px, transparent 1.8px);
+    background-size: 10px 10px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.hero-collage-head,
+.hero-collage-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.11em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.hero-collage-head {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-collage-foot {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+}
+
+.hero-collage-foot a {
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.hero-collage-stage {
+    position: relative;
+    min-height: clamp(460px, 39vw, 540px);
+    margin-block: 0.8rem;
+}
+
+.collage-mark {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--line-strong);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.collage-mark--tl {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+}
+
+.collage-mark--br {
+    right: 0;
+    bottom: 0;
+    border-width: 0 1px 1px 0;
+}
+
+.collage-piece {
+    position: absolute;
+    display: block;
+    padding: 0.55rem 0.55rem 0.65rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid rgba(8, 9, 11, 0.35);
+    box-shadow: 8px 8px 0 var(--accent, var(--azul));
+    text-decoration: none;
+    transition: transform var(--base), box-shadow var(--base);
+}
+
+.collage-piece--a {
+    top: 2%;
+    left: 0;
+    z-index: 2;
+    width: 56%;
+    transform: rotate(-1.8deg);
+}
+
+.collage-piece--b {
+    right: 0;
+    bottom: 2%;
+    z-index: 3;
+    width: 48%;
+    transform: rotate(2.2deg);
+    box-shadow: 8px 8px 0 var(--rojo);
+}
+
+.collage-piece:hover {
+    color: var(--ink);
+    transform: translateY(-5px) rotate(0deg);
+    box-shadow: 11px 12px 0 var(--accent, var(--azul));
+}
+
+.collage-piece--b:hover {
+    box-shadow: 11px 12px 0 var(--rojo);
+}
+
+.collage-tape {
+    position: absolute;
+    z-index: 4;
+    top: -9px;
+    left: 50%;
+    width: 74px;
+    height: 19px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(242, 240, 234, 0.52);
+    border-inline: 1px dashed rgba(8, 9, 11, 0.22);
+    box-shadow: 0 1px 3px rgba(8, 9, 11, 0.18);
+    pointer-events: none;
+}
+
+.collage-figure {
+    margin: 0;
+}
+
+.collage-media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    padding: 0.55rem;
+    overflow: hidden;
+    background: #e8e4db;
+    border-bottom: 1px solid rgba(8, 9, 11, 0.24);
+}
+
+.collage-piece--b .collage-media {
+    background: #dce6ef;
+}
+
+.collage-media img {
+    width: 100%;
+    height: 100%;
+    max-height: 285px;
+    object-fit: contain;
+}
+
+.collage-caption {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.15rem 0.55rem;
+    padding-top: 0.55rem;
+}
+
+.collage-index {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(8, 9, 11, 0.62);
+}
+
+.collage-cat {
+    align-self: center;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(8, 9, 11, 0.62);
+}
+
+.collage-caption strong {
+    grid-column: 1 / -1;
+    font-family: var(--font-display);
+    font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+}
+
+.collage-case {
+    grid-column: 1 / -1;
+    margin-top: 0.15rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid rgba(8, 9, 11, 0.2);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(8, 9, 11, 0.72);
+}
+
+.collage-ticket {
+    position: absolute;
+    z-index: 1;
+    top: 0.5%;
+    right: 1%;
+    display: flex;
+    width: 84px;
+    height: 106px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.55rem;
+    color: var(--paper);
+    background: var(--rojo);
+    background: color-mix(in srgb, var(--rojo) 84%, var(--ink));
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(4deg);
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.collage-ticket strong {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+}
+
+.collage-stamp {
+    position: absolute;
+    z-index: 4;
+    bottom: 1.2rem;
+    left: 0.3rem;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid rgba(242, 240, 234, 0.6);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.14em;
+    line-height: 1.55;
+    text-transform: uppercase;
+    transform: rotate(-5deg);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.page-home .hero--zine .hero-foot {
+    margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Manifiesto: pliego de papel con folio, capitular y nota al margen
+   -------------------------------------------------------------------------- */
+
+.zine-manifesto {
+    padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+
+.zine-manifesto .manifesto-grid {
+    position: relative;
+}
+
+.manifesto-folio {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: clamp(1.1rem, 2vw, 1.7rem);
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+}
+
+.zine-manifesto .manifesto-main h2 {
+    font-size: clamp(2.4rem, 4.6vw, 5rem);
+    letter-spacing: -0.055em;
+    line-height: 0.95;
+}
+
+.zine-manifesto .manifesto-main h2 em {
+    font-style: normal;
+    color: var(--azul);
+    text-shadow: 3px 3px 0 var(--rojo);
+}
+
+.zine-manifesto .manifesto-cols {
+    gap: clamp(1.2rem, 2.5vw, 2.4rem);
+    margin-top: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+.zine-manifesto .manifesto-cols p {
+    font-size: clamp(1rem, 1.1vw, 1.14rem);
+    line-height: 1.72;
+}
+
+.manifesto-dropcap {
+    float: left;
+    padding-right: 0.08em;
+    color: var(--azul);
+    font-family: var(--font-display);
+    font-size: 4.2em;
+    font-weight: 700;
+    line-height: 0.68;
+    text-shadow: 2px 2px 0 var(--rojo);
+}
+
+.manifesto-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    margin-top: clamp(1.5rem, 2.5vw, 2rem);
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line-ink);
+}
+
+.manifesto-sign {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+}
+
+.zine-manifesto .manifesto-aside {
+    position: relative;
+    padding-left: clamp(1rem, 2vw, 1.6rem);
+}
+
+.zine-manifesto .manifesto-aside::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 0;
+    background-image: radial-gradient(rgba(8, 9, 11, 0.14) 1px, transparent 1.2px);
+    background-size: 9px 9px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.manifesto-aside-quote {
+    padding-block: 0.8rem;
+    border-block: 1px solid var(--line-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Portafolio: hoja de contactos asimétrica con piezas reales
+   -------------------------------------------------------------------------- */
+
+.zine-featured {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.zine-featured::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(90deg, rgba(242, 240, 234, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(242, 240, 234, 0.025) 1px, transparent 1px);
+    background-size: 12.5% 100%, 100% 90px;
+}
+
+.zine-head {
+    border-top-width: 2px;
+    border-top-color: var(--paper);
+}
+
+.zine-head .section-head-title h2 em {
+    font-style: normal;
+    color: var(--rojo);
+    text-shadow: 3px 3px 0 var(--azul);
+}
+
+.zine-deck {
+    max-width: 48em;
+    margin: -0.8rem 0 clamp(1.8rem, 3.6vw, 3rem);
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--rojo);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+    color: var(--text-dim);
+}
+
+.zine-deck--dark {
+    color: var(--text-dim);
+}
+
+.zine-deck--paper {
+    border-left-color: var(--azul);
+    color: var(--ink-dim);
+}
+
+.zine-contact-sheet {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 1.8rem);
+    align-items: start;
+}
+
+.page-home .zine-contact-sheet .project-card {
+    min-width: 0;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid rgba(8, 9, 11, 0.55);
+    border-radius: 0;
+    box-shadow: 7px 7px 0 var(--accent, var(--azul));
+    transform: rotate(-0.6deg);
+}
+
+.page-home .zine-contact-sheet .project-card:nth-child(1) {
+    grid-column: 1 / 8;
+    grid-row: 1;
+}
+
+.page-home .zine-contact-sheet .project-card:nth-child(2) {
+    grid-column: 8 / 13;
+    grid-row: 1;
+    margin-top: clamp(2rem, 4vw, 4rem);
+    transform: rotate(1.1deg);
+}
+
+.page-home .zine-contact-sheet .project-card:nth-child(3) {
+    grid-column: 1 / 6;
+    grid-row: 2;
+    margin-top: clamp(1rem, 2vw, 2rem);
+    transform: rotate(0.6deg);
+}
+
+.page-home .zine-contact-sheet .project-card:nth-child(4) {
+    grid-column: 6 / 13;
+    grid-row: 2;
+    align-self: end;
+    margin-top: clamp(1rem, 2vw, 2rem);
+    transform: rotate(-0.4deg);
+}
+
+.page-home .zine-contact-sheet .project-card:nth-child(4) .project-card-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    height: 100%;
+}
+
+.page-home .zine-contact-sheet .project-card:nth-child(4) .project-card-media {
+    aspect-ratio: auto;
+    min-height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid rgba(8, 9, 11, 0.24);
+}
+
+.page-home .zine-contact-sheet .project-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-5px) rotate(0deg);
+    box-shadow: 10px 12px 0 var(--accent, var(--azul));
+}
+
+.page-home .zine-contact-sheet .project-card-link {
+    color: inherit;
+}
+
+.page-home .zine-contact-sheet .project-card-media {
+    aspect-ratio: 4 / 3;
+    padding: clamp(0.8rem, 1.8vw, 1.5rem);
+    background:
+        linear-gradient(rgba(8, 9, 11, 0.055) 1px, transparent 1px) 0 0 / 100% 25%,
+        #e8e4db;
+    border-bottom-color: rgba(8, 9, 11, 0.24);
+}
+
+.page-home .zine-contact-sheet .project-card--layout-mosaic .project-card-media {
+    aspect-ratio: 1 / 1;
+}
+
+.page-home .zine-contact-sheet .project-card-index {
+    top: 0.7rem;
+    left: 0.8rem;
+    color: rgba(8, 9, 11, 0.64);
+}
+
+.page-home .zine-contact-sheet .project-card-tag {
+    bottom: 0.7rem;
+    left: 0.8rem;
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+    border-radius: 0;
+}
+
+.page-home .zine-contact-sheet .project-card-body {
+    padding: 0.9rem 1rem 1rem;
+}
+
+.page-home .zine-contact-sheet .project-card-top {
+    color: rgba(8, 9, 11, 0.64);
+}
+
+.page-home .zine-contact-sheet .project-card-title {
+    font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.page-home .zine-contact-sheet .project-card-summary {
+    color: rgba(8, 9, 11, 0.72);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.page-home .zine-contact-sheet .project-card-cta {
+    border-top-color: rgba(8, 9, 11, 0.2);
+    color: var(--ink-soft);
+}
+
+.page-home .zine-contact-sheet .project-card:hover .project-card-cta {
+    color: var(--ink);
+}
+
+.zine-featured-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line-strong);
+}
+
+.zine-featured-foot .mono {
+    color: var(--text-dim);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Servicios: índice impreso sobre papel
+   -------------------------------------------------------------------------- */
+
+.page-home .zine-services {
+    position: relative;
+    padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+
+.page-home .zine-services .section-head {
+    border-color: var(--line-ink-strong);
+}
+
+.page-home .zine-services .section-head-title h2 em {
+    font-style: normal;
+    color: var(--rojo);
+    text-shadow: 2px 2px 0 var(--azul);
+}
+
+.page-home .zine-services .section-head .eyebrow,
+.page-home .zine-services .link-arrow {
+    color: var(--ink-soft);
+}
+
+.page-home .zine-services .discipline-list {
+    border-top: 2px solid var(--ink);
+}
+
+.page-home .zine-services .discipline-row {
+    border-bottom-color: var(--line-ink-strong);
+}
+
+.page-home .zine-services .discipline-row:hover {
+    background: linear-gradient(90deg, rgba(229, 43, 53, 0.09), transparent 60%);
+}
+
+.page-home .zine-services .discipline-index,
+.page-home .zine-services .discipline-count,
+.page-home .zine-services .discipline-arrow {
+    color: var(--ink-dim);
+}
+
+.page-home .zine-services .discipline-name {
+    color: var(--ink);
+}
+
+.page-home .zine-services .discipline-desc {
+    color: var(--ink-soft);
+}
+
+.page-home .zine-services .discipline-row:hover .discipline-name,
+.page-home .zine-services .discipline-row:hover .discipline-arrow {
+    color: var(--accent, var(--azul));
+}
+
+/* --------------------------------------------------------------------------
+   Ficha de estudio: una tarjeta de archivo, sin placas de personas
+   -------------------------------------------------------------------------- */
+
+.zine-studio .section-head {
+    border-color: var(--line-ink-strong);
+}
+
+.zine-studio .section-head-title h2 {
+    letter-spacing: -0.045em;
+}
+
+.zine-studio .section-head-title h2::first-line {
+    color: var(--ink);
+}
+
+.page-home .zine-studio .studio-teaser-grid {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: clamp(1.8rem, 4vw, 4.5rem);
+    margin-top: clamp(1rem, 2vw, 1.6rem);
+}
+
+.page-home .zine-studio .studio-teaser-type {
+    min-height: 0;
+}
+
+.studio-fiche {
+    position: relative;
+    display: flex;
+    width: min(100%, 390px);
+    min-height: clamp(300px, 30vw, 430px);
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 9px 9px 0 var(--rojo);
+    transform: rotate(-1.5deg);
+}
+
+.studio-fiche::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(8, 9, 11, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 9, 11, 0.04) 1px, transparent 1px);
+    background-size: 100% 25%, 25% 100%;
+    pointer-events: none;
+}
+
+.studio-fiche-top,
+.studio-fiche-bottom {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.studio-fiche-bottom {
+    text-align: right;
+}
+
+.page-home .studio-fiche .big-num {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    font-size: clamp(5rem, 11vw, 8.4rem);
+    font-weight: 700;
+    line-height: 0.75;
+    letter-spacing: -0.08em;
+    color: var(--azul);
+    -webkit-text-stroke: 0;
+    text-shadow: 5px 5px 0 var(--rojo);
+}
+
+.page-home .zine-studio .studio-teaser-copy {
+    gap: 1.2rem;
+}
+
+.page-home .zine-studio .studio-lead {
+    max-width: 34ch;
+    color: var(--ink-soft);
+}
+
+.studio-tags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line-ink-strong);
+}
+
+.studio-tags li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line-ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.studio-tags li:nth-child(odd) {
+    padding-right: 0.9rem;
+}
+
+.studio-tags li:nth-child(even) {
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--line-ink);
+}
+
+.studio-tags li span {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: var(--ink-dim);
+}
+
+.studio-teaser-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.studio-teaser-note {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+}
+
+.studio-seal {
+    padding: 0.4rem 0.6rem;
+    border: 2px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--ink);
+    transform: rotate(-2deg);
+}
+
+/* --------------------------------------------------------------------------
+   Proceso y cierre
+   -------------------------------------------------------------------------- */
+
+.page-home .zine-process .steps-grid {
+    margin-top: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.page-home .zine-process .step {
+    border-radius: 0;
+    border-top: 3px solid var(--rojo);
+    background: var(--ink-1);
+}
+
+.page-home .zine-process .step:nth-child(2) {
+    transform: translateY(1.4rem);
+}
+
+.page-home .zine-process .step-num {
+    color: var(--rojo-texto);
+}
+
+.zine-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(rgba(242, 240, 234, 0.16) 1px, transparent 1.4px) 0 0 / 12px 12px,
+        var(--azul);
+}
+
+.zine-cta::after {
+    content: "CASTROSO.JPG";
+    position: absolute;
+    z-index: -1;
+    right: -0.04em;
+    bottom: -0.28em;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 12rem);
+    font-weight: 700;
+    letter-spacing: -0.08em;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 240, 234, 0.22);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.zine-cta .cta-copy h2 {
+    text-shadow: 3px 3px 0 rgba(8, 9, 11, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    .page-home .hero--zine .hero-grid {
+        gap: 2rem;
+    }
+
+    .hero-collage-stage {
+        min-height: 450px;
+    }
+
+    .page-home .zine-contact-sheet .project-card:nth-child(4) .project-card-link {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-home .zine-contact-sheet .project-card:nth-child(4) .project-card-media {
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 1px solid rgba(8, 9, 11, 0.24);
+    }
+}
+
+@media (max-width: 900px) {
+    .page-home .hero--zine .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+    }
+
+    .page-home .hero--zine .hero-copy {
+        max-width: 680px;
+    }
+
+    .hero-collage {
+        width: 100%;
+        max-width: 620px;
+    }
+
+    .hero-collage-stage {
+        min-height: 500px;
+    }
+
+    .page-home .zine-studio .studio-teaser-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-fiche {
+        width: min(100%, 460px);
+    }
+
+    .page-home .zine-contact-sheet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-home .zine-contact-sheet .project-card:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+        margin-top: 0;
+        align-self: stretch;
+        transform: rotate(-0.4deg);
+    }
+
+    .page-home .zine-contact-sheet .project-card:nth-child(even) {
+        margin-top: 2.2rem;
+        transform: rotate(0.7deg);
+    }
+
+    .page-home .zine-contact-sheet .project-card:nth-child(4) .project-card-link {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 720px) {
+    .hero-zine-rule {
+        grid-template-columns: 1fr auto;
+    }
+
+    .hero-zine-rule span:last-child {
+        display: none;
+    }
+
+    .page-home .hero--zine .hero-title {
+        font-size: clamp(2.8rem, 12vw, 4.6rem);
+    }
+
+    .page-home .hero--zine .hero-line:nth-child(2) {
+        padding-left: 0.2em;
+    }
+
+    .page-home .hero--zine .hero-line--accent {
+        text-shadow: 2px 2px 0 var(--rojo);
+    }
+
+    .hero-collage-stage {
+        min-height: 430px;
+    }
+
+    .collage-ticket {
+        width: 72px;
+        height: 92px;
+    }
+
+    .collage-ticket strong {
+        font-size: 1.35rem;
+    }
+
+    .collage-stamp {
+        display: none;
+    }
+
+    .zine-manifesto .manifesto-main h2 {
+        font-size: clamp(2.2rem, 10vw, 3.5rem);
+    }
+
+    .manifesto-folio {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .manifesto-dropcap {
+        font-size: 3.4em;
+    }
+
+    .page-home .zine-contact-sheet {
+        grid-template-columns: 1fr;
+    }
+
+    .page-home .zine-contact-sheet .project-card:nth-child(n) {
+        margin-top: 0;
+        transform: none;
+    }
+
+    .page-home .zine-contact-sheet .project-card:nth-child(2) {
+        margin-top: 0.4rem;
+    }
+
+    .studio-tags {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-tags li:nth-child(odd),
+    .studio-tags li:nth-child(even) {
+        padding-inline: 0;
+        border-left: 0;
+    }
+
+    .page-home .zine-process .step:nth-child(2) {
+        transform: none;
+    }
+
+    .zine-cta::after {
+        font-size: 20vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-collage {
+        padding: 0.55rem;
+    }
+
+    .hero-collage-head,
+    .hero-collage-foot {
+        font-size: 0.5rem;
+    }
+
+    .hero-collage-stage {
+        min-height: 360px;
+    }
+
+    .collage-piece {
+        padding: 0.42rem 0.42rem 0.5rem;
+    }
+
+    .collage-media {
+        padding: 0.35rem;
+    }
+
+    .collage-caption strong {
+        font-size: 0.78rem;
+    }
+
+    .collage-cat,
+    .collage-case {
+        font-size: 0.46rem;
+    }
+
+    .collage-ticket {
+        top: 0;
+        right: 0;
+        width: 62px;
+        height: 80px;
+        padding: 0.4rem;
+        font-size: 0.4rem;
+    }
+
+    .collage-ticket strong {
+        font-size: 1.1rem;
+    }
+
+    .page-home .hero--zine .hero-actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .page-home .zine-studio .studio-fiche {
+        min-height: 250px;
+    }
+
+    .page-home .studio-fiche .big-num {
+        font-size: clamp(4.4rem, 22vw, 6.2rem);
+    }
+
+    .studio-teaser-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .collage-piece,
+    .page-home .zine-contact-sheet .project-card {
+        transition: none;
+    }
+
+    .collage-piece--a,
+    .collage-piece--b,
+    .page-home .zine-contact-sheet .project-card:nth-child(n) {
+        transform: none;
+    }
+
+    .page-home .zine-process .step:nth-child(2) {
+        transform: none;
+    }
+}

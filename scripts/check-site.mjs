@@ -279,6 +279,37 @@ const publishedProjects = projectData.projects.filter(project => project.publish
 const publishedSlugs = new Set(publishedProjects.map(project => project.slug));
 const expectedHtml = 8 + publishedProjects.length;
 
+// Estado seguro del portafolio: los 5 proyectos de cliente sin autorización
+// escrita verificable permanecen en borrador y sus medios viven fuera de public/.
+const draftClientSlugs = ['la-pasadita', 'grizzlies', 'los-requintazos', 'zilo-movilidad-electrica', 'la-pasadita-stories'];
+const internalProjectSlugs = ['identidad-castroso', 'sistema-editorial'];
+for (const slug of draftClientSlugs) {
+    const project = projectData.projects.find(item => item.slug === slug);
+    expect(Boolean(project), `projects.json: falta el proyecto en borrador '${slug}'.`);
+    if (project) {
+        expect(project.published === false, `projects.json: '${slug}' debe permanecer en borrador sin autorización escrita.`);
+        expect(project.featured === false, `projects.json: '${slug}' no debe estar destacado mientras esté en borrador.`);
+    }
+    expect(!publishedSlugs.has(slug), `El proyecto de cliente '${slug}' no debe publicarse sin autorización escrita.`);
+    expect(!fs.existsSync(path.join(publicDir, 'assets/images/proyectos', slug)),
+        `public/: retirar los medios del proyecto de cliente '${slug}'.`);
+    expect(!fs.existsSync(path.join(dist, 'proyectos', slug)),
+        `dist/proyectos/: no debe existir la ficha del proyecto de cliente '${slug}'.`);
+    expect(!fs.existsSync(path.join(dist, 'assets/images/proyectos', slug)),
+        `dist/: no deben publicarse imágenes del proyecto de cliente '${slug}'.`);
+}
+for (const slug of internalProjectSlugs) {
+    const project = projectData.projects.find(item => item.slug === slug);
+    expect(Boolean(project) && project.published !== false && project.draft !== true,
+        `projects.json: el proyecto interno '${slug}' debe seguir publicado.`);
+    expect(Boolean(project) && project.featured === true,
+        `projects.json: el proyecto interno '${slug}' debe estar destacado.`);
+}
+expect(!fs.existsSync(path.join(publicDir, 'assets/video/la-pasadita-logo-animacion.mp4')),
+    'public/: retirar el video de La Pasadita.');
+expect(!fs.existsSync(path.join(dist, 'assets/video/la-pasadita-logo-animacion.mp4')),
+    'dist/: no debe publicarse el video de La Pasadita.');
+
 // macOS puede crear .DS_Store incluso dentro de dist/. No es contenido del
 // sitio: se retira antes de validar para que el chequeo sea reproducible.
 function removeOSMetadata(directory) {
@@ -401,7 +432,9 @@ for (const location of sitemapLocations) {
 const homeHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const homeCards = [...homeHtml.matchAll(/data-project-slug="([^"]+)"/g)].map(match => match[1]);
 const featuredProjects = publishedProjects.filter(project => project.featured).slice(0, 4);
-expect(homeCards.length === 4, `La portada debe mostrar 4 proyectos destacados; muestra ${homeCards.length}.`);
+const expectedHomeCards = Math.min(4, publishedProjects.filter(project => project.featured).length);
+expect(homeCards.length === expectedHomeCards,
+    `La portada debe mostrar ${expectedHomeCards} proyectos destacados; muestra ${homeCards.length}.`);
 for (const project of featuredProjects) {
     expect(homeCards.includes(project.slug), `La portada no incluye el destacado '${project.slug}'.`);
 }
@@ -552,37 +585,98 @@ const serviceCards = [...servicesHtml.matchAll(/data-service="([^"]+)"/g)].map(m
 expect(serviceCards.length === 13, `servicios/index.html: deben aparecer 13 servicios; hay ${serviceCards.length}.`);
 for (const service of activeServices) {
     expect(serviceCards.includes(service.id), `servicios/index.html: falta el servicio '${service.id}'.`);
-}
-expect(packagesData.price_confirmed === false, 'packages.json: price_confirmed debe ser false.');
-expect((packagesData.packages || []).length === 3, 'packages.json: deben existir 3 paquetes.');
-const expectedPrices = { inicial: '$1,200 MXN/mes', profesional: '$2,400 MXN/mes', integral: '$4,500 MXN/mes' };
-expect(servicesHtml.includes('id="paquetes"'), 'servicios/index.html: falta la sección de paquetes.');
-const packageCards = [...servicesHtml.matchAll(/data-package="([^"]+)"/g)].map(match => match[1]);
-expect(packageCards.length === 3, `servicios/index.html: deben aparecer 3 paquetes; hay ${packageCards.length}.`);
-for (const [id, price] of Object.entries(expectedPrices)) {
-    const pack = (packagesData.packages || []).find(item => item.id === id);
-    expect(Boolean(pack), `packages.json: falta el paquete '${id}'.`);
-    expect(packageCards.includes(id), `servicios/index.html: falta el paquete '${id}'.`);
-    expect(servicesHtml.includes(price), `servicios/index.html: falta el precio propuesto '${price}'.`);
-    if (pack) {
-        expect(pack.price_confirmed === false, `packages.json: '${id}' debe mantener price_confirmed: false.`);
-        for (const deliverable of pack.deliverables || []) {
-            expect(servicesHtml.includes(escapeHtml(deliverable)),
-                `servicios/index.html: falta un entregable de '${id}'.`);
+    for (const field of ['problem', 'for_who', 'delivers']) {
+        expect(typeof service[field] === 'string' && service[field].trim().length > 0,
+            `services.json: '${service.id}' no declara '${field}'.`);
+        if (service[field]) {
+            expect(servicesHtml.includes(escapeHtml(service[field])),
+                `servicios/index.html: falta '${field}' del servicio '${service.id}'.`);
         }
-        for (const limit of pack.limits || []) {
-            expect(servicesHtml.includes(escapeHtml(limit)), `servicios/index.html: falta un límite de '${id}'.`);
-        }
-        for (const exclusion of pack.exclusions || []) {
-            expect(servicesHtml.includes(escapeHtml(exclusion)), `servicios/index.html: falta una exclusión de '${id}'.`);
-        }
-        expect(servicesHtml.includes(escapeHtml(pack.revisions)), `servicios/index.html: faltan revisiones de '${id}'.`);
     }
 }
+expect((servicesHtml.match(/Problema que resuelve/g) || []).length === 13,
+    'servicios/index.html: cada servicio debe explicar qué problema resuelve.');
+expect((servicesHtml.match(/Para quién es/g) || []).length === 13,
+    'servicios/index.html: cada servicio debe indicar para quién es.');
+expect((servicesHtml.match(/Qué entrega/g) || []).length === 13,
+    'servicios/index.html: cada servicio debe indicar qué entrega.');
+expect(homeHtml.includes('instagram.com/castroso.jpg'),
+    'index.html: el contacto por Instagram debe ser visible desde la portada.');
+const publicHtmlText = htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+for (const phrase of [/sin métricas inventadas/i, /no se presentan clientes/i, /sin letras chiquitas/i]) {
+    expect(!phrase.test(publicHtmlText), `El sitio publica copy defensivo o genérico: ${phrase}`);
+}
+expect(packagesData.price_confirmed === false, 'packages.json: price_confirmed debe ser false.');
+const projectPackages = packagesData.projects || [];
+const monthlyServices = packagesData.monthly_services || [];
+expect(projectPackages.length === 3, 'packages.json: deben existir 3 proyectos de pago único.');
+expect(monthlyServices.length >= 1, 'packages.json: debe existir al menos un servicio mensual.');
+const expectedProjectPrices = {
+    inicial: '$1,200 MXN · pago único (propuesta)',
+    profesional: '$2,400 MXN · pago único (propuesta)',
+    integral: '$4,500 MXN · pago único (propuesta)'
+};
+expect(servicesHtml.includes('id="paquetes"'), 'servicios/index.html: falta la sección de proyectos y servicios.');
+const packageCards = [...servicesHtml.matchAll(/data-package="([^"]+)"/g)].map(match => match[1]);
+expect(packageCards.length === 3 + monthlyServices.length,
+    `servicios/index.html: deben aparecer ${3 + monthlyServices.length} proyectos/servicios; hay ${packageCards.length}.`);
+for (const [id, priceLabel] of Object.entries(expectedProjectPrices)) {
+    const pack = projectPackages.find(item => item.id === id);
+    expect(Boolean(pack), `packages.json: falta el proyecto '${id}'.`);
+    expect(packageCards.includes(id), `servicios/index.html: falta el proyecto '${id}'.`);
+    expect(servicesHtml.includes(priceLabel), `servicios/index.html: falta el precio propuesto '${priceLabel}'.`);
+    if (pack) {
+        expect(pack.billing === 'pago_unico', `packages.json: '${id}' debe declararse de pago único.`);
+        expect(pack.price_confirmed === false, `packages.json: '${id}' debe mantener price_confirmed: false.`);
+        for (const field of ['purpose', 'revisions', 'timeline', 'payment_terms']) {
+            expect(typeof pack[field] === 'string' && pack[field].trim().length > 0,
+                `packages.json: '${id}' no declara '${field}'.`);
+            if (pack[field]) {
+                expect(servicesHtml.includes(escapeHtml(pack[field])),
+                    `servicios/index.html: falta '${field}' del proyecto '${id}'.`);
+            }
+        }
+        for (const field of ['deliverables', 'limits', 'exclusions']) {
+            for (const item of pack[field] || []) {
+                expect(servicesHtml.includes(escapeHtml(item)),
+                    `servicios/index.html: falta '${field}' del proyecto '${id}': ${item}`);
+            }
+        }
+    }
+}
+for (const service of monthlyServices) {
+    const label = service.id || 'sin-id';
+    expect(packageCards.includes(label), `servicios/index.html: falta el servicio mensual '${label}'.`);
+    expect(service.billing === 'mensual', `packages.json: '${label}' debe declararse mensual.`);
+    expect(service.price_confirmed === false, `packages.json: '${label}' debe mantener price_confirmed: false.`);
+    expect(servicesHtml.includes(escapeHtml(service.price_label)),
+        `servicios/index.html: falta la tarifa pendiente de '${label}'.`);
+    for (const field of ['purpose', 'revisions', 'timeline', 'payment_terms']) {
+        expect(typeof service[field] === 'string' && service[field].trim().length > 0,
+            `packages.json: '${label}' no declara '${field}'.`);
+        if (service[field]) {
+            expect(servicesHtml.includes(escapeHtml(service[field])),
+                `servicios/index.html: falta '${field}' del servicio mensual '${label}'.`);
+        }
+    }
+    for (const field of ['monthly_deliverables', 'limits', 'exclusions']) {
+        for (const item of service[field] || []) {
+            expect(servicesHtml.includes(escapeHtml(item)),
+                `servicios/index.html: falta '${field}' del servicio mensual '${label}': ${item}`);
+        }
+    }
+}
+expect(/Cada mes recibes/i.test(servicesHtml), 'servicios/index.html: falta aclarar qué recibe el cliente cada mes.');
+expect(/Plazo propuesto/i.test(servicesHtml), 'servicios/index.html: falta el plazo propuesto de los proyectos.');
+expect(/Forma de pago propuesta/i.test(servicesHtml), 'servicios/index.html: falta la forma de pago propuesta.');
 expect(/precio no confirmado/i.test(servicesHtml), 'servicios/index.html: falta la aclaración de precio no confirmado.');
 expect(/incluyen diseño y edición/i.test(servicesHtml), 'servicios/index.html: falta aclarar que incluyen diseño y edición.');
 expect(/no incluyen administración de cuentas ni publicación automática/i.test(servicesHtml),
     'servicios/index.html: falta aclarar que no incluyen administración de cuentas ni publicación automática.');
+expect(!/paquetes mensuales/i.test(servicesHtml),
+    'servicios/index.html: no debe presentar proyectos de una sola vez como paquetes mensuales.');
+expect(!/\$\d[\d,.]*\s*MXN\/mes/i.test(servicesHtml),
+    'servicios/index.html: no debe publicar tarifas mensuales numéricas sin aprobación.');
 
 // 11. Privacidad y contacto: aviso veraz, sin retratos personales ni duplicados del carrusel.
 const privacyHtml = fs.readFileSync(path.join(dist, 'privacidad/index.html'), 'utf8');
@@ -592,6 +686,20 @@ expect(/alojamiento/i.test(privacyHtml) && /registros t[eé]cnicos/i.test(privac
 expect(/instagram\.com\/castroso\.jpg/i.test(privacyHtml), 'privacidad/index.html: falta el canal oficial de Instagram.');
 expect(!/wa\.me|api\.whatsapp\.com/i.test(htmlFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n')),
     'El sitio publicado contiene un enlace de WhatsApp no autorizado.');
+const publicTextFiles = [
+    ...htmlFiles,
+    path.join(dist, 'assets/js/config.js'),
+    path.join(dist, 'manifest.json'),
+    path.join(dist, 'media-manifest.json'),
+    path.join(dist, 'build-info.json'),
+    path.join(dist, 'sitemap.xml'),
+    path.join(dist, 'robots.txt')
+].filter(file => fs.existsSync(file));
+const publicText = publicTextFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+expect(!/\bMateo\b|Castro\s+Hernandez/i.test(publicText),
+    'El sitio publicado todavía contiene el nombre personal del propietario.');
+expect(!/"@type"\s*:\s*"Person"/.test(publicText),
+    'El sitio publicado no debe declarar a una persona como autor u organización.');
 expect(!fs.existsSync(path.join(dist, 'assets/images/equipo')),
     'dist/ no debe incluir retratos personales (assets/images/equipo).');
 const distFiles = [];
@@ -604,6 +712,18 @@ const distFiles = [];
 })(dist);
 expect(!distFiles.some(file => /(^|\/)equipo\//.test(file) || /\s2\.(png|jpe?g|webp|avif|mp4)$/i.test(file)),
     'dist/ contiene retratos personales o archivos duplicados con sufijo " 2".');
+expect(!distFiles.some(file => file.startsWith('assets/images/proyectos/') || file.startsWith('assets/video/')),
+    'dist/ no debe contener medios de los proyectos de cliente en borrador.');
+const draftSlugPattern = new RegExp(
+    draftClientSlugs.map(slug => slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'i'
+);
+for (const file of distFiles) {
+    if (!/\.(html|css|js|json|xml|txt|webmanifest|svg)$/i.test(file)) continue;
+    const text = fs.readFileSync(path.join(dist, file), 'utf8');
+    expect(!draftSlugPattern.test(text),
+        `dist/${file}: contiene una referencia a un proyecto de cliente en borrador.`);
+}
 const carouselDir = path.join(dist, 'assets/images/carrusel');
 const expectedCarousel = [
     '01_CASTROSO.png', '02_QUIENES_SOMOS.png', '03_DISENO_GRAFICO.png', '04_DESARROLLO_WEB.png',
