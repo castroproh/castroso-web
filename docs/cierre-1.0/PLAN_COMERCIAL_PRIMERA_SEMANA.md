@@ -109,7 +109,7 @@ Los 2 servicios mensuales parten de `data/packages.json` y de la sección «Serv
 
 - **No mostrar** La Pasadita, Grizzlies, Los Requintazos, Zilo — Movilidad eléctrica ni La Pasadita — Stories: están en borrador (`published: false`) y sus medios se retiraron de `public/`. Solo se pueden mostrar cuando exista autorización escrita archivada fuera del repositorio.
 - No afirmar clientes, resultados, métricas ni experiencia que no se puedan comprobar.
-- Las 7 piezas propias del carrusel están en `public/assets/images/carrusel/`. La pieza `06_PAQUETES.png` contiene tarifas mensuales de una propuesta anterior y **no debe usarse para vender** hasta que el propietario apruebe tarifas y se actualice; para mostrar contenido propio usar las piezas 01–05 y 07.
+- Las 7 piezas propias del carrusel están en `public/assets/images/carrusel/`. La pieza `06_PAQUETES.png` se actualizó el 21 dic 2026 para mostrar 3 proyectos de pago único y 2 servicios mensuales, con las tarifas marcadas como propuesta; puede usarse para presentar la oferta, pero no como precios aprobados hasta confirmar tarifas.
 - El sitio en producción todavía no tiene esta versión: no compartir la URL de producción como si ya estuviera actualizada antes de que el PR #8 se apruebe, haga merge y se despliegue.
 
 ## 5. A quién priorizar esta semana
@@ -245,6 +245,6 @@ Confirmar con el propietario antes de usarlas en una cotización:
 - `data/packages.json` separa `projects` (3 proyectos de pago único) y `monthly_services` (2 servicios mensuales); todos mantienen `price_confirmed: false`. La sección `#paquetes` de `/servicios/` y los validadores reflejan esta separación, los plazos, la forma de pago y que no se publiquen tarifas mensuales numéricas sin aprobación.
 - El portafolio publicado muestra solo los 2 proyectos internos; los 5 de cliente están en borrador y sus medios están en `assets-originals/respaldo-2026-12-21-portafolio-clientes/`. Antes de mostrarlos o publicarlos hace falta autorización escrita archivada (ver [propuesta de portafolio responsable](PROPUESTA_PORTAFOLIO_RESPONSABLE.md)).
 - El sitio en producción sigue en la versión anterior hasta que el propietario apruebe el PR #8, haga merge y despliegue. No compartir la URL de producción como si ya tuviera los 2 proyectos internos ni prometer que el sitio nuevo ya está publicado.
-- El activo `public/assets/images/carrusel/06_PAQUETES.png` conserva tarifas mensuales de una propuesta anterior; se mantiene como archivo validado, pero no se usa para vender hasta que el propietario apruebe tarifas y se actualice.
+- La pieza `public/assets/images/carrusel/06_PAQUETES.png` ya está alineada con `data/packages.json`: 3 proyectos de pago único y 2 servicios mensuales, con tarifas marcadas como propuesta y servicios mensuales «por confirmar». No presentarla como precios definitivos hasta que el propietario apruebe las tarifas.
 - Decisiones pendientes: confirmar tarifas definitivas de los 3 proyectos y de los 2 servicios mensuales; aprobar el PR #8 y el despliegue; revisión legal externa del aviso de privacidad; 2FA y respaldo externo del CRM según `docs/cierre-1.0/CRM_2FA_Y_RESPALDO_EXTERNO.md` (no se tocaron en esta fase).
 - No se modificaron cuentas, CRM, base de datos ni respaldos. El contacto público sigue siendo solo Instagram.

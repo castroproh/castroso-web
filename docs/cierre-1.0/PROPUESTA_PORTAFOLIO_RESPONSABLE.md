@@ -42,7 +42,7 @@ Es la opción más responsable y permite desplegar el resto del sitio sin public
      - `public/assets/images/proyectos/la-pasadita-stories/` (incluye portada e imagen OG)
      - `public/assets/video/la-pasadita-logo-animacion.mp4`
    - **Verificación de integridad:** 330 archivos movidos, 13 MB; 330/330 tienen el mismo SHA-256 que la versión de `HEAD` en Git, sin archivos extra ni faltantes.
-   - `public/` conserva los recursos vectoriales de los 2 proyectos internos y exactamente los 7 PNG originales de `public/assets/images/carrusel/`.
+   - `public/` conserva los recursos vectoriales de los 2 proyectos internos y exactamente los 7 PNG de `public/assets/images/carrusel/` (la pieza `06_PAQUETES.png` se actualizó el 21 dic 2026; su original está en `assets-originals/carrusel-paquetes/`).
 
 3. **Build y validadores ajustados**
    - `scripts/build.mjs`: la validación de existencia de medios se omite para proyectos en borrador (`published: false` o `draft: true`), pero se mantiene la validación de estructura, rutas seguras, créditos y medios de los proyectos publicados. El build emite un aviso por cada borrador y no genera su ficha ni la incluye en manifiestos, sitemap o páginas.
@@ -53,7 +53,7 @@ Es la opción más responsable y permite desplegar el resto del sitio sin public
    - `BASE_PATH=/castroso-web/ SITE_URL=https://castroproh.github.io npm run launch:check` en verde:
      - Build: **10 HTML** y **50 archivos**.
      - `check`: **10 HTML**, **7 URLs en sitemap**, **2 proyectos**, **2 destacados**, **8 piezas de galería**, **10 medios**, 520 referencias locales.
-     - `check:pages`: **10 HTML**, **7 URLs**, **50 archivos**, **1.6 MB**, sin PHP, `.env`, bases de datos ni secretos.
+     - `check:pages`: **10 HTML**, **7 URLs**, **50 archivos**, **1.9 MB** (con la diapositiva 06 actualizada), sin PHP, `.env`, bases de datos ni secretos.
    - `dist/proyectos/` contiene solo `identidad-castroso` y `sistema-editorial`; `dist/` no contiene `assets/images/proyectos/` ni `assets/video/` ni referencias a los slugs de clientes.
    - Las 5 rutas de proyectos de cliente y los medios de prueba de clientes devuelven **404** en el preview local.
    - Pruebas Playwright en 390 px y 1440 px: la portada muestra **2 tarjetas destacadas** y el collage del hero usa las **2 portadas vectoriales SVG** internas; 0 imágenes rotas, 0 desbordes horizontales y 0 errores de consola.

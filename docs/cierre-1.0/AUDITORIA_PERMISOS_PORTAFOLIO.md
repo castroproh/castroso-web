@@ -12,7 +12,7 @@
 - Los medios de los 5 proyectos de cliente y el video de La Pasadita se movieron —no se borraron— a `assets-originals/respaldo-2026-12-21-portafolio-clientes/` (carpeta ignorada por Git): **330 archivos, 13 MB**, con **330/330 hashes SHA-256 idénticos** a la versión de `HEAD`.
 - No se encontró autorización escrita de publicación de los 5 proyectos de cliente en el repositorio, en `docs/` ni en los archivos locales revisados. No se inventó permiso ni se afirmó autorización de clientes.
 - Los 2 proyectos internos no dependen de permiso de un cliente externo. El crédito de fotografía/producción audiovisual de **Santiel** en `identidad-castroso` se conservó sin cambios.
-- `BASE_PATH=/castroso-web/ SITE_URL=https://castroproh.github.io npm run launch:check` quedó en verde con **10 HTML**, **7 URLs en sitemap**, **2 proyectos**, **2 destacados**, **50 archivos** y **1.6 MB**. El preview local devuelve **404** para las 5 rutas de clientes y para los medios de prueba de clientes.
+- `BASE_PATH=/castroso-web/ SITE_URL=https://castroproh.github.io npm run launch:check` quedó en verde con **10 HTML**, **7 URLs en sitemap**, **2 proyectos**, **2 destacados**, **50 archivos** y **1.9 MB** (incluye la diapositiva 06 actualizada). El preview local devuelve **404** para las 5 rutas de clientes y para los medios de prueba de clientes.
 - **Sin merge ni despliegue:** producción sigue en la versión anterior. El PR #8 queda abierto para la aprobación humana final.
 
 ## Resultado ejecutivo (estado actual)
@@ -46,7 +46,7 @@
 | Identidad visual CASTROSO.JPG (`identidad-castroso`) | Interno | **Publicado y destacado** | 5 | Vectoriales propios en `public/` | dirección de arte: CASTROSO.JPG; diseño gráfico: CASTROSO.JPG; fotografía: Santiel; producción audiovisual: Santiel | Proyecto propio; créditos de Santiel conservados sin cambios | Verificar que los créditos de Santiel sigan siendo exactos; no se alteraron en esta fase |
 | Sistema gráfico editorial (`sistema-editorial`) | Interno | **Publicado y destacado** | 3 | Vectoriales propios en `public/` | dirección de arte: CASTROSO.JPG; diseño gráfico: CASTROSO.JPG | Proyecto propio | Confirmar que la atribución al estudio es la deseada |
 
-> La portada muestra 2 tarjetas destacadas (`identidad-castroso` y `sistema-editorial`); el collage del hero usa sus 2 portadas vectoriales SVG. Las 5 fichas de cliente ya no se generan en `dist/`. En `public/` se conservan los recursos vectoriales internos y exactamente los 7 PNG originales de `public/assets/images/carrusel/` (no enlazados desde el sitio; la pieza `06_PAQUETES.png` contiene tarifas mensuales de una propuesta anterior y no debe usarse para vender hasta su actualización).
+> La portada muestra 2 tarjetas destacadas (`identidad-castroso` y `sistema-editorial`); el collage del hero usa sus 2 portadas vectoriales SVG. Las 5 fichas de cliente ya no se generan en `dist/`. En `public/` se conservan los recursos vectoriales internos y exactamente los 7 PNG de `public/assets/images/carrusel/` (no enlazados desde el sitio; la pieza `06_PAQUETES.png` se actualizó el 21 dic 2026 para coincidir con `data/packages.json` y su original está en `assets-originals/carrusel-paquetes/`).
 
 ## Respaldo privado de medios de clientes
 
