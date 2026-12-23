@@ -2,14 +2,15 @@
     "studio": {
         "name": "CASTROSO.JPG",
         "tagline": "CREA. EXPERIMENTA. COMPARTE.",
-        "description": "CASTROSO.JPG es un estudio creativo independiente en Culiacán, Sinaloa. Diseña y desarrolla páginas web, identidades visuales, catálogos, contenido digital y soluciones para negocios y proyectos independientes.",
+        "description": "Estudio creativo independiente de Culiacán, Sinaloa. Diseño editorial para restaurantes: menús, cartas de temporada y piezas gráficas. También desarrollamos identidad visual, páginas web y contenido digital para negocios y proyectos independientes.",
         "location": "Culiacán, Sinaloa, México",
         "instagram": "https://www.instagram.com/castroso.jpg/",
         "email": "",
         "whatsapp": "",
         "categories": [
-            "Desarrollo web",
+            "Diseño editorial",
             "Diseño gráfico",
+            "Desarrollo web",
             "Contenido digital",
             "Soluciones digitales para negocios"
         ]
@@ -18,6 +19,9 @@
         {
             "name": "CASTROSO.JPG",
             "roles": [
+                "Diseño editorial",
+                "Diseño gráfico",
+                "Identidad visual",
                 "Desarrollo web",
                 "Programación",
                 "HTML",
@@ -26,17 +30,15 @@
                 "Vue 3",
                 "TypeScript",
                 "Python",
-                "Diseño gráfico",
-                "Identidad visual",
                 "Contenido digital"
             ],
-            "description": "Estudio creativo independiente en Culiacán, Sinaloa. Desarrollo web, programación, diseño gráfico y contenido digital para negocios y proyectos."
+            "description": "Estudio creativo independiente en Culiacán, Sinaloa. Diseño editorial para restaurantes, identidad visual, desarrollo web y contenido digital."
         }
     ],
     "seo": {
-        "title": "CASTROSO.JPG — Desarrollo web y diseño digital en Culiacán",
-        "description": "Estudio creativo independiente en Culiacán, Sinaloa: páginas web, identidades visuales, catálogos, contenido digital y soluciones para negocios. Cotiza directo por Instagram.",
-        "keywords": "desarrollo web, estudio de diseño, frontend, Vue 3, TypeScript, HTML, CSS, JavaScript, Python, diseño gráfico, identidad visual, contenido digital, Culiacán, Sinaloa, portafolio",
+        "title": "CASTROSO.JPG — Diseño editorial de menús para restaurantes en Culiacán",
+        "description": "Diseño editorial para restaurantes en Culiacán: menús impresos y digitales, cartas de temporada y piezas gráficas. También identidad visual, web y contenido digital. Cotiza por Instagram.",
+        "keywords": "diseño editorial, diseño de menús, menú para restaurante, cartas de restaurante, diseño gráfico, restaurantes, cafeterías, Culiacán, Sinaloa, identidad visual, desarrollo web, contenido digital",
         "og_image": "/assets/images/og-default.jpg",
         "twitter_card": "summary_large_image"
     },
