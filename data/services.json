@@ -114,7 +114,7 @@
           "description": "Diseño editorial para restaurantes y publicaciones: menús, cartas de temporada, catálogos, portafolios, zines y piezas impresas o digitales.",
           "problem": "Cuando una carta o publicación reúne mucha información, una jerarquía clara ayuda a recorrer el contenido y mantenerlo coherente con la identidad visual.",
           "for_who": "Restaurantes, cafeterías, panaderías y proyectos que necesitan menús, cartas, catálogos, portafolios, zines u otras publicaciones.",
-          "delivers": "Concepto editorial, organización del contenido, retículas, composición tipográfica y archivos finales adaptados a los formatos acordados para pantalla o producción impresa.",
+          "delivers": "Concepto editorial, organización del contenido, retículas, composición tipográfica y archivos finales adaptados a los formatos acordados para pantalla o producción impresa según las especificaciones facilitadas. No incluye impresión física.",
           "includes": [
             "Diseño y maquetación de menús y cartas impresas o digitales",
             "Cartas de temporada y adaptaciones por sucursal, según alcance acordado",
@@ -316,5 +316,5 @@
       ]
     }
   ],
-  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Los precios se confirman por escrito antes de empezar; la primera conversación y la cotización no tienen costo. CASTROSO entrega diseño y archivos acordados; no incluye impresión física, instalación ni certificación de preflight."
+  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Los precios se confirman por escrito antes de empezar; la primera conversación y la cotización no tienen costo."
 }
