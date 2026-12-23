@@ -111,20 +111,21 @@
         {
           "id": "diseno-editorial",
           "name": "Diseño editorial",
-          "description": "Diseño y maquetación de publicaciones: catálogos, portafolios, zines, revistas y piezas impresas.",
-          "problem": "Tienes contenido listo pero se ve improvisado, no tiene una estructura clara o no está preparado para impresión.",
-          "for_who": "Proyectos que necesitan catálogo, portafolio, revista independiente, zine o publicación impresa.",
-          "delivers": "Concepto editorial, retículas, composición tipográfica y archivos finales listos para impresión o pantalla.",
+          "description": "Diseño editorial para restaurantes y publicaciones: menús, cartas de temporada, catálogos, portafolios, zines y piezas impresas o digitales.",
+          "problem": "Cuando una carta o publicación reúne mucha información, una jerarquía clara ayuda a recorrer el contenido y mantenerlo coherente con la identidad visual.",
+          "for_who": "Restaurantes, cafeterías, panaderías y proyectos que necesitan menús, cartas, catálogos, portafolios, zines u otras publicaciones.",
+          "delivers": "Concepto editorial, organización del contenido, retículas, composición tipográfica y archivos finales adaptados a los formatos acordados para pantalla o producción impresa según las especificaciones facilitadas. No incluye impresión física.",
           "includes": [
-            "Concepto y estructura editorial",
-            "Retículas y sistemas de página",
-            "Tratamiento tipográfico expresivo",
-            "Preparación para impresión (offset, risografía, digital)",
-            "Archivos finales listos para producción"
+            "Diseño y maquetación de menús y cartas impresas o digitales",
+            "Cartas de temporada y adaptaciones por sucursal, según alcance acordado",
+            "Organización de secciones, contenido y jerarquías tipográficas",
+            "Concepto editorial, retículas y composición de página",
+            "Catálogos, portafolios, zines y otras publicaciones",
+            "Archivos finales en formatos acordados; la producción física se contrata por separado"
           ],
-          "modalidad": "Por publicación / pieza",
+          "modalidad": "Por proyecto / publicación",
           "price_confirmed": false,
-          "price_note": "Según páginas, complejidad y tirada",
+          "price_note": "Cotización según páginas, formatos, complejidad y entregables acordados",
           "examples": [],
           "cta_text": "Cotizar por Instagram",
           "active": true
@@ -315,5 +316,5 @@
       ]
     }
   ],
-  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Las tarifas de lanzamiento son propuestas y se confirman por escrito antes de empezar; la primera conversación y la cotización no tienen costo."
+  "note": "Cada proyecto se cotiza según alcance, complejidad, plazos y derechos de uso. Los precios se confirman por escrito antes de empezar; la primera conversación y la cotización no tienen costo."
 }

@@ -1172,7 +1172,7 @@ function buildHomePage() {
         ...category,
         activeServices: (category.services || []).filter(service => service.active !== false)
     }));
-    const tickerItems = ['Desarrollo web', 'Frontend', 'Vue 3', 'TypeScript', 'Python', 'Diseño gráfico', 'Contenido digital', 'Soluciones digitales para negocios'];
+    const tickerItems = ['Diseño editorial para restaurantes', 'Menús impresos', 'Menús digitales', 'Cartas de temporada', 'Diseño gráfico', 'Identidad visual', 'Desarrollo web', 'Contenido digital'];
     const ticker = [...tickerItems, ...tickerItems].map(item => `<span>${e(item)}</span><i aria-hidden="true"></i>`).join('');
     const totalServices = categories.reduce((total, category) => total + countServices(category), 0);
 
@@ -1187,23 +1187,23 @@ function buildHomePage() {
         <div class="hero-copy">
             <div class="hero-kicker">
                 <span class="kicker-index">01</span>
-                <span>Desarrollo web, diseño y contenido · Culiacán</span>
+                <span>Diseño editorial para restaurantes · Culiacán</span>
             </div>
             <h1 id="hero-title" class="hero-title">
-                <span class="hero-line">Código claro.</span>
+                <span class="hero-line">Menús claros.</span>
                 <span class="hero-line">Diseño con</span>
                 <span class="hero-line hero-line--accent">intención<span class="hero-dot">.</span></span>
             </h1>
-            <p class="hero-lead">Páginas web, identidades visuales, catálogos y contenido para redes. CASTROSO.JPG trabaja con negocios y proyectos independientes que necesitan verse profesionales y explicar bien lo que hacen.</p>
+            <p class="hero-lead">Diseñamos menús impresos y digitales, cartas de temporada y piezas gráficas para restaurantes. También desarrollamos identidades visuales, páginas web y contenido digital para negocios y proyectos independientes.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary btn-lg" href="${igUrl}" target="_blank" rel="noopener noreferrer">Cotizar por Instagram <span aria-hidden="true">↗</span></a>
                 <a class="link-arrow" href="${asset('/servicios/')}">Ver servicios y planes <span aria-hidden="true">→</span></a>
             </div>
             <p class="hero-direct">Respuesta directa por DM · Culiacán, Sinaloa</p>
             <ul class="hero-disciplines" aria-label="Áreas de trabajo">
-                <li><span>01</span> Páginas web y desarrollo</li>
+                <li><span>01</span> Menús y diseño editorial</li>
                 <li><span>02</span> Identidad y diseño gráfico</li>
-                <li><span>03</span> Contenido y soluciones digitales</li>
+                <li><span>03</span> Web y contenido digital</li>
             </ul>
         </div>
         <div class="hero-collage" aria-label="Proyectos destacados del portafolio">
@@ -1856,12 +1856,12 @@ function buildServiciosPage() {
 <section class="page-hero page-hero--services" aria-labelledby="page-title">
     <div class="container">
         <div class="page-hero-top">
-            <span class="eyebrow">Servicios para negocios y proyectos</span>
+            <span class="eyebrow">Diseño editorial / Restaurantes / Negocios</span>
             <span class="mono">${pad(totalServices)} servicios / ${pad(servicesData.categories.length)} disciplinas</span>
         </div>
         <h1 id="page-title" class="page-title">Servicios</h1>
         <div class="page-hero-bottom">
-            <p class="page-subtitle">Desarrollo web, diseño gráfico, contenido digital y soluciones para negocios. Cada servicio explica qué problema resuelve, qué entrega y para quién es; el precio se cotiza por escrito según alcance.</p>
+            <p class="page-subtitle">Diseño editorial para restaurantes: menús impresos y digitales, cartas de temporada y piezas gráficas. También trabajamos identidad visual, desarrollo web y contenido digital. Cada proyecto se cotiza por escrito según alcance.</p>
             <p class="page-hero-note">Trabajo de forma directa: hablas con quien diseña y programa. Si algo no encaja con lo que ofrezco, te lo digo antes de cotizar.</p>
             <p class="page-hero-note"><a class="link-arrow" href="#paquetes">Ver proyectos y servicios propuestos <span aria-hidden="true">→</span></a></p>
         </div>
@@ -1924,7 +1924,7 @@ function buildEstudioPage() {
             <span class="eyebrow">Estudio / ${new Date().getFullYear()}</span>
             <span class="mono">${e(siteConfig.studio.location)}</span>
         </div>
-        <h1 id="page-title" class="studio-title">CASTROSO.JPG.<br>Desarrollo web<br>y diseño digital.</h1>
+        <h1 id="page-title" class="studio-title">CASTROSO.JPG.<br>Diseño editorial<br>y desarrollo digital.</h1>
         <div class="studio-hero-bottom">
             <p class="studio-hero-lead">${e(siteConfig.studio.description)}</p>
             <span class="mono">01 práctica / ${pad(servicesData.categories.length)} disciplinas / ${pad(totalServices)} servicios</span>
@@ -2107,7 +2107,7 @@ function buildContactoPage() {
         </div>
         <h1 id="page-title" class="page-title">Hablemos</h1>
         <div class="page-hero-bottom">
-            <p class="page-subtitle">Escríbeme por Instagram para cotizar una página web, una identidad visual o contenido para tu negocio. Te respondo con alcance, tiempos y precio.</p>
+            <p class="page-subtitle">Escríbeme por Instagram para cotizar el diseño de un menú, una carta de temporada o piezas gráficas para tu restaurante. También atendemos proyectos de identidad visual, web y contenido digital.</p>
             <p class="page-hero-note">El contacto es directo por Instagram; este sitio no tiene formularios ni recopila datos.</p>
         </div>
     </div>
