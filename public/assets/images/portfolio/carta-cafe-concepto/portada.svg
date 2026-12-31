@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Carta de temporada — Café de Barrio</title><desc id="desc">Ejercicio conceptual para una cafetería ficticia; no es un encargo comercial.</desc>
+
+<rect width="1200" height="900" fill="#EEE9DC"/><rect x="55" y="55" width="1090" height="790" fill="none" stroke="#18251D" stroke-width="3"/>
+<text x="100" y="130" fill="#187A50" font-family="monospace" font-size="20" letter-spacing="5">EJERCICIO CONCEPTUAL / SIN CLIENTE</text>
+<text x="95" y="285" fill="#18251D" font-family="Georgia,serif" font-size="110" font-weight="700">CAFÉ DE</text>
+<text x="95" y="400" fill="#18251D" font-family="Georgia,serif" font-size="110" font-weight="700">BARRIO.</text>
+<path d="M100 445H1100" stroke="#18251D" stroke-width="3"/>
+<text x="100" y="540" fill="#187A50" font-family="monospace" font-size="25" letter-spacing="5">CARTA DE TEMPORADA</text>
+<text x="100" y="615" fill="#18251D" font-family="Georgia,serif" font-size="36" font-style="italic">Café, pan y algo para quedarse.</text>
+<circle cx="920" cy="700" r="90" fill="#187A50"/><circle cx="920" cy="700" r="65" fill="none" stroke="#EEE9DC" stroke-width="3"/><path d="M885 700H955M920 665V735" stroke="#EEE9DC" stroke-width="8"/>
+<text x="100" y="790" fill="#18251D" font-family="monospace" font-size="18" letter-spacing="3">DISEÑO EDITORIAL / 2026</text>
+</svg>
