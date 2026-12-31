@@ -1165,9 +1165,9 @@ async function build() {
    -------------------------------------------------------------------------- */
 
 function buildHomePage() {
- const featured=data.projects.filter(p=>p.published!==false && p.draft!==true && p.featured).slice(0,4);
- const igUrl=site.studio.instagram;
- const categories=services.categories;
+ const featured=publishedProjects.filter(p=>p.featured).slice(0,4);
+ const igUrl=siteConfig.studio.instagram;
+ const categories=servicesData.categories;
  const totalServices=categories.reduce((n,c)=>n+(c.services||[]).filter(s=>s.active!==false).length,0);
  return `
 <section class="castroso-home" aria-labelledby="hero-title">
@@ -1224,7 +1224,7 @@ function buildProyectosPage() {
         </div>
         <h1 id="page-title" class="page-title">Portafolio</h1>
         <div class="page-hero-bottom">
-            <p class="page-subtitle">Desarrollo web, diseño gráfico y contenido digital. Una selección de proyectos propios del estudio, con sus piezas y recursos originales.</p>
+            <p class="page-subtitle">Branding, diseño gráfico, edición de video y proyectos digitales propios. Una selección de trabajos y ejercicios conceptuales identificados como tales.</p>
             <p class="page-hero-note">Cada ficha muestra contexto, entregables, imágenes y créditos para que veas cómo se resolvió el proyecto.</p>
         </div>
     </div>
