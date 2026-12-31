@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">CASTROSO.JPG — Branding, diseño y video</title><desc id="desc">Portada de una campaña de presentación propia de CASTROSO.JPG.</desc>
+
+<rect width="1200" height="900" fill="#08090B"/>
+<g stroke="#F2F0EA" opacity=".1" stroke-width="2"><path d="M80 0V900M240 0V900M400 0V900M560 0V900M720 0V900M880 0V900M1040 0V900"/><path d="M0 100H1200M0 260H1200M0 420H1200M0 580H1200M0 740H1200"/></g>
+<rect x="72" y="72" width="1056" height="12" fill="#145BFF"/>
+<text x="82" y="145" fill="#F2F0EA" font-family="monospace" font-size="24" letter-spacing="4">CASTROSO.JPG / CAMPAÑA PROPIA</text>
+<text x="65" y="370" fill="#F2F0EA" font-family="Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="-8">BRANDING.</text>
+<text x="65" y="505" fill="#145BFF" font-family="Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="-8">DISEÑO.</text>
+<text x="65" y="640" fill="#E52B35" font-family="Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="-8">VIDEO.</text>
+<text x="82" y="745" fill="#F2F0EA" font-family="monospace" font-size="22" letter-spacing="3">PIEZAS PARA PRESENTAR SERVICIOS Y PROCESO</text>
+<text x="1110" y="835" fill="#777" font-family="monospace" font-size="18" text-anchor="end">CULIACÁN / 2026</text>
+</svg>
