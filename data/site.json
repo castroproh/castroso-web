@@ -1,79 +1,75 @@
 {
-    "studio": {
-        "name": "CASTROSO.JPG",
-        "tagline": "CREA. EXPERIMENTA. COMPARTE.",
-        "description": "Estudio creativo independiente de Culiacán, Sinaloa. Diseño editorial para restaurantes: menús, cartas de temporada y piezas gráficas. También desarrollamos identidad visual, páginas web y contenido digital para negocios y proyectos independientes.",
-        "location": "Culiacán, Sinaloa, México",
-        "instagram": "https://www.instagram.com/castroso.jpg/",
-        "email": "",
-        "whatsapp": "",
-        "categories": [
-            "Diseño gráfico",
-            "Desarrollo web",
-            "Contenido digital",
-            "Soluciones digitales para negocios"
-        ]
-    },
-    "team": [
-        {
-            "name": "CASTROSO.JPG",
-            "roles": [
-                "Diseño editorial",
-                "Diseño gráfico",
-                "Identidad visual",
-                "Desarrollo web",
-                "Programación",
-                "HTML",
-                "CSS",
-                "JavaScript",
-                "Vue 3",
-                "TypeScript",
-                "Python",
-                "Contenido digital"
-            ],
-            "description": "Estudio creativo independiente en Culiacán, Sinaloa. Diseño editorial para restaurantes, identidad visual, desarrollo web y contenido digital."
-        }
-    ],
-    "seo": {
-        "title": "CASTROSO.JPG — Diseño editorial de menús para restaurantes en Culiacán",
-        "description": "Diseño editorial para restaurantes en Culiacán: menús impresos y digitales, cartas de temporada y piezas gráficas. También identidad visual, web y contenido digital. Cotiza por Instagram.",
-        "keywords": "diseño editorial, diseño de menús, menú para restaurante, cartas de restaurante, diseño gráfico, restaurantes, cafeterías, Culiacán, Sinaloa, identidad visual, desarrollo web, contenido digital",
-        "og_image": "/assets/images/og-default.jpg",
-        "twitter_card": "summary_large_image"
-    },
-    "navigation": [
-        {
-            "label": "Inicio",
-            "href": "/",
-            "active": true
-        },
-        {
-            "label": "Servicios",
-            "href": "/servicios/",
-            "active": false
-        },
-        {
-            "label": "Portafolio",
-            "href": "/proyectos/",
-            "active": false
-        },
-        {
-            "label": "Estudio",
-            "href": "/estudio/",
-            "active": false
-        },
-        {
-            "label": "Contacto",
-            "href": "/contacto/",
-            "active": false
-        }
-    ],
-    "colors": {
-        "negro-carbon": "#08090B",
-        "blanco-papel": "#F2F0EA",
-        "azul-electrico": "#145BFF",
-        "rojo-intenso": "#E52B35",
-        "verde-oscuro": "#187A50",
-        "gris-fotocopia": "#777777"
+  "studio": {
+    "name": "CASTROSO.JPG",
+    "tagline": "CREA. EXPERIMENTA. COMPARTE.",
+    "description": "Estudio creativo independiente de Culiacán, Sinaloa. Branding, logotipos, identidad visual, diseño gráfico y edición de video para negocios y proyectos independientes. Desarrollo web y soluciones digitales como líneas complementarias.",
+    "location": "Culiacán, Sinaloa, México",
+    "instagram": "https://www.instagram.com/castroso.jpg/",
+    "email": "",
+    "whatsapp": "",
+    "categories": [
+      "Diseño gráfico",
+      "Contenido digital",
+      "Desarrollo web",
+      "Soluciones digitales para negocios"
+    ]
+  },
+  "team": [
+    {
+      "name": "CASTROSO.JPG",
+      "roles": [
+        "Branding e identidad visual",
+        "Diseño de logotipos",
+        "Diseño gráfico",
+        "Diseño editorial",
+        "Edición de video",
+        "Contenido para redes",
+        "Desarrollo web",
+        "Programación"
+      ],
+      "description": "Estudio creativo independiente en Culiacán, Sinaloa. Identidad visual, diseño gráfico, edición de video y proyectos digitales propios."
     }
+  ],
+  "seo": {
+    "title": "CASTROSO.JPG — Branding, diseño gráfico y edición de video en Culiacán",
+    "description": "Identidad visual, logotipos, diseño gráfico y edición de video para negocios y proyectos independientes. Desde Culiacán, Sinaloa y también remoto. Contacto directo por Instagram.",
+    "keywords": "branding, diseño de logotipos, identidad visual, diseño gráfico, edición de video, edición de reels, contenido para redes, diseño editorial, Culiacán, Sinaloa, desarrollo web",
+    "og_image": "/assets/images/og-default.jpg",
+    "twitter_card": "summary_large_image"
+  },
+  "navigation": [
+    {
+      "label": "Inicio",
+      "href": "/",
+      "active": true
+    },
+    {
+      "label": "Servicios",
+      "href": "/servicios/",
+      "active": false
+    },
+    {
+      "label": "Portafolio",
+      "href": "/proyectos/",
+      "active": false
+    },
+    {
+      "label": "Estudio",
+      "href": "/estudio/",
+      "active": false
+    },
+    {
+      "label": "Contacto",
+      "href": "/contacto/",
+      "active": false
+    }
+  ],
+  "colors": {
+    "negro-carbon": "#08090B",
+    "blanco-papel": "#F2F0EA",
+    "azul-electrico": "#145BFF",
+    "rojo-intenso": "#E52B35",
+    "verde-oscuro": "#187A50",
+    "gris-fotocopia": "#777777"
+  }
 }
