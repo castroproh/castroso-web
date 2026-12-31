@@ -1165,261 +1165,48 @@ async function build() {
    -------------------------------------------------------------------------- */
 
 function buildHomePage() {
-    const featured = publishedProjects.filter(project => project.featured).slice(0, 4);
-    const heroProjects = featured.slice(0, 2);
-    const igUrl = siteConfig.studio.instagram;
-    const categories = servicesData.categories.map(category => ({
-        ...category,
-        activeServices: (category.services || []).filter(service => service.active !== false)
-    }));
-    const tickerItems = ['Diseño editorial para restaurantes', 'Menús impresos', 'Menús digitales', 'Cartas de temporada', 'Diseño gráfico', 'Identidad visual', 'Desarrollo web', 'Contenido digital'];
-    const ticker = [...tickerItems, ...tickerItems].map(item => `<span>${e(item)}</span><i aria-hidden="true"></i>`).join('');
-    const totalServices = categories.reduce((total, category) => total + countServices(category), 0);
-
-    return `
-<section class="hero hero--home hero--zine" aria-labelledby="hero-title">
-    <div class="container hero-zine-rule" aria-hidden="true">
-        <span>${e(siteConfig.studio.name)} / Archivo editorial</span>
-        <span>N.º 01 — ${new Date().getFullYear()}</span>
-        <span>${e(siteConfig.studio.location)}</span>
-    </div>
-    <div class="container hero-grid">
-        <div class="hero-copy">
-            <div class="hero-kicker">
-                <span class="kicker-index">01</span>
-                <span>Diseño editorial para restaurantes · Culiacán</span>
-            </div>
-            <h1 id="hero-title" class="hero-title">
-                <span class="hero-line">Menús claros.</span>
-                <span class="hero-line">Diseño con</span>
-                <span class="hero-line hero-line--accent">intención<span class="hero-dot">.</span></span>
-            </h1>
-            <p class="hero-lead">Diseñamos menús impresos y digitales, cartas de temporada y piezas gráficas para restaurantes. También desarrollamos identidades visuales, páginas web y contenido digital para negocios y proyectos independientes.</p>
-            <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="${igUrl}" target="_blank" rel="noopener noreferrer">Cotizar por Instagram <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow" href="${asset('/servicios/')}">Ver servicios y planes <span aria-hidden="true">→</span></a>
-            </div>
-            <p class="hero-direct">Respuesta directa por DM · Culiacán, Sinaloa</p>
-            <ul class="hero-disciplines" aria-label="Áreas de trabajo">
-                <li><span>01</span> Menús y diseño editorial</li>
-                <li><span>02</span> Identidad y diseño gráfico</li>
-                <li><span>03</span> Web y contenido digital</li>
-            </ul>
-        </div>
-        <div class="hero-collage" aria-label="Proyectos destacados del portafolio">
-            <div class="hero-collage-head">
-                <span>Prueba de impresión / 01</span>
-                <span>${pad(publishedProjects.length)} proyectos en archivo</span>
-            </div>
-            <div class="hero-collage-stage">
-                <span class="collage-mark collage-mark--tl" aria-hidden="true"></span>
-                <span class="collage-mark collage-mark--br" aria-hidden="true"></span>
-                ${heroProjects.map((project, index) => `
-                <a class="collage-piece collage-piece--${index === 0 ? 'a' : 'b'}" style="--accent:${e(project.accent || accentFor(project.category))}" href="${asset('/proyectos/' + project.slug + '/')}" aria-label="Ver proyecto ${e(project.title)}">
-                    <span class="collage-tape" aria-hidden="true"></span>
-                    <figure class="collage-figure">
-                        <div class="collage-media">
-                            ${mediaPicture(projectCoverMedia(project), {
-                                sizes: index === 0 ? '(max-width: 860px) 86vw, 25vw' : '(max-width: 860px) 76vw, 21vw',
-                                loading: 'eager',
-                                fetchPriority: index === 0 ? 'high' : '',
-                                alt: project.cover_alt || `${project.title} — portada`,
-                                className: 'collage-picture'
-                            })}
-                        </div>
-                        <figcaption class="collage-caption">
-                            <span class="collage-index" aria-hidden="true">${pad(index + 1)}</span>
-                            <span class="collage-cat">${e(project.category)}</span>
-                            <strong>${e(project.title)}</strong>
-                            <span class="collage-case">Ver caso <span aria-hidden="true">↗</span></span>
-                        </figcaption>
-                    </figure>
-                </a>`).join('')}
-                <div class="collage-ticket" aria-hidden="true">
-                    <span>ARCHIVO</span>
-                    <strong>JPG</strong>
-                    <span>${new Date().getFullYear()} / CULIACÁN</span>
-                </div>
-                <span class="collage-stamp" aria-hidden="true">CREA<br>EXPERIMENTA<br>COMPARTE</span>
-            </div>
-            <div class="hero-collage-foot">
-                <span>CASTROSO.JPG / CULIACÁN, SIN.</span>
-                <a href="${asset('/proyectos/')}">Ver portafolio <span aria-hidden="true">↗</span></a>
-            </div>
-        </div>
-    </div>
-    <div class="container hero-foot">
-        <a class="hero-scroll" href="#manifiesto">
-            <span class="hero-scroll-label">Crea. Experimenta. Comparte.</span>
-            <span class="hero-scroll-icon" aria-hidden="true">↓</span>
-        </a>
-        <span class="hero-location">Culiacán, Sinaloa — MX</span>
-    </div>
+ const featured=data.projects.filter(p=>p.published!==false && p.draft!==true && p.featured).slice(0,4);
+ const igUrl=site.studio.instagram;
+ const categories=services.categories;
+ const totalServices=categories.reduce((n,c)=>n+(c.services||[]).filter(s=>s.active!==false).length,0);
+ return `
+<section class="castroso-home" aria-labelledby="hero-title">
+ <div class="container castroso-home-inner">
+  <div class="castroso-home-top"><span>CASTROSO.JPG / ESTUDIO CREATIVO</span><span>CULIACÁN, SINALOA · REMOTO</span><span>ARCHIVO 2026</span></div>
+  <div class="castroso-home-grid">
+   <div class="castroso-home-copy">
+    <p class="castroso-home-kicker">IDENTIDAD VISUAL / DISEÑO / EDICIÓN</p>
+    <h1 id="hero-title">Marcas con identidad.<br><em>Diseño con carácter.</em></h1>
+    <p class="castroso-home-lead">Branding, logotipos, diseño gráfico y edición de video para negocios y proyectos independientes. Trabajo directo contigo, desde la primera idea hasta los archivos finales.</p>
+    <div class="castroso-home-actions"><a class="btn btn-primary btn-lg" href="${igUrl}" target="_blank" rel="noopener noreferrer">Cotizar por Instagram <span aria-hidden="true">↗</span></a><a class="link-arrow" href="${asset('/proyectos/')}">Ver proyectos <span aria-hidden="true">→</span></a></div>
+    <ul class="castroso-home-list"><li><span>01</span> Branding y logotipos</li><li><span>02</span> Diseño gráfico y editorial</li><li><span>03</span> Edición de video y contenido</li></ul>
+   </div>
+   <aside class="castroso-home-mark" aria-label="Identidad de CASTROSO punto JPG"><div class="castroso-home-symbol">CS<span>.JPG</span></div><div class="castroso-home-symbol-meta"><span>CREA. EXPERIMENTA. COMPARTE.</span><span>DISEÑO INDEPENDIENTE / 2026</span></div><div class="castroso-home-stamp">ARCHIVO<br>ABIERTO</div></aside>
+  </div>
+  <div class="castroso-home-bottom"><span>DISEÑO QUE SE RECONOCE.</span><span>PROYECTOS LOCALES Y REMOTOS.</span><span>${pad(totalServices)} SERVICIOS / 04 ÁREAS</span></div>
+ </div>
 </section>
-
-<div class="ticker" aria-hidden="true">
-    <div class="ticker-track">${ticker}</div>
-</div>
-
-<section id="manifiesto" class="manifesto section--paper zine-manifesto" aria-labelledby="manifesto-title">
-    <div class="container manifesto-grid">
-        <div class="section-rail">
-            <span class="rail-index">01</span>
-            <span class="rail-label">Enfoque</span>
-        </div>
-        <div class="manifesto-main">
-            <div class="manifesto-folio" aria-hidden="true">
-                <span>Expediente 01 / Notas de taller</span>
-                <span>Pág. 02</span>
-            </div>
-            <h2 id="manifesto-title">Programar también<br>es <em>diseñar</em>.</h2>
-            <div class="manifesto-cols">
-                <p><span class="manifesto-dropcap" aria-hidden="true">C</span>ASTROSO.JPG es un estudio creativo independiente en Culiacán. Diseña y desarrolla páginas web, identidades visuales, catálogos y contenido digital para negocios y proyectos que necesitan verse profesionales y explicar bien lo que hacen.</p>
-                <p>Trabajas directo con quien diseña y programa: una conversación por Instagram, una propuesta con alcance, tiempos y precio, y entregas por etapas con archivos finales listos para usar.</p>
-            </div>
-            <div class="manifesto-foot">
-                <a class="link-arrow" href="${asset('/servicios/')}">Ver servicios y cómo cotizar <span aria-hidden="true">→</span></a>
-                <span class="manifesto-sign" aria-hidden="true">${e(siteConfig.studio.name)} / Culiacán, Sin.</span>
-            </div>
-        </div>
-        <aside class="manifesto-aside" aria-label="Datos del estudio">
-            <div class="manifesto-block">
-                <span class="mono">Archivo</span>
-                <strong>JPG</strong>
-                <span class="mono">Culiacán, Sin.<br>México</span>
-            </div>
-            <p class="manifesto-aside-quote">“Crea. Experimenta. Comparte.”</p>
-            <ul class="manifesto-list">
-                ${categories.map(category => `
-                <li><span>${e(category.name)}</span><span>${pad(countServices(category))}</span></li>`).join('')}
-            </ul>
-        </aside>
-    </div>
+<section class="featured-projects castroso-work" aria-labelledby="featured-title">
+ <div class="container">
+  <div class="castroso-section-top"><span>01 / ARCHIVO DE TRABAJO</span><a class="link-arrow" href="${asset('/proyectos/')}">Ver el portafolio completo <span aria-hidden="true">↗</span></a></div>
+  <header class="castroso-work-heading"><h2 id="featured-title">Proyectos que<br><em>hablan por sí solos.</em></h2><p>Trabajos propios, piezas de comunicación y ejercicios conceptuales identificados como tales. Sin atribuir proyectos ficticios a clientes reales.</p></header>
+  <div class="projects-grid projects-grid--featured castroso-project-grid">${featured.map((p,i)=>buildProjectCard(p,i,"feature")).join("")}</div>
+ </div>
 </section>
-
-<section class="featured-projects zine-featured" aria-labelledby="featured-title">
-    <div class="container">
-        <header class="section-head zine-head">
-            <div class="section-head-title">
-                <span class="eyebrow">02 / Portafolio — prueba de impresión</span>
-                <h2 id="featured-title">Trabajo <em>reciente</em></h2>
-            </div>
-            <a class="link-arrow" href="${asset('/proyectos/')}">Ver todo el archivo <span aria-hidden="true">→</span></a>
-        </header>
-        <p class="zine-deck">Identidad visual y sistema gráfico editorial del estudio. Una selección del archivo CASTROSO.JPG.</p>
-        <div class="projects-grid projects-grid--featured zine-contact-sheet">
-            ${featured.map((project, index) => buildProjectCard(project, index, 'feature')).join('')}
-        </div>
-        <div class="zine-featured-foot">
-            <span class="mono">Archivo completo: ${pad(publishedProjects.length)} proyectos</span>
-            <span class="mono">Culiacán, Sin. / ${new Date().getFullYear()}</span>
-        </div>
-    </div>
+<section class="services-preview section--paper castroso-offers" aria-labelledby="services-title">
+ <div class="container">
+  <div class="castroso-section-top"><span>02 / LO QUE HAGO</span><span>${pad(totalServices)} SERVICIOS / ${pad(categories.length)} ÁREAS</span></div>
+  <header class="castroso-offers-heading"><h2 id="services-title">Diseño, contenido<br>y soluciones digitales.</h2><a class="link-arrow" href="${asset('/servicios/')}">Ver todos los servicios <span aria-hidden="true">→</span></a></header>
+  <div class="castroso-offers-grid">${categories.map((c,i)=>`<a class="castroso-offer" href="${asset('/servicios/#'+c.id)}" style="--accent:${accentFor(c.name)}"><span class="castroso-offer-number">${pad(i+1)}</span><h3>${e(c.name)}</h3><p>${e(c.description)}</p><span class="castroso-offer-count">${pad((c.services||[]).filter(s=>s.active!==false).length)} servicios <span aria-hidden="true">↗</span></span></a>`).join("")}</div>
+  <p class="castroso-offers-note">Cada proyecto se cotiza por alcance. Entregables, tiempos y condiciones se acuerdan antes de comenzar.</p>
+ </div>
 </section>
-
-<section class="services-preview section--paper zine-services" aria-labelledby="services-title">
-    <div class="container">
-        ${buildSectionHead({
-            eyebrow: '03 / Servicios — índice',
-            title: 'Qué se puede <em>hacer</em>',
-            link: asset('/servicios/'),
-            linkLabel: 'Ver servicios',
-            id: 'services-title'
-        })}
-        <p class="zine-deck zine-deck--paper">${pad(totalServices)} servicios en ${pad(categories.length)} áreas para resolver página web, identidad, contenido o presencia digital de un negocio. Cada uno con alcance y precio cotizado por escrito.</p>
-        <div class="discipline-list">
-            ${categories.map((category, index) => `
-            <a class="discipline-row" href="${asset('/servicios/#' + category.id)}" style="--accent:${accentFor(category.name)}">
-                <span class="discipline-index">${pad(index + 1)}</span>
-                <span class="discipline-name">${e(category.name)}</span>
-                <span class="discipline-desc">${e(category.description)}</span>
-                <span class="discipline-count">${pad(countServices(category))} servicios</span>
-                <span class="discipline-arrow" aria-hidden="true">↗</span>
-            </a>`).join('')}
-        </div>
-    </div>
-</section>
-
-<section class="studio-teaser section--paper zine-studio" aria-labelledby="studio-teaser-title">
-    <div class="container">
-        <header class="section-head zine-head">
-            <div class="section-head-title">
-                <span class="eyebrow">04 / Estudio — ficha de archivo</span>
-                <h2 id="studio-teaser-title">Una práctica.<br>Varias disciplinas.</h2>
-            </div>
-            <a class="link-arrow" href="${asset('/estudio/')}">Conocer el estudio <span aria-hidden="true">→</span></a>
-        </header>
-        <div class="studio-teaser-grid">
-            <div class="studio-teaser-type" aria-hidden="true">
-                <div class="studio-fiche">
-                    <span class="studio-fiche-top">Ficha de estudio / 01</span>
-                    <span class="big-num">JPG</span>
-                    <span class="studio-fiche-bottom">CULIACÁN · SINALOA · MX</span>
-                </div>
-            </div>
-            <div class="studio-teaser-copy">
-                <p class="studio-lead">Un solo estudio para web, diseño y contenido. Cada entrega se trabaja con alcance claro, avances revisables, archivos finales y una guía básica de uso.</p>
-                <ul class="studio-tags" aria-label="Áreas de trabajo">
-                    <li><span>01</span> Desarrollo web</li>
-                    <li><span>02</span> Diseño gráfico</li>
-                    <li><span>03</span> Contenido digital</li>
-                    <li><span>04</span> Soluciones para negocios</li>
-                </ul>
-                <div class="studio-teaser-actions">
-                    <span class="studio-teaser-note">Proyectos locales y remotos</span>
-                    <span class="studio-seal" aria-hidden="true">ARCHIVO ABIERTO / ${new Date().getFullYear()}</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="how-to-start zine-process" aria-labelledby="how-to-start-title">
-    <div class="container">
-        ${buildSectionHead({
-            eyebrow: '05 / Cómo empezar',
-            title: 'Tres pasos para trabajar juntos',
-            link: asset('/contacto/'),
-            linkLabel: 'Iniciar una conversación',
-            id: 'how-to-start-title'
-        })}
-        <p class="zine-deck zine-deck--dark">Conversación por Instagram, propuesta con alcance y precio, y entrega por etapas.</p>
-        <div class="steps-grid">
-            <div class="step">
-                <span class="step-num">01</span>
-                <h3>Cuéntame qué necesitas</h3>
-                <p>Escríbeme por Instagram y cuéntame qué vende tu negocio, qué necesitas y para cuándo. Si tienes referencias o material, mejor.</p>
-            </div>
-            <div class="step">
-                <span class="step-num">02</span>
-                <h3>Recibes una propuesta</h3>
-                <p>Reviso el alcance y te respondo con entregables, tiempos y precio por escrito. Si algo no encaja, te lo digo antes de cotizar.</p>
-            </div>
-            <div class="step">
-                <span class="step-num">03</span>
-                <h3>Se construye y se entrega</h3>
-                <p>Trabajo por etapas con avances revisables. Al final recibes archivos finales, una guía básica de uso y acompañamiento directo.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="cta-section zine-cta" aria-labelledby="cta-title">
-    <div class="container cta-grid">
-        <div class="cta-copy">
-            <span class="eyebrow">06 / Contacto</span>
-            <h2 id="cta-title">¿Construimos<br>algo juntos?</h2>
-            <p>¿Necesitas una página web, una identidad visual o contenido para tu negocio? Escríbeme por Instagram y te respondo con alcance, tiempos y precio.</p>
-            <a class="btn btn-paper" href="${igUrl}" target="_blank" rel="noopener noreferrer">Escríbeme por Instagram <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="cta-meta">
-            <span class="mono">Culiacán, Sinaloa</span>
-            <a href="${igUrl}" target="_blank" rel="noopener noreferrer">@castroso.jpg <span aria-hidden="true">↗</span></a>
-            <span class="mono">Crea. Experimenta. Comparte.</span>
-        </div>
-    </div>
-</section>
-`;
+<section class="cta-section castroso-cta" aria-labelledby="cta-title">
+ <div class="container castroso-cta-grid">
+  <div><span class="eyebrow">03 / CONTACTO</span><h2 id="cta-title">¿Qué tienes<br>en mente?</h2><p>Cuéntame qué necesitas, qué materiales tienes y para cuándo. Revisamos el alcance y te comparto una propuesta por escrito.</p><a class="btn btn-paper" href="${igUrl}" target="_blank" rel="noopener noreferrer">Escribir a @castroso.jpg <span aria-hidden="true">↗</span></a></div>
+  <div class="castroso-cta-aside"><span>CASTROSO.JPG</span><strong>CREA.<br>EXPERIMENTA.<br>COMPARTE.</strong><span>CULIACÁN, SINALOA / MÉXICO</span></div>
+ </div>
+</section>`;
 }
 
 /* --------------------------------------------------------------------------
@@ -1506,6 +1293,10 @@ function buildProyectoPage(project) {
         { id: 'aplicaciones', title: 'Aplicaciones', body: caseStudy.applications },
         { id: 'resultado', title: 'Resultado', body: caseStudy.result }
     ].filter(chapter => chapter.body);
+
+    const externalLinkMarkup = project.external_url ? `
+        <p class="project-external-link"><a href="${e(project.external_url)}" target="_blank" rel="noopener noreferrer">${e(project.external_label || 'Abrir proyecto')} <span aria-hidden="true">↗</span></a></p>
+    ` : '';
 
     const chapterMarkup = chapters.map((chapter, chapterIndex) => `
         <section class="case-section" id="${chapter.id}" aria-labelledby="${chapter.id}-title">
@@ -1639,6 +1430,8 @@ function buildProyectoPage(project) {
             </aside>
 
             <div class="case-body">
+                ${externalLinkMarkup}
+                ${externalLinkMarkup}
                 ${chapterMarkup}
                 ${deliverablesMarkup}
                 ${galleryMarkup}
