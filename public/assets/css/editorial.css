@@ -1199,3 +1199,61 @@
         transform: none;
     }
 }
+ 
+
+/* CASTROSO.JPG — Portada limpia y archivo 2026 */
+.page-home .castroso-home{overflow:hidden;padding-block:clamp(2rem,5vw,5.25rem);background:var(--ink);color:var(--paper)}
+.castroso-home-inner{display:grid;gap:clamp(2.5rem,5vw,4.5rem)}
+.castroso-home-top,.castroso-home-bottom,.castroso-section-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.4rem;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.castroso-home-top{padding-bottom:.85rem;border-bottom:1px solid var(--line-strong)}
+.castroso-home-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
+.castroso-home-copy{min-width:0}
+.castroso-home-kicker{margin:0 0 1.35rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.13em;color:var(--azul-texto)}
+.castroso-home h1{max-width:13ch;margin:0;font-family:var(--font-display);font-size:clamp(3.25rem,7.2vw,7.2rem);font-weight:800;line-height:.94;letter-spacing:-.075em}
+.castroso-home h1 em{color:var(--azul-texto);font-style:normal}
+.castroso-home-lead{max-width:54ch;margin:1.6rem 0 0;font-size:clamp(1rem,1.2vw,1.16rem);line-height:1.75;color:var(--text-soft)}
+.castroso-home-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem;margin-top:1.8rem}
+.castroso-home-list{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;margin:2rem 0 0;padding:1rem 0 0;border-top:1px solid var(--line);list-style:none}
+.castroso-home-list li{display:flex;gap:.5rem;align-items:baseline;font-size:.83rem;color:var(--text-soft)}
+.castroso-home-list li span{font-family:var(--font-mono);font-size:.65rem;color:var(--azul-texto)}
+.castroso-home-mark{position:relative;display:flex;min-height:clamp(300px,34vw,460px);flex-direction:column;justify-content:space-between;overflow:hidden;padding:clamp(1.25rem,3vw,2.4rem);background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(8,9,11,.07) 35px 36px),var(--paper);color:var(--ink);border:1px solid rgba(242,240,234,.3)}
+.castroso-home-symbol{font-family:var(--font-display);font-size:clamp(4rem,9vw,8.5rem);font-weight:800;line-height:.82;letter-spacing:-.1em}
+.castroso-home-symbol span{display:block;margin-top:.8rem;font-family:var(--font-mono);font-size:.22em;font-weight:500;letter-spacing:.22em}
+.castroso-home-symbol-meta{display:flex;flex-direction:column;gap:.45rem;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em}
+.castroso-home-stamp{position:absolute;right:1.2rem;bottom:4.6rem;padding:.65rem .8rem;background:var(--rojo);color:var(--paper);font-family:var(--font-mono);font-size:.65rem;line-height:1.35;letter-spacing:.1em;transform:rotate(-7deg)}
+.castroso-home-bottom{padding-top:1rem;border-top:1px solid var(--line-strong)}
+.page-home .castroso-work{padding-block:clamp(3.25rem,7vw,7rem);background:var(--ink-1);color:var(--paper)}
+.castroso-section-top{padding-bottom:1.1rem;border-bottom:1px solid var(--line-strong)}
+.castroso-section-top a{color:var(--paper)}
+.castroso-work-heading,.castroso-offers-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin:clamp(1.8rem,3.5vw,3.3rem) 0}
+.castroso-work-heading h2,.castroso-offers-heading h2{max-width:12ch;margin:0;font-family:var(--font-display);font-size:clamp(2.7rem,5vw,5.5rem);line-height:.98;font-weight:750;letter-spacing:-.065em}
+.castroso-work-heading h2 em{color:var(--azul-texto);font-style:normal}
+.castroso-work-heading p{max-width:39ch;margin:0 0 .35rem;color:var(--text-dim);line-height:1.7}
+.page-home .castroso-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,2.2vw,2rem)}
+.page-home .castroso-project-grid .project-card{border:1px solid var(--line-strong);background:var(--ink);transition:border-color .2s ease,transform .2s ease}
+.page-home .castroso-project-grid .project-card:hover{border-color:var(--azul-texto);transform:translateY(-3px)}
+.page-home .castroso-project-grid .project-card-media{aspect-ratio:16/10;background:var(--paper)}
+.page-home .castroso-project-grid .project-card-image{width:100%;height:100%;object-fit:contain}
+.page-home .castroso-project-grid .project-card-body{padding:1.25rem}
+.page-home .castroso-project-grid .project-card-title{font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.15}
+.page-home .castroso-offers{padding-block:clamp(3rem,6vw,6rem)}
+.castroso-offers-heading h2{color:var(--ink)}
+.castroso-offers-heading .link-arrow{color:var(--ink)}
+.castroso-offers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid var(--line-ink)}
+.castroso-offer{display:flex;min-height:230px;flex-direction:column;padding:1.4rem;border-right:1px solid var(--line-ink);border-bottom:1px solid var(--line-ink);color:var(--ink);text-decoration:none;transition:background .2s ease}
+.castroso-offer:hover{background:rgba(20,91,255,.07)}
+.castroso-offer-number{font-family:var(--font-mono);color:var(--accent);font-size:.72rem}
+.castroso-offer h3{margin:1.1rem 0 .6rem;font-family:var(--font-display);font-size:clamp(1.3rem,2vw,1.9rem);letter-spacing:-.04em}
+.castroso-offer p{max-width:42ch;margin:0;color:var(--ink-soft);line-height:1.65}
+.castroso-offer-count{display:flex;justify-content:space-between;margin-top:auto;padding-top:1.2rem;font-family:var(--font-mono);font-size:.65rem;color:var(--ink-dim)}
+.castroso-offers-note{margin:1.5rem 0 0;font-family:var(--font-mono);font-size:.68rem;color:var(--ink-dim)}
+.page-home .castroso-cta{padding-block:clamp(3.5rem,7vw,7rem)}
+.castroso-cta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end}
+.castroso-cta h2{margin:.8rem 0 1rem;font-family:var(--font-display);font-size:clamp(3rem,6vw,6.5rem);line-height:.92;letter-spacing:-.07em}
+.castroso-cta p{max-width:50ch;color:var(--text-soft);line-height:1.7}
+.castroso-cta-aside{display:flex;flex-direction:column;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;color:var(--text-dim)}
+.castroso-cta-aside strong{color:var(--paper);font-family:var(--font-display);font-size:clamp(2rem,3vw,3.3rem);line-height:.98;letter-spacing:-.06em}
+.project-external-link{margin:0 0 2rem;padding:1rem 0;border-bottom:1px solid var(--line-ink)}
+.project-external-link a{color:var(--azul);font-family:var(--font-mono);font-size:.75rem;text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:760px){.castroso-home-grid{grid-template-columns:1fr}.castroso-home-mark{min-height:300px}.castroso-home-top span:nth-child(2){display:none}.castroso-work-heading,.castroso-offers-heading{align-items:start;flex-direction:column}.page-home .castroso-project-grid,.castroso-offers-grid{grid-template-columns:1fr}.castroso-offer{min-height:185px}.castroso-cta-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.castroso-project-grid .project-card{transition:none}.castroso-project-grid .project-card:hover{transform:none}}
