@@ -1,82 +1,6 @@
 {
   "categories": [
     {
-      "id": "desarrollo-web",
-      "name": "Desarrollo web",
-      "description": "Páginas web, landing pages, portafolios y correcciones para negocios y proyectos que necesitan funcionar bien en celular y escritorio.",
-      "icon": "code",
-      "services": [
-        {
-          "id": "desarrollo-frontend",
-          "name": "Desarrollo frontend",
-          "description": "Páginas web, landing pages, portafolios y catálogos digitales hechos a medida con HTML, CSS y JavaScript.",
-          "problem": "Tu negocio no tiene página web, la que tiene se ve mal en celular o no explica con claridad qué ofreces y cómo contactarte.",
-          "for_who": "Negocios locales, emprendimientos y profesionales independientes que necesitan una presencia web clara y fácil de mantener.",
-          "delivers": "Sitio o landing page responsive, con estructura clara, carga rápida, SEO básico y archivos listos para publicar.",
-          "includes": [
-            "Páginas web informativas",
-            "Landing pages",
-            "Portafolios digitales",
-            "Catálogos digitales",
-            "Interfaces web responsivas",
-            "Corrección de bugs y errores",
-            "Mejoras responsive",
-            "Mantenimiento de sitios",
-            "Prototipos y herramientas digitales",
-            "Automatizaciones pequeñas en Python"
-          ],
-          "modalidad": "Proyecto por proyecto",
-          "price_confirmed": false,
-          "price_note": "Según alcance y funcionalidades solicitadas",
-          "examples": [
-            "Ajustes y adaptaciones sobre proyectos Laravel existentes, previa revisión del alcance"
-          ],
-          "cta_text": "Cotizar por Instagram",
-          "active": true
-        },
-        {
-          "id": "prototipos",
-          "name": "Prototipos y herramientas digitales",
-          "description": "Prototipos de software y herramientas digitales pequeñas en Python, Vue 3 y TypeScript.",
-          "problem": "Tienes una tarea repetitiva, una idea por probar o un flujo de trabajo manual que te quita tiempo.",
-          "for_who": "Profesionales, pequeños negocios y proyectos educativos que necesitan una herramienta sencilla o una automatización acotada.",
-          "delivers": "Prototipo funcional o automatización pequeña, con instrucciones de uso y alcance definido por escrito.",
-          "includes": [
-            "Prototipos de software educativo",
-            "Automatizaciones en Python",
-            "Utilidades digitales pequeñas",
-            "Desarrollo con Vue 3 y TypeScript"
-          ],
-          "modalidad": "Proyecto por proyecto",
-          "price_confirmed": false,
-          "price_note": "Según alcance y complejidad",
-          "examples": [],
-          "cta_text": "Cotizar por Instagram",
-          "active": true
-        },
-        {
-          "id": "mantenimiento-web",
-          "name": "Mantenimiento web",
-          "description": "Corrección de errores visuales, enlaces, estilos responsive y detalles de interfaz en sitios existentes.",
-          "problem": "Tu sitio ya existe pero tiene enlaces rotos, textos desalineados, fallas en celular o errores que afectan la imagen del negocio.",
-          "for_who": "Negocios y proyectos que ya tienen página web y necesitan una corrección puntual sin rehacer todo el sitio.",
-          "delivers": "Revisión del problema, corrección acotada, comprobación en distintos tamaños de pantalla y resumen de cambios.",
-          "includes": [
-            "Revisión del problema reportado",
-            "Corrección acotada de HTML, CSS o JavaScript",
-            "Comprobación en resoluciones acordadas",
-            "Resumen de cambios"
-          ],
-          "modalidad": "Por alcance",
-          "price_confirmed": false,
-          "price_note": "Se revisa el sitio antes de cotizar",
-          "examples": [],
-          "cta_text": "Cotizar por Instagram",
-          "active": true
-        }
-      ]
-    },
-    {
       "id": "diseño-grafico",
       "name": "Diseño gráfico",
       "description": "Identidades visuales, piezas editoriales, carteles y aplicaciones de marca para negocios, eventos y proyectos independientes.",
@@ -219,6 +143,82 @@
           "modalidad": "Por pieza",
           "price_confirmed": false,
           "price_note": "Según complejidad y cantidad",
+          "examples": [],
+          "cta_text": "Cotizar por Instagram",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "desarrollo-web",
+      "name": "Desarrollo web",
+      "description": "Páginas web, landing pages, portafolios y correcciones para negocios y proyectos que necesitan funcionar bien en celular y escritorio.",
+      "icon": "code",
+      "services": [
+        {
+          "id": "desarrollo-frontend",
+          "name": "Desarrollo frontend",
+          "description": "Páginas web, landing pages, portafolios y catálogos digitales hechos a medida con HTML, CSS y JavaScript.",
+          "problem": "Tu negocio no tiene página web, la que tiene se ve mal en celular o no explica con claridad qué ofreces y cómo contactarte.",
+          "for_who": "Negocios locales, emprendimientos y profesionales independientes que necesitan una presencia web clara y fácil de mantener.",
+          "delivers": "Sitio o landing page responsive, con estructura clara, carga rápida, SEO básico y archivos listos para publicar.",
+          "includes": [
+            "Páginas web informativas",
+            "Landing pages",
+            "Portafolios digitales",
+            "Catálogos digitales",
+            "Interfaces web responsivas",
+            "Corrección de bugs y errores",
+            "Mejoras responsive",
+            "Mantenimiento de sitios",
+            "Prototipos y herramientas digitales",
+            "Automatizaciones pequeñas en Python"
+          ],
+          "modalidad": "Proyecto por proyecto",
+          "price_confirmed": false,
+          "price_note": "Según alcance y funcionalidades solicitadas",
+          "examples": [
+            "Ajustes y adaptaciones sobre proyectos Laravel existentes, previa revisión del alcance"
+          ],
+          "cta_text": "Cotizar por Instagram",
+          "active": true
+        },
+        {
+          "id": "prototipos",
+          "name": "Prototipos y herramientas digitales",
+          "description": "Prototipos de software y herramientas digitales pequeñas en Python, Vue 3 y TypeScript.",
+          "problem": "Tienes una tarea repetitiva, una idea por probar o un flujo de trabajo manual que te quita tiempo.",
+          "for_who": "Profesionales, pequeños negocios y proyectos educativos que necesitan una herramienta sencilla o una automatización acotada.",
+          "delivers": "Prototipo funcional o automatización pequeña, con instrucciones de uso y alcance definido por escrito.",
+          "includes": [
+            "Prototipos de software educativo",
+            "Automatizaciones en Python",
+            "Utilidades digitales pequeñas",
+            "Desarrollo con Vue 3 y TypeScript"
+          ],
+          "modalidad": "Proyecto por proyecto",
+          "price_confirmed": false,
+          "price_note": "Según alcance y complejidad",
+          "examples": [],
+          "cta_text": "Cotizar por Instagram",
+          "active": true
+        },
+        {
+          "id": "mantenimiento-web",
+          "name": "Mantenimiento web",
+          "description": "Corrección de errores visuales, enlaces, estilos responsive y detalles de interfaz en sitios existentes.",
+          "problem": "Tu sitio ya existe pero tiene enlaces rotos, textos desalineados, fallas en celular o errores que afectan la imagen del negocio.",
+          "for_who": "Negocios y proyectos que ya tienen página web y necesitan una corrección puntual sin rehacer todo el sitio.",
+          "delivers": "Revisión del problema, corrección acotada, comprobación en distintos tamaños de pantalla y resumen de cambios.",
+          "includes": [
+            "Revisión del problema reportado",
+            "Corrección acotada de HTML, CSS o JavaScript",
+            "Comprobación en resoluciones acordadas",
+            "Resumen de cambios"
+          ],
+          "modalidad": "Por alcance",
+          "price_confirmed": false,
+          "price_note": "Se revisa el sitio antes de cotizar",
           "examples": [],
           "cta_text": "Cotizar por Instagram",
           "active": true
