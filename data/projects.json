@@ -932,6 +932,168 @@
         "Patrón derivado del isotipo",
         "Aplicaciones para impresión y pantalla"
       ]
+    },
+    {
+      "id": "campana-social-castroso",
+      "slug": "campana-social-castroso",
+      "title": "Sistema de presentación digital — CASTROSO.JPG",
+      "category": "Contenido digital",
+      "categories": [
+        "Contenido digital",
+        "Diseño gráfico"
+      ],
+      "year": 2026,
+      "featured": true,
+      "published": true,
+      "media_type": "vector",
+      "fit": "contain",
+      "image_label": "Piezas propias de comunicación",
+      "image_note": "Muestra interna de diseño para presentar la identidad, servicios y proceso de CASTROSO.JPG; no se afirma que sea una campaña publicada.",
+      "cover": "/assets/images/portfolio/campana-castroso/portada.svg",
+      "cover_width": 1200,
+      "cover_height": 900,
+      "cover_alt": "Portada de campaña propia de CASTROSO.JPG con las palabras branding, diseño y video.",
+      "gallery": [
+        "/assets/images/portfolio/campana-castroso/mosaico.svg"
+      ],
+      "gallery_notes": [
+        "Mosaico conceptual con seis temas de comunicación del estudio."
+      ],
+      "description": "Sistema de presentación visual propio para explicar el estudio, las disciplinas y la forma de trabajo en redes sociales.",
+      "summary": "Piezas gráficas internas para presentar branding, diseño y edición de video.",
+      "context": "CASTROSO necesitaba una presentación visual directa que explicara sus servicios y ayudara a ordenar su comunicación en redes.",
+      "deliverables": [
+        "Dirección gráfica y jerarquía tipográfica para piezas de presentación.",
+        "Mosaico de seis temas para una futura serie de contenido.",
+        "Sistema visual reutilizable con la paleta y recursos propios de CASTROSO."
+      ],
+      "case_study": {
+        "intro": "Proyecto de comunicación propio de CASTROSO.JPG, desarrollado para presentar el estudio y organizar sus disciplinas en un sistema gráfico consistente.",
+        "objective": "Explicar con claridad branding, diseño gráfico y edición de contenido, y dejar una base para adaptar futuras publicaciones.",
+        "concept": "Una campaña editorial modular en la que cada disciplina tiene su propio acento y mantiene unidad con la identidad del estudio.",
+        "visual_direction": "Retícula visible, tipografía de alto impacto, etiquetas monoespaciadas y contraste entre carbón, papel, azul, rojo y verde.",
+        "development": "Se desarrollaron una portada de campaña y una vista de conjunto para revisar la jerarquía de seis temas de comunicación.",
+        "applications": "Base gráfica para publicaciones de Instagram y materiales de presentación del estudio.",
+        "result": "Un sistema propio listo para adaptarse; no se presentan métricas, resultados comerciales ni publicaciones como si ya hubieran ocurrido."
+      },
+      "credits": {
+        "proyecto": "CASTROSO.JPG",
+        "estudio": "CASTROSO.JPG"
+      },
+      "meta": {
+        "seo_title": "Sistema de presentación CASTROSO.JPG — Diseño para redes",
+        "seo_description": "Piezas propias de comunicación visual para presentar los servicios de CASTROSO.JPG.",
+        "og_image": "/assets/images/og-default.jpg"
+      }
+    },
+    {
+      "id": "traza-laboratorio-razonamiento",
+      "slug": "traza-laboratorio-razonamiento",
+      "title": "TRAZA — Laboratorio de razonamiento algorítmico",
+      "category": "Desarrollo web",
+      "categories": [
+        "Desarrollo web",
+        "Software educativo"
+      ],
+      "year": 2026,
+      "featured": false,
+      "published": true,
+      "media_type": "vector",
+      "fit": "contain",
+      "image_label": "Diagramas editoriales del proyecto",
+      "image_note": "Ilustraciones para explicar el recorrido PACT; no son capturas de la interfaz.",
+      "cover": "/assets/images/portfolio/traza/portada.svg",
+      "cover_width": 1200,
+      "cover_height": 900,
+      "cover_alt": "Portada editorial de TRAZA con las cuatro etapas PACT.",
+      "gallery": [
+        "/assets/images/portfolio/traza/pact.svg"
+      ],
+      "gallery_notes": [
+        "Diagrama del recorrido PACT: Predicción, Análisis, Contraste y Transferencia."
+      ],
+      "description": "Proyecto propio de software educativo que ayuda a comprender la ejecución de programas mediante predicciones, trazas y contraste de evidencias.",
+      "summary": "Prototipo PACT 0.7.0 con Python real y visualización de trazas de ejecución.",
+      "context": "TRAZA es un proyecto propio de software educativo para bachillerato tecnológico; su recorrido PACT conecta predicción, ejecución, contraste y transferencia.",
+      "deliverables": [
+        "Recorrido educativo PACT con cuatro etapas conectadas.",
+        "Ejecución controlada de Python con Pyodide y visualización de trazas.",
+        "Contraste de hipótesis mediante micropruebas y evidencias.",
+        "Resumen de sesión y pruebas automatizadas."
+      ],
+      "case_study": {
+        "intro": "TRAZA es un proyecto propio de software educativo dirigido a estudiantes que están aprendiendo programación. Busca mostrar evidencia de lo que hace realmente un programa.",
+        "objective": "Hacer visible la diferencia entre lo que se predice y lo que ocurre durante la ejecución, para apoyar el razonamiento algorítmico.",
+        "concept": "PACT conecta Predicción, Análisis con ejecución real, Contraste con evidencia y Transferencia a un ejercicio nuevo.",
+        "visual_direction": "Interfaz web editorial con visualizaciones que relacionan código, variables, resultados e hipótesis.",
+        "development": "TRAZA 0.7.0 utiliza Vue 3, TypeScript y Vite; ejecuta ejercicios controlados de Python con Pyodide y registra trazas mediante un Web Worker. El repositorio documenta pruebas unitarias, integración con Pyodide y pruebas de navegador.",
+        "applications": "Recorridos guiados de programación, ejercicios controlados, visualización de trazas y exportación local de sesiones.",
+        "result": "El recorrido PACT está implementado y cubierto por pruebas. La revisión pedagógica externa sigue pendiente; no se presenta como una validación de eficacia educativa."
+      },
+      "credits": {
+        "proyecto": "TRAZA",
+        "estudio": "CASTROSO.JPG"
+      },
+      "external_url": "https://github.com/castroproh/traza",
+      "external_label": "Ver repositorio y documentación de TRAZA",
+      "meta": {
+        "seo_title": "TRAZA — Laboratorio de razonamiento algorítmico | CASTROSO.JPG",
+        "seo_description": "Proyecto de software educativo con recorrido PACT, Python real y visualización de trazas.",
+        "og_image": "/assets/images/og-default.jpg"
+      }
+    },
+    {
+      "id": "carta-temporada-conceptual",
+      "slug": "carta-temporada-conceptual",
+      "title": "Carta de temporada — ejercicio conceptual",
+      "category": "Diseño editorial",
+      "categories": [
+        "Diseño gráfico",
+        "Diseño editorial"
+      ],
+      "year": 2026,
+      "featured": true,
+      "published": true,
+      "media_type": "vector",
+      "fit": "contain",
+      "image_label": "Muestra editorial ficticia",
+      "image_note": "Ejercicio conceptual de CASTROSO.JPG. No corresponde a una cafetería real; nombres y precios son ficticios.",
+      "cover": "/assets/images/portfolio/carta-cafe-concepto/portada.svg",
+      "cover_width": 1200,
+      "cover_height": 900,
+      "cover_alt": "Portada editorial de la cafetería ficticia Café de Barrio.",
+      "gallery": [
+        "/assets/images/portfolio/carta-cafe-concepto/interiores.svg"
+      ],
+      "gallery_notes": [
+        "Doble página interior con productos y precios de muestra ficticios."
+      ],
+      "description": "Ejercicio especulativo de diseño editorial para mostrar cómo organizar una carta de cafetería en pantalla e impresión.",
+      "summary": "Sistema de menú ficticio con secciones, jerarquía tipográfica y estructura editorial.",
+      "context": "Este ejercicio propio muestra una solución editorial para una cafetería imaginaria sin atribuir el trabajo a un cliente real.",
+      "deliverables": [
+        "Portada y sistema tipográfico para una carta conceptual.",
+        "Doble página interior con jerarquía de productos y descripciones.",
+        "Sistema cromático y compositivo adaptable."
+      ],
+      "case_study": {
+        "intro": "Carta de Café de Barrio es una exploración conceptual. El negocio, los productos y los precios son ficticios; no documenta un encargo real.",
+        "objective": "Construir una carta fácil de recorrer, con jerarquía tipográfica clara y una identidad adaptable a cambios de temporada.",
+        "concept": "Una cafetería imaginaria como punto de partida para un sistema cálido, sencillo y editorial.",
+        "visual_direction": "Papel crema, verde profundo, tipografía serif para productos y metadatos monoespaciados.",
+        "development": "Se diseñaron portada y páginas interiores en SVG para conservar nitidez y permitir futuras adaptaciones.",
+        "applications": "Muestra conceptual para una carta digital o impresa. Los nombres y precios solo sirven como contenido ficticio.",
+        "result": "Una muestra de diseño editorial identificada explícitamente como ejercicio propio, no como proyecto de cliente."
+      },
+      "credits": {
+        "proyecto": "Ejercicio conceptual",
+        "estudio": "CASTROSO.JPG"
+      },
+      "meta": {
+        "seo_title": "Carta de temporada conceptual — Diseño editorial | CASTROSO.JPG",
+        "seo_description": "Ejercicio conceptual de diseño editorial para una cafetería ficticia.",
+        "og_image": "/assets/images/og-default.jpg"
+      }
     }
   ],
   "categories": [
